@@ -1,0 +1,76 @@
+name: Build and release PDF
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galamian-scales-pdf-release
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: galamian-scales-book
+
+    steps:
+      - name: Check out the book
+        uses: actions/checkout@v6
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            biber \
+            fonts-texgyre \
+            latexmk \
+            lilypond \
+            texlive-bibtex-extra \
+            texlive-fonts-extra \
+            texlive-fonts-recommended \
+            texlive-latex-extra \
+            texlive-luatex
+
+      - name: Verify build tools
+        run: |
+          lilypond --version
+          lilypond-book --version
+          lualatex --version
+          latexmk --version
+
+      - name: Build the complete book
+        run: |
+          make check book
+
+      - name: Prepare release asset
+        run: cp build/book/galamian-scales.pdf Galamian-Scales.pdf
+
+      - name: Publish rolling release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release_tag=continuous
+          release_title="Latest Galamian Scales PDF"
+          release_notes="Automatically built from commit ${GITHUB_SHA}."
+
+          if gh release view "$release_tag" >/dev/null 2>&1; then
+            gh release upload "$release_tag" Galamian-Scales.pdf --clobber
+            gh release edit "$release_tag" \
+              --title "$release_title" \
+              --notes "$release_notes" \
+              --prerelease
+          else
+            gh release create "$release_tag" Galamian-Scales.pdf \
+              --target "$GITHUB_SHA" \
+              --title "$release_title" \
+              --notes "$release_notes" \
+              --prerelease
+          fi

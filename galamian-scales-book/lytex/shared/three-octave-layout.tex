@@ -1,0 +1,31 @@
+% Shared Chapter 3 text layout. Load once; apply inside each chapter group.
+\newcommand{\ThreeOctaveTextLayout}{%
+\fontsize{9.3}{11.0}\selectfont
+% Keep standalone chapters and the complete book equally compact. The book's
+% paragraph spacing otherwise adds a gap around every embedded music system.
+\setlength{\parskip}{0pt}
+
+\newcommand{\PatternCodes}{%
+  \begin{tabular}[t]{@{}l@{}}
+    \textit{B1, B2, B3, B4, B6, B12}\\[-0.25em]
+    \textit{R1, R2, R3, R4, R6, R12}
+  \end{tabular}%
+}
+
+\newcommand{\ScaleExampleName}[1]{%
+  \par\noindent\textit{##1}\par\nobreak\vspace{0.4mm}%
+}
+
+\newcommand{\ScaleFlat}{\ensuremath{\flat}}
+\newcommand{\ScaleSharp}{\ensuremath{\sharp}}
+
+% lilypond-book normally separates systems with a forced line break, which
+% produces underfull boxes for embedded scores. Separate them as paragraphs
+% and retain a small, consistent vertical gap instead.
+\def\betweenLilyPondSystem##1{\par\vspace{1.2mm}\noindent}
+
+% Stretch only the spaces between complete scale examples. This preserves the
+% chosen page groups while using the available page height evenly.
+\newcommand{\ScaleExampleGap}{\par\vfill}
+
+}

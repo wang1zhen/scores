@@ -1,0 +1,187 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+from scripts import musicxml as mx
+from scripts import workflow as wf
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def score(body, attributes='<divisions>4</divisions><key><fifths>1</fifths><mode>major</mode></key><time><beats>6</beats><beat-type>8</beat-type></time><clef><sign>G</sign><line>2</line></clef>'):
+    return ET.fromstring('<score-partwise version="3.0"><part-list><score-part id="P1"><part-name>Violin</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes>' + attributes + '</attributes>' + body + '</measure></part></score-partwise>')
+
+
+def note(step='C', duration=4, extra='', octave=4):
+    return f'<note><pitch><step>{step}</step><octave>{octave}</octave></pitch><duration>{duration}</duration><voice>1</voice><type>quarter</type>{extra}</note>'
+
+
+class MusicXMLTests(unittest.TestCase):
+    def test_backup_chord_and_offsets(self):
+        body = note('C') + note('E', extra='<chord/>') + '<harmony><root><root-step>G</root-step></root><kind>dominant</kind><bass><bass-step>B</bass-step></bass><offset>-2</offset></harmony>'
+        body += note('G', 8) + '<backup><duration>12</duration></backup>' + note('C', 12).replace('<voice>1</voice>', '<voice>2</voice>')
+        row = mx.measures(score(body).find('part'))[0]
+        self.assertEqual([n['onset'] for n in row['notes']], ['0', '0', '1', '0'])
+        self.assertEqual(row['harmony'][0][0], '1/2')
+        self.assertEqual(row['extent'], '3')
+        self.assertEqual(mx.validate([row]), [])
+
+    def test_lost_harmony_and_overfull_measure_are_detected(self):
+        a = score(note(duration=12) + '<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>')
+        b = score(note(duration=16))
+        differences = mx.compare(mx.measures(a.find('part')), mx.measures(b.find('part')))
+        self.assertTrue(any('harmony' in d for d in differences))
+        self.assertTrue(mx.validate(mx.measures(b.find('part'))))
+
+    def test_closed_and_crossing_ties_and_slurs(self):
+        a = score(note(duration=6, extra='<tie type="start"/><notations><slur type="start" number="1"/></notations>') + note(duration=6, extra='<tie type="stop"/><notations><slur type="stop" number="1"/></notations>'))
+        self.assertEqual(mx.boundary_errors(mx.measures(a.find('part'))), [])
+        b = score(note(duration=12, extra='<tie type="stop"/>'))
+        self.assertTrue(mx.boundary_errors(mx.measures(b.find('part'))))
+
+    def test_extract_inherits_context_and_drops_harmony_only_on_request(self):
+        root = score(note(duration=12))
+        ET.SubElement(root.find('part'), 'measure', number='2').extend([ET.fromstring(note(duration=12)), ET.fromstring('<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>')])
+        sliced = mx.extract(root, 'P1', 2, 2, harmonies=False)
+        row = mx.measures(sliced.find('part'))[0]
+        self.assertEqual(row['expected'], '3')
+        self.assertEqual(row['harmony'], [])
+        self.assertEqual(row['notes'][0]['duration'], '3')
+
+
+class LilyPondTests(unittest.TestCase):
+    def test_harmony_timing_is_preserved_despite_converter_warnings(self):
+        source = mx.load(ROOT / 'haruhikage/haruhikage_melody.musicxml')
+        bars = wf.harmony_bars(source.find('part'))
+        self.assertEqual(len(bars), 139)
+        self.assertEqual(bars[43], 'e1*3/8:m d1*3/8/fis |')
+        self.assertEqual(bars[44], 'g1*3/4 |')
+        self.assertEqual(bars[59], 'g1*1/4 c1*1/2:maj7 |')
+
+    def test_chordmode_and_braces_in_comments(self):
+        text = 'harmonies = \\chordmode { % } not a delimiter\n g2. | }\nother = { c4 }'
+        self.assertIn('g2.', wf.assignment_body(text, 'harmonies'))
+        self.assertNotIn('c4', wf.assignment_body(text, 'harmonies'))
+
+    def test_managed_measure_markers(self):
+        text = wf.managed_text('partMusic', ['c4 d e |', 'f2. |'])
+        self.assertEqual(text.count('% @measure'), 2)
+        self.assertEqual(wf.parse_range('9-16'), (9, 16))
+        with self.assertRaises(mx.MusicError):
+            wf.parse_range('9:16')
+
+    def test_incoming_tie_is_not_silently_lost(self):
+        self.assertTrue(wf.incoming_tie('g2. ~ |'))
+        self.assertTrue(wf.incoming_tie('<g b>2. ~ |'))
+        self.assertFalse(wf.incoming_tie('g4 ~ g2 |'))
+
+    def test_hairpin_boundaries(self):
+        self.assertTrue(wf.open_hairpin(r'g4\< a2 |'))
+        self.assertFalse(wf.open_hairpin(r'g4\< a2\! |'))
+        self.assertFalse(wf.open_hairpin(r'g4\< a2\f |'))
+
+
+@unittest.skipUnless(shutil.which('lilypond') and shutil.which('musicxml2ly'), 'LilyPond tools required')
+class ExchangeTests(unittest.TestCase):
+    def setUp(self):
+        base = ROOT / 'build' / 'tests'
+        base.mkdir(parents=True, exist_ok=True)
+        self.directory = Path(tempfile.mkdtemp(prefix='exchange-', dir=base))
+
+    def cli(self, *args, expected=0):
+        import sys
+        result = subprocess.run([sys.executable, '-m', 'scripts.workflow', *map(str, args)], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+        return result
+
+    def test_real_source_excerpt_and_return(self):
+        output = self.directory / 'phrase'
+        self.cli('export-excerpt', '--part', 'violin1', '--bars', '9-16', '--output', output)
+        source = mx.load(ROOT / 'haruhikage/haruhikage_melody.musicxml')
+        expected = mx.extract(source, 'P1', 9, 16, harmonies=False)
+        actual = mx.load(output / 'baseline.musicxml')
+        self.assertEqual(mx.compare(mx.measures(expected.find('part')), mx.measures(actual.find('part'))), [])
+        self.cli('check-excerpt', '--manifest', output / 'manifest.json', '--edited', output / 'edit.musicxml')
+        master = wf.digest(ROOT / 'haruhikage/ly/violin1.ily')
+        self.cli('prepare-return', '--manifest', output / 'manifest.json', '--edited', output / 'edit.musicxml')
+        self.assertTrue((output / 'return/candidate.ily').is_file())
+        self.assertEqual(wf.digest(ROOT / 'haruhikage/ly/violin1.ily'), master)
+
+    def test_stale_master_is_rejected(self):
+        project = self.directory / 'project'
+        shutil.copytree(ROOT / 'haruhikage', project)
+        output = self.directory / 'phrase'
+        self.cli('export-excerpt', '--project', project, '--part', 'violin1', '--bars', '9-16', '--output', output)
+        path = project / 'ly/violin1.ily'
+        path.write_text(path.read_text() + '\n% later edit\n')
+        result = self.cli('check-excerpt', '--manifest', output / 'manifest.json', '--edited', output / 'edit.musicxml', expected=1)
+        self.assertIn('Stale exchange', result.stderr)
+
+    def test_intentional_pitch_edit_and_invalid_rhythm(self):
+        output = self.directory / 'phrase'
+        self.cli('export-excerpt', '--part', 'violin1', '--bars', '9-16', '--output', output)
+        edited = output / 'edit.musicxml'
+        root = mx.load(edited)
+        root.find('part/measure/note/pitch/step').text = 'C'
+        ET.ElementTree(root).write(edited, encoding='utf-8', xml_declaration=True)
+        self.cli('check-excerpt', '--manifest', output / 'manifest.json', '--edited', edited, expected=1)
+        self.cli('check-excerpt', '--manifest', output / 'manifest.json', '--edited', edited, '--allow-changes')
+        self.cli('prepare-return', '--manifest', output / 'manifest.json', '--edited', edited)
+        root.find('part/measure/note/duration').text = '999999'
+        ET.ElementTree(root).write(edited, encoding='utf-8', xml_declaration=True)
+        self.cli('check-excerpt', '--manifest', output / 'manifest.json', '--edited', edited, '--allow-changes', expected=1)
+
+    def test_double_stops_are_rejected_before_corrupt_export(self):
+        with self.assertRaisesRegex(mx.MusicError, 'double stops'):
+            wf.export_xml("\\score { \\new Staff { \\time 6/8 <g' b'>2. | } }", self.directory / 'chord.musicxml')
+
+    def test_tuplets_are_rejected_before_corrupt_export(self):
+        with self.assertRaisesRegex(mx.MusicError, 'tuplets'):
+            wf.export_xml("\\score { \\new Staff { \\time 6/8 g'4. \\tuplet 3/2 { c''8 d'' e'' } r8 | } }", self.directory / 'tuplet.musicxml')
+
+    def test_dynamics_and_ties_roundtrip(self):
+        text = r'''\version "2.26.0"
+\score { \new Staff { \clef treble \key g \major \time 6/8
+g'4.\p c''8( d'' e'') |
+g'4.(\< ~ g'4.\! | g'2.\f) |
+} }'''
+        original = self.directory / 'original.musicxml'
+        root = wf.export_xml(text, original)
+        self.assertEqual(mx.boundary_errors(mx.measures(root.find('part'))), [])
+        converted = self.directory / 'converted.ly'
+        generated = wf.convert(original, converted)
+        voice = 'PartPOneVoiceOne'
+        body = wf.assignment_body(generated, voice)
+        # Generated file uses bar checks; exchange wrapper removes those annotations.
+        import re
+        body = re.sub(r'\\barNumberCheck\s+#\d+', '', body)
+        back = wf.export_xml('\\score { \\new Staff { ' + body + ' } }', self.directory / 'back.musicxml')
+        self.assertEqual(mx.compare(mx.measures(root.find('part')), mx.measures(back.find('part'))), [])
+
+
+class ScaleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location('scales', ROOT / 'galamian-scales-book/scripts/scales.py')
+        cls.scales = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.scales)
+
+    def test_all_existing_scales_match_pattern(self):
+        self.assertEqual(self.scales.check_book(), [])
+
+    def test_double_sharps_and_melodic_minor_descent(self):
+        notes = self.scales.expected('ais', 3, 'melodic-minor')
+        self.assertEqual(len(notes), 48)
+        self.assertIn(2, [alter for _, alter in notes[:24]])
+        self.assertEqual(self.scales.DEGREES[-1], 1)
+        self.assertNotEqual(notes[11], notes[26])
+
+
+if __name__ == '__main__':
+    unittest.main()

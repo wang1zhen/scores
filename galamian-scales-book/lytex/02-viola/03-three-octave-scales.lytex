@@ -1,0 +1,318 @@
+\chapter{Three-Octave Scales}
+
+\begingroup
+\ThreeOctaveTextLayout
+
+\begin{center}
+\begin{tabular}{@{}r@{\hspace{2.5mm}}l@{}}
+  Groups of twelve notes. & \textsc{Patterns:} \PatternCodes
+\end{tabular}
+\end{center}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[
+    staffsize=11.2,
+    line-width=118\mm,
+    ragged-right
+  ]{ly/02-viola/03-three-octave-scales/001-primary-patterns.ly}
+\end{center}
+
+In addition to these patterns, practice all three-octave scales with the
+\textit{Acceleration Exercise} as shown in the following example. In playing it make sure that
+the value of the quarter note remains the same throughout. Choose a slow tempo at first
+(\lilypondfile[inline=-0.28,staffsize=8.8,ragged-right]{ly/02-viola/03-three-octave-scales/002-quarter-note.ly}=50--60),
+then gradually increase it. The exercise may also be practiced in reverse as a
+\textit{Retardation Exercise} by starting at the end with the thirty-second notes and finishing
+with the eighth notes.
+
+\vspace{2.2mm}
+
+\lilypondfile[
+  staffsize=11.0,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/003-acceleration-exercise-demo.ly}
+
+\vspace{1.0mm}
+
+\ScaleExampleName{C Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/004-c-major-scale.ly}
+\clearpage
+
+\ScaleExampleName{C Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/005-c-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/006-c-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D\ScaleFlat{} Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/007-d-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/008-c-sharp-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/009-c-sharp-harmonic-minor-scale.ly}
+\clearpage
+
+\ScaleExampleName{D Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/010-d-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/011-d-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/012-d-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{} Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/013-e-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D\ScaleSharp{} Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/014-d-sharp-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D\ScaleSharp{} Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/015-d-sharp-harmonic-minor-scale.ly}
+\clearpage
+
+\ScaleExampleName{E Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/016-e-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/017-e-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/018-e-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/019-f-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/020-f-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/021-f-harmonic-minor-scale.ly}
+\clearpage
+
+\ScaleExampleName{F\ScaleSharp{} Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/022-f-sharp-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F\ScaleSharp{} Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/023-f-sharp-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F\ScaleSharp{} Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/024-f-sharp-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/025-g-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/026-g-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/027-g-harmonic-minor-scale.ly}
+\clearpage
+
+\ScaleExampleName{A\ScaleFlat{} Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/028-a-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G\ScaleSharp{} Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/029-g-sharp-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/030-g-sharp-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/031-a-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/032-a-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/033-a-harmonic-minor-scale.ly}
+\clearpage
+
+\ScaleExampleName{B\ScaleFlat{} Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/034-b-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A\ScaleSharp{} Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/035-a-sharp-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A\ScaleSharp{} Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/036-a-sharp-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B Major}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/037-b-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B Melodic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/038-b-melodic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B Harmonic Minor}
+\lilypondfile[
+  staffsize=11.5,
+  line-width=170\mm
+]{ly/02-viola/03-three-octave-scales/039-b-harmonic-minor-scale.ly}
+
+\endgroup

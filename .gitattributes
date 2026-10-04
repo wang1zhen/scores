@@ -1,0 +1,2 @@
+# Preserve exported reference files byte-for-byte, including their CRLF endings.
+*.musicxml -text whitespace=cr-at-eol

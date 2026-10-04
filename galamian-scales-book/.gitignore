@@ -1,0 +1,23 @@
+# Generated scores and document builds
+build/
+__pycache__/
+*.pyc
+
+# LilyPond output generated outside build/
+*.midi
+*.mid
+*.ps
+*.eps
+
+# LaTeX and lilypond-book intermediates
+*.aux
+*.bcf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*-systems.tex
+*-systems.texi
+tmp*

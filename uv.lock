@@ -1,0 +1,23 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[[package]]
+name = "python-ly"
+version = "0.9.10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/a2/c21c90a3790612521feca435e1019eae6edc6a15084aab91b13b47a7486c/python_ly-0.9.10.tar.gz", hash = "sha256:18ef058b4d0fa235768b6669041174370f553d6c84eb7a4495f95bb315e0f18a", size = 265786, upload-time = "2026-04-04T09:32:12.029Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4f/7b/5f246bbd2626340f8778a11f4074a4151c99c2eb818d1569336b2b85de24/python_ly-0.9.10-py3-none-any.whl", hash = "sha256:2164e705e42ebf5af511c4fd45fcc1158737bd702fd5f238420a48acd22c00f5", size = 227723, upload-time = "2026-04-04T09:32:10.177Z" },
+]
+
+[[package]]
+name = "scores-workflow"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "python-ly" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "python-ly", specifier = "==0.9.10" }]

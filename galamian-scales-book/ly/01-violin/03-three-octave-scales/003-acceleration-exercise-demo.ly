@@ -1,0 +1,154 @@
+\version "2.24.4"
+\include "ly/shared/violin-three-octave-scales.ily"
+
+\paper {
+  system-system-spacing = #'((basic-distance . 11.0)
+                             (minimum-distance . 8.0)
+                             (padding . 1.0)
+                             (stretchability . 1))
+}
+
+\layout {
+  \context {
+    \Score
+    \override SpacingSpanner.uniform-stretching = ##t
+    \override BarNumber.stencil = ##f
+    \override TupletNumber.font-size = #-2.5
+    \override TupletBracket.bracket-visibility = ##t
+    \override Slur.height-limit = #2.1
+  }
+  \context {
+    \Staff
+    \override Clef.full-size-change = ##t
+    \override TimeSignature.font-size = #-0.45
+  }
+}
+
+% Each system uses the four groups of twelve moving notes from the complete
+% Galamian three-octave form. The extra final tonic is omitted here. The note
+% value accelerates from quarters to thirty-seconds.
+
+\score {
+  \new Staff \relative c'' {
+    \clef treble
+    \key g \major
+    \numericTimeSignature
+
+    % Quarter notes: slur each pair. Mark alternating bow directions on the
+    % first six notes, then continue similarly.
+    \time 2/4
+    g,4^\downbow( b^\upbow) | a^\downbow( g^\upbow) |
+    a^\downbow( b^\upbow) | c^\markup \italic "sim."( d) |
+    e( fis) | g( a) | b( c) | d( e) |
+    fis( g) | a( b) |
+    c( d) | e( fis) | \break
+    g( fis) | e( d) |
+    c( b) | a( g) | fis( e) | d( c) |
+    b( a) | g( fis) |
+    e( d) | c( b) | a4( g) | b( a) \bar "||"
+    \set Timing.measurePosition = #(ly:make-moment 0)
+    \break
+
+    % Quarter-note triplets: one three-note bow per measure.
+    \tuplet 3/2 { g4( b a) } |
+    \tuplet 3/2 { g( a b) } |
+    \tuplet 3/2 { c( d e) } | \tuplet 3/2 { fis( g a) } |
+    \tuplet 3/2 { b( c d) } | \tuplet 3/2 { e( fis g) } |
+    \tuplet 3/2 { a( b c) } | \tuplet 3/2 { d( e fis) } | \break
+    \tuplet 3/2 { g( fis e) } | \tuplet 3/2 { d( c b) } |
+    \tuplet 3/2 { a( g fis) } | \tuplet 3/2 { e( d c) } |
+    \tuplet 3/2 { b( a g) } | \tuplet 3/2 { fis( e d) } |
+    \tuplet 3/2 { c( b a) } | \tuplet 3/2 { g( b a) }
+    \bar "||"
+    \set Timing.measurePosition = #(ly:make-moment 0)
+    \break
+
+    % Eighth notes: four notes per bow.
+    g8( b a g) | a( b c d) |
+    e( fis g a) | b( c d e) |
+    fis( g a b) |
+    c( d e fis) |
+    g( fis e d) |
+    c( b a g) | fis( e d c) |
+    b( a g fis) |
+    e( d c b) | a8( [ g b a ]) \bar "||"
+    \set Timing.measurePosition = #(ly:make-moment 0)
+    \break
+
+    % Eighth-note triplets: three notes per bow, two triplets per measure.
+    \undo \omit TupletNumber
+    \undo \omit TupletBracket
+    \tuplet 3/2 { g8( b a) } \tuplet 3/2 { g( a b) } |
+    \omit TupletNumber
+    \omit TupletBracket
+    \tuplet 3/2 { c( d e) } \tuplet 3/2 { fis( g a) } |
+    \tuplet 3/2 { b( c d) } \tuplet 3/2 { e( fis g) } |
+    \tuplet 3/2 { a( b c) } \tuplet 3/2 { d( e fis) } |
+    \tuplet 3/2 { g( fis e) }
+    \tuplet 3/2 { d( c b) } |
+    \tuplet 3/2 { a( g fis) } \tuplet 3/2 { e( d c) } |
+    \tuplet 3/2 { b( a g) } \tuplet 3/2 { fis( e d) } |
+    \tuplet 3/2 { c( b a) } \tuplet 3/2 { g( [ b a ]) }
+    \bar "||"
+    \set Timing.measurePosition = #(ly:make-moment 0)
+    \break
+
+    % Sixteenth notes: eight notes per bow.
+    g16( [ b a \set stemRightBeamCount = #1 g
+      \set stemLeftBeamCount = #1 a b c d ]) |
+    e( [ fis g \set stemRightBeamCount = #1 a
+      \set stemLeftBeamCount = #1 b c d e ]) |
+    fis( [ g a \set stemRightBeamCount = #1 b
+      \set stemLeftBeamCount = #1 c d e fis ]) |
+    g( [ fis e \set stemRightBeamCount = #1 d
+      \set stemLeftBeamCount = #1 c b a g ]) |
+    fis( [ e d \set stemRightBeamCount = #1 c
+      \set stemLeftBeamCount = #1 b a g fis ]) |
+    e( [ d c \set stemRightBeamCount = #1 b
+      \set stemLeftBeamCount = #1 a g b a ]) \bar "||"
+    \set Timing.measurePosition = #(ly:make-moment 0)
+    \break
+
+    % Sextuplet sixteenths: six notes per bow.
+    \undo \omit TupletNumber
+    \undo \omit TupletBracket
+    \tuplet 6/4 { g16( [ b \set stemRightBeamCount = #1 a
+      \set stemLeftBeamCount = #1 g a b ]) }
+    \tuplet 6/4 { c( [ d \set stemRightBeamCount = #1 e
+      \set stemLeftBeamCount = #1 fis g a ]) } |
+    \omit TupletNumber
+    \omit TupletBracket
+    \tuplet 6/4 { b( [ c \set stemRightBeamCount = #1 d
+      \set stemLeftBeamCount = #1 e fis g ]) }
+    \tuplet 6/4 { a( [ b \set stemRightBeamCount = #1 c
+      \set stemLeftBeamCount = #1 d e fis ]) } |
+    \tuplet 6/4 { g( [ fis \set stemRightBeamCount = #1 e
+      \set stemLeftBeamCount = #1 d c b ]) }
+    \tuplet 6/4 { a( [ g \set stemRightBeamCount = #1 fis
+      \set stemLeftBeamCount = #1 e d c ]) } |
+    \tuplet 6/4 { b( [ a \set stemRightBeamCount = #1 g
+      \set stemLeftBeamCount = #1 fis e d ]) }
+    \tuplet 6/4 { c( [ b \set stemRightBeamCount = #1 a
+      \set stemLeftBeamCount = #1 g b a ]) }
+    \bar "||"
+    \set Timing.measurePosition = #(ly:make-moment 0)
+    \break
+
+    % Thirty-second notes: twenty-four notes per bow.
+    \once \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
+    \time 3/4
+    g32( [ b a \set stemRightBeamCount = #1 g
+      \set stemLeftBeamCount = #1 a b c d ]
+      e [ fis g \set stemRightBeamCount = #1 a
+      \set stemLeftBeamCount = #1 b c d e ]
+      fis [ g a \set stemRightBeamCount = #1 b
+      \set stemLeftBeamCount = #1 c d e fis ]) |
+    g32( [ fis e \set stemRightBeamCount = #1 d
+      \set stemLeftBeamCount = #1 c b a g ]
+      fis [ e d \set stemRightBeamCount = #1 c
+      \set stemLeftBeamCount = #1 b a g fis ]
+      e [ d c \set stemRightBeamCount = #1 b
+      \set stemLeftBeamCount = #1 a g b a ])
+    \bar "|."
+  }
+}
