@@ -15,7 +15,7 @@
 
 - Python 3.11+、uv、LilyPond（含 `musicxml2ly`、`lilypond-book`）。
 - 整书构建另需 LuaLaTeX、latexmk 和 ElegantBook 所需的 TeX 包。
-- Haruhikage 以 LilyPond 2.26.0 为验证基线；Galamian 保留 2.24.4 兼容声明。
+- 两个项目均以 LilyPond 2.24.4 为兼容基线。
   Python 依赖由 `uv.lock` 固定，构建时记录工具版本到 `tools.json`。
 
 ```sh
@@ -24,6 +24,9 @@ make check       # 往返转换测试与 108 条音阶检查
 ```
 
 自动检查不替代 PDF 排版、原曲和声、试听及弦乐可演奏性的人工审阅。
+
+项目级技能 `lilypond-workbench` 通过 `.opencode/skills/` 中的软链接加载，
+需在本仓库旁保留 `../lilypond-workbench/`。用于辅助检查，不替代 Haruhikage 的往返流程。
 
 ## Galamian 音阶练习书
 

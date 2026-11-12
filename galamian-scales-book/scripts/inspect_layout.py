@@ -10,7 +10,10 @@ import sys
 
 source = Path(sys.argv[-1]).resolve()
 text = source.read_text()
-if r"\typeout{paperwidth=\the\paperwidth}" not in text:
+if not any(marker in text for marker in (
+    r"\typeout{textwidth=\the\textwidth}",
+    r"\typeout{paperwidth=\the\paperwidth}",
+)):
     raise SystemExit("Expected lilypond-book's generated geometry inspection document")
 source.write_text(text.replace(r"\end{document}", r"\null\end{document}"))
 result = subprocess.run(["lualatex", "-interaction=nonstopmode", "-halt-on-error",

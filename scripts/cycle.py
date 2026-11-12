@@ -137,7 +137,7 @@ def begin(project: Path, source: Path | None = None) -> Path:
         (staged / info["file"]).write_text(wf.managed_text(info["variable"], bars))
         metadata[key] = {"id": part_id, "bars": bars}
     # Each imported part carries its own exact initial and later context.
-    (staged / "ly/global.ily").write_text('\\version "2.26.0"\nglobal = {}\n')
+    (staged / "ly/global.ily").write_text('\\version "2.24.4"\nglobal = {}\n')
     chord_part = source_parts[0]
     if any(r["harmony"] for part in rows[1:] for r in part):
         raise mx.MusicError("Keep the shared chord symbols in Violin I only")
@@ -248,7 +248,7 @@ def finish(project: Path) -> Path:
             clean.append(bar)
         # python-ly turns a terminal \bar into an extra, empty measure.
         clean[-1] = re.sub(r'\\bar\s+"\|\."', '', clean[-1])
-        text = '\\version "2.26.0"\n\\score { \\new Staff { \\clef "' + info["clef"] + '"\n' + '\n'.join(clean) + '\n} }\n'
+        text = '\\version "2.24.4"\n\\score { \\new Staff { \\clef "' + info["clef"] + '"\n' + '\n'.join(clean) + '\n} }\n'
         exported = wf.export_xml(text, directory / (key + ".musicxml"))
         target = mx.part(root, metadata["parts"][key]["id"])
         old_rows = mx.measures(target)
