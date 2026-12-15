@@ -1,6 +1,6 @@
 # Haruhikage editing rules
 
-- Keep `haruhikage_melody.musicxml` unchanged as the source reference.
+- Keep `source/haruhikage_melody.musicxml` unchanged as the source reference.
 - The user edits and reviews in MuseScore. The latest manually exported MusicXML
   is the input authority; `ly/*.ily` is the AI editing representation for a session.
   Do not start from stale LilyPond when there is a new MuseScore export.

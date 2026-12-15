@@ -5,3 +5,13 @@
 - For any Haruhikage musical edit, read `haruhikage/AGENTS.md` first and execute
   its MusicXML → LilyPond → AI edit → MusicXML session automatically. The user
   should not have to request the conversion stages separately.
+- For any string quartet `.mscz` exported in this repository:
+  - Set `audiosettings.json` to `activeSoundProfile: "MuseSounds"` (with `Muse Reverb`
+    aux bus) and assign the four string tracks to `Muse Strings` Solo instruments
+    (`Violin 1 (Solo)` UID `103`, `Violin 2 (Solo)` UID `104`, `Viola (Solo)` UID `105`,
+    `Violoncello (Solo)` UID `106`).
+  - Set the chord symbols playback track (`partId: "1"`, `instrumentId: "chord_symbols"`,
+    displayed as `Chords.Violin I` in the Mixer, `Muse Keys / Grand Piano` UID `167`)
+    volume to `-6 dB`.
+  - Strip redundant `<accidental>` tags already implied by the key signature or earlier
+    in the same measure before importing into MuseScore.

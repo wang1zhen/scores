@@ -1,8 +1,35 @@
 # Scores
 
-乐谱源文件与构建工具。`galamian-scales-book/` 作为普通目录纳入本仓库；
-`haruhikage/` 保存原始扒谱和弦乐四重奏工作稿。生成物放在项目的 `build/`
-或 Galamian 自身的 `build/` 中，不写入 `/tmp`。
+每部作品或练习集各用一个目录。直接编辑的谱稿放在作品目录里，生成物放在
+`build/<作品目录名>/`，Galamian 使用自己的 `galamian-scales-book/build/`。
+
+## 乐谱目录
+
+| 作品 | 编辑入口 | 参考资料 |
+| --- | --- | --- |
+| 春日影 | [四重奏声部](haruhikage/ly/) | [原始扒谱](haruhikage/source/haruhikage_melody.musicxml) · [编辑流程](haruhikage/AGENTS.md) |
+| LOVE 2000 | [四重奏 MuseScore 稿](love-2000/musescore/love-2000-string-quartet.mscz) · [LilyPond 总谱](love-2000/ly/score.ly) | [钢琴原谱](love-2000/source/love-2000-piano.mscz) |
+| Tooi Sora He | [MuseScore 总谱](tooi-sora-he/musescore/tooi-sora-he.mscz) | Bruno Wen Li |
+| 中提琴三八度大调音阶 | [LilyPond 谱稿](viola-scales/ly/viola-scales.ly) | 11 个调，16 组练习 |
+| Galamian 音阶书 | [全书入口](galamian-scales-book/galamian-scales.lytex) | [三册参考谱](galamian-scales-book/source/) · [分章构建说明](galamian-scales-book/README.md) |
+
+## 作品内的目录
+
+按需使用以下子目录。项目配置、编辑说明和整书入口留在各自的作品目录顶层。
+
+| 子目录 | 用途 |
+| --- | --- |
+| `source/` | 原始参考谱，包括 MusicXML 扒谱、MuseScore 钢琴原谱和 Galamian 各乐器的 PDF |
+| `musescore/` | 可直接编辑的 MuseScore 工作稿 |
+| `ly/` | LilyPond 总谱、声部和共用文件 |
+| `inbox/` | 春日影每轮编辑前从 MuseScore 手动导出的 MusicXML |
+| `lytex/` | Galamian 音阶书的章节和排版源码 |
+| `scripts/` | 作品专用的构建和检查脚本 |
+
+共用转换工具在 [scripts/](scripts/)，自动化测试在 [tests/](tests/)。
+MuseScore 的 `.mscbackup/` 随谱稿保存在本地，Git 会忽略它。
+临时文件和缓存也放在仓库内的 `build/` 下，不写入 `/tmp`。
+清理时请保留 `build/haruhikage/cycles/` 中的会话快照和 `build/repository-backups/` 中的备份。
 
 ## 环境与检查
 
@@ -21,7 +48,7 @@ Haruhikage 源码和转换工具以 LilyPond 2.26.0 为验证基线；Galamian �
 
 ## Haruhikage
 
-`haruhikage_melody.musicxml` 是未改动的原始参考，实际包含两个小提琴声部
+`haruhikage/source/haruhikage_melody.musicxml` 是未改动的原始参考，实际包含两个小提琴声部
 和和弦标记，来源记录为 Sibelius。初始转换的警告和工具版本在
 `build/haruhikage/import/` 中。MuseScore 录入时同时保存 `.mscz` 和
 未压缩、partwise 格式的 `.musicxml`。
@@ -62,7 +89,7 @@ make midi        # build/haruhikage/midi/quartet.midi
 
 3. 在 MuseScore 打开 `build/haruhikage/review/haruhikage.musicxml`，审阅、
    修改并再次导出到 `inbox/current.musicxml`。上述输入已放入初始扒谱副本，
-   原始 `haruhikage_melody.musicxml` 保持不变。
+   原始 `haruhikage/source/haruhikage_melody.musicxml` 保持不变。
 
 你也可以提供任意位置的 MusicXML，AI 使用 `make ai-begin SOURCE="文件路径"`。
 有新手动导出时优先导入它；没有新导出时继承上一轮成功的四声部审阅稿。

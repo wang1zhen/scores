@@ -1,4 +1,5 @@
 UV ?= uv
+export PYTHONDONTWRITEBYTECODE = 1
 WORKFLOW = $(UV) run --locked --cache-dir build/cache/uv python -m scripts.workflow
 
 .PHONY: doctor score parts midi excerpt check-excerpt prepare-return import-musicxml book snippet chapter check test ai-begin ai-finish musescore-check

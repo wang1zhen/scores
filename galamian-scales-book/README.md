@@ -71,6 +71,15 @@ from the Actions tab.
 
 ## Sources
 
+The reference PDFs in [source/](source/) follow the same instrument numbering
+as the LilyPond snippets and book chapters.
+
+| Reference PDF | LilyPond | Chapters |
+| --- | --- | --- |
+| [Violin](source/01-violin.pdf) | [01-violin](ly/01-violin/) | [01-violin](lytex/01-violin/) |
+| [Viola](source/02-viola.pdf) | [02-viola](ly/02-viola/) | [02-viola](lytex/02-viola/) |
+| [Cello](source/03-cello.pdf) | [03-cello](ly/03-cello/) | [03-cello](lytex/03-cello/) |
+
 - `ly/00-frontmatter/`: Preface snippets, numbered by first appearance.
 - `ly/01-violin/`, `ly/02-viola/`, `ly/03-cello/`: instrument snippets,
   grouped and numbered by chapter.

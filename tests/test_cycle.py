@@ -2,6 +2,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts import cycle, musicxml as mx
 
@@ -23,7 +24,8 @@ class WholeCycleTests(unittest.TestCase):
     def setUp(self):
         base = ROOT / 'build/tests'
         base.mkdir(parents=True, exist_ok=True)
-        self.directory = Path(tempfile.mkdtemp(prefix='cycle-', dir=base))
+        self.directory = Path(self.enterContext(tempfile.TemporaryDirectory(prefix='cycle-', dir=base)))
+        self.enterContext(patch.object(cycle.wf, 'BUILD', self.directory / 'build'))
         self.project = self.directory / 'project'
         shutil.copytree(ROOT / 'haruhikage', self.project, ignore=shutil.ignore_patterns('workflow.json'))
         self.source = self.project / 'inbox/current.musicxml'

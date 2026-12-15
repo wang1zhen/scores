@@ -1,4 +1,5 @@
 PYTHON ?= python3
+export PYTHONDONTWRITEBYTECODE = 1
 
 .PHONY: book snippet chapter check generate-scale
 book:

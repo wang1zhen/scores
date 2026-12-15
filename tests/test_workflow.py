@@ -14,6 +14,11 @@ from scripts import workflow as wf
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def reference_score():
+    project = ROOT / 'haruhikage'
+    return mx.load(project / wf.read_project(project)['source'])
+
+
 def score(body, attributes='<divisions>4</divisions><key><fifths>1</fifths><mode>major</mode></key><time><beats>6</beats><beat-type>8</beat-type></time><clef><sign>G</sign><line>2</line></clef>'):
     return ET.fromstring('<score-partwise version="3.0"><part-list><score-part id="P1"><part-name>Violin</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes>' + attributes + '</attributes>' + body + '</measure></part></score-partwise>')
 
@@ -57,7 +62,7 @@ class MusicXMLTests(unittest.TestCase):
 
 class LilyPondTests(unittest.TestCase):
     def test_harmony_timing_is_preserved_despite_converter_warnings(self):
-        source = mx.load(ROOT / 'haruhikage/haruhikage_melody.musicxml')
+        source = reference_score()
         bars = wf.harmony_bars(source.find('part'))
         self.assertEqual(len(bars), 139)
         self.assertEqual(bars[43], 'e1*3/8:m d1*3/8/fis |')
@@ -92,7 +97,7 @@ class ExchangeTests(unittest.TestCase):
     def setUp(self):
         base = ROOT / 'build' / 'tests'
         base.mkdir(parents=True, exist_ok=True)
-        self.directory = Path(tempfile.mkdtemp(prefix='exchange-', dir=base))
+        self.directory = Path(self.enterContext(tempfile.TemporaryDirectory(prefix='exchange-', dir=base)))
 
     def cli(self, *args, expected=0):
         import sys
@@ -103,7 +108,7 @@ class ExchangeTests(unittest.TestCase):
     def test_real_source_excerpt_and_return(self):
         output = self.directory / 'phrase'
         self.cli('export-excerpt', '--part', 'violin1', '--bars', '9-16', '--output', output)
-        source = mx.load(ROOT / 'haruhikage/haruhikage_melody.musicxml')
+        source = reference_score()
         expected = mx.extract(source, 'P1', 9, 16, harmonies=False)
         actual = mx.load(output / 'baseline.musicxml')
         self.assertEqual(mx.compare(mx.measures(expected.find('part')), mx.measures(actual.find('part'))), [])

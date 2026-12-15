@@ -1,6 +1,6 @@
 {
   "title": "Haruhikage",
-  "source": "haruhikage_melody.musicxml",
+  "source": "source/haruhikage_melody.musicxml",
   "source_sha256": "0da1a904914d98a0ffb827360a11b4a715f113e14b307dc7647b0a5b9687e237",
   "measures": 139,
   "parts": {
