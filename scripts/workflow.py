@@ -57,9 +57,12 @@ def convert(source: Path, destination: Path) -> str:
         raise mx.MusicError(f"Conversion output already exists: {destination}; choose a new path")
     destination.parent.mkdir(parents=True, exist_ok=True)
     log = destination.with_suffix(".import.log")
-    output = run(["musicxml2ly", "--absolute", "--no-page-layout", "--no-stem-directions",
-                  "--no-rest-positions", "--dynamics-scale=0", "--output=" + str(destination),
-                  str(source.resolve())], log)
+    command = ["musicxml2ly", "--absolute", "--no-page-layout", "--no-stem-directions",
+               "--no-rest-positions"]
+    # 2.26 adds font-size tweaks that python-ly cannot export. 2.24 lacks this flag.
+    if "--dynamics-scale" in run(["musicxml2ly", "--help"], log):
+        command.append("--dynamics-scale=0")
+    output = run([*command, "--output=" + str(destination), str(source.resolve())], log)
     write_json(destination.with_suffix(".import.json"), {
         "source": str(source.resolve()), "sha256": digest(source), "tools": tool_versions(),
         "warnings": [line for line in output.splitlines() if "warning:" in line.lower()]})
@@ -91,7 +94,15 @@ def assignment_body(text: str, name: str) -> str:
 
 
 def converted_measures(body: str, count: int) -> list[str]:
+    # 2.24 can use a check as the bar label. 2.26 can add one after a labelled bar.
+    body = re.sub(r"\|\s*\\barNumberCheck\s+#(\d+)", r"| % \1\n", body)
     body = re.sub(r"\\barNumberCheck\s+#\d+", "", body)
+    # 2.24 merges consecutive full-bar rests; restore individual bar boundaries.
+    def expand_rests(match):
+        rest, repeats, following = match.groups()
+        return "\n".join(f"{rest} | % {number}" for number in
+                         range(int(following) - int(repeats) + 1, int(following) + 1))
+    body = re.sub(r"\b(R\d+\.*)\*(\d+)\s*\|\s*%\s*(\d+)", expand_rests, body)
     result, begin = [], 0
     for match in re.finditer(r"\|\s*%\s*(\d+)\s*\n", body):
         if int(match[1]) != len(result) + 1:
@@ -100,7 +111,24 @@ def converted_measures(body: str, count: int) -> list[str]:
         begin = match.end()
     tail = body[begin:].strip()
     if tail:
-        result.append(tail)
+        rest = re.fullmatch(r'(R\d+\.*)\*(\d+)(\s*\\bar\s+"[^"]+")?', tail)
+        if rest:
+            result.extend([rest[1] + " |"] * int(rest[2]))
+            if rest[3]:
+                result[-1] = rest[1] + rest[3]
+        else:
+            result.append(tail)
+    if len(result) == count + 1:
+        import ly.document
+        import ly.music
+        from ly.music.items import MusicList
+        # 2.24 may label the first bar before its notes, after initial context.
+        prefix = result[0].removesuffix(" |").strip()
+        tree = ly.music.document(ly.document.Document("{ " + prefix + " }"))
+        expressions = [node for node in tree if isinstance(node, MusicList)]
+        if len(expressions) == 1 and expressions[0].length() == 0:
+            result[1] = prefix + "\n" + result[1]
+            result = result[1:]
     if len(result) != count:
         raise mx.MusicError(f"Converted measure count {len(result)} != source count {count}")
     return result
@@ -108,7 +136,7 @@ def converted_measures(body: str, count: int) -> list[str]:
 
 def managed_text(variable: str, bars: list[str], *, chords: bool = False) -> str:
     body = "\n".join(f"  % @measure {index}\n  {music}" for index, music in enumerate(bars, 1))
-    return '\\version "2.26.0"\n\n' + variable + " = " + ("\\chordmode " if chords else "") + "{\n" + body + "\n}\n"
+    return '\\version "2.24.4"\n\n' + variable + " = " + ("\\chordmode " if chords else "") + "{\n" + body + "\n}\n"
 
 
 def harmony_bars(part: ET.Element) -> list[str]:
@@ -304,7 +332,7 @@ def init_arrangement(args) -> None:
                                 "midi": ["violin", "violin", "viola", "cello"][index],
                                 "status": "source transcription" if index < 2 else "uncomposed"}
     (ly_dir / "chords.ily").write_text(managed_text("harmonies", chord_bars, chords=True))
-    (ly_dir / "global.ily").write_text('\\version "2.26.0"\n\n% No source tempo was supplied. Set it after listening.\nglobal = { \\key g \\major \\time 6/8 }\n')
+    (ly_dir / "global.ily").write_text('\\version "2.24.4"\n\n% No source tempo was supplied. Set it after listening.\nglobal = { \\key g \\major \\time 6/8 }\n')
     write_json(project / "project.json", config)
     print(f"Created {project}: {count} measures, two source parts and two uncomposed parts")
 
@@ -330,7 +358,7 @@ def export_excerpt(args) -> None:
     if re.search(r"\\(?:relative|include|after|transpose|repeat|articulate|cadenzaOn)\b|#|<<", "\n".join(selected)):
         raise mx.MusicError("Complex phrase cannot be exchanged safely; use LilyPond or select a simpler range")
     context = context_at(project, info, bars[:start - 1])
-    text = '\\version "2.26.0"\n\\score { \\new Staff {\n' + context + "\n" + "\n".join(selected) + "\n} \\layout {} }\n"
+    text = '\\version "2.24.4"\n\\score { \\new Staff {\n' + context + "\n" + "\n".join(selected) + "\n} \\layout {} }\n"
     wrapper = out / "excerpt.ly"
     wrapper.write_text(text)
     root = export_xml(text, out / "baseline.musicxml")
@@ -428,7 +456,7 @@ def prepare_return(args) -> None:
     bars = converted_measures(assignment_body(text, voices[0]), manifest["bars"][1] - manifest["bars"][0] + 1)
     compile_ly(out / "converted.ly", out / "preview")
     # Re-export a minimal wrapper and compare before making a merge candidate.
-    wrapper = '\\version "2.26.0"\n\\score { \\new Staff {\n' + "\n".join(bars) + "\n} }\n"
+    wrapper = '\\version "2.24.4"\n\\score { \\new Staff {\n' + "\n".join(bars) + "\n} }\n"
     roundtrip = export_xml(wrapper, out / "verified.musicxml")
     differences2 = mx.compare(mx.measures(mx.load(args.edited).find("part")), mx.measures(roundtrip.find("part")))
     if differences2:
@@ -448,7 +476,7 @@ def build_arrangement(args) -> None:
     config = read_project(project)
     out = BUILD / project.name / args.target
     out.mkdir(parents=True, exist_ok=True)
-    includes = '\\version "2.26.0"\n' + "\n".join('\\include "' + str((project / p).resolve()) + '"' for p in
+    includes = '\\version "2.24.4"\n' + "\n".join('\\include "' + str((project / p).resolve()) + '"' for p in
                                                        ["ly/global.ily", "ly/chords.ily"] + [i["file"] for i in config["parts"].values()])
     (out / "tools.json").write_text(json.dumps(tool_versions(), indent=2) + "\n")
     for key, info in config["parts"].items():

@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
+import re
+import runpy
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 from scripts import musicxml as mx
@@ -14,9 +18,9 @@ from scripts import workflow as wf
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def reference_score():
+def reference_score_path():
     project = ROOT / 'haruhikage'
-    return mx.load(project / wf.read_project(project)['source'])
+    return project / wf.read_project(project)['source']
 
 
 def score(body, attributes='<divisions>4</divisions><key><fifths>1</fifths><mode>major</mode></key><time><beats>6</beats><beat-type>8</beat-type></time><clef><sign>G</sign><line>2</line></clef>'):
@@ -62,7 +66,7 @@ class MusicXMLTests(unittest.TestCase):
 
 class LilyPondTests(unittest.TestCase):
     def test_harmony_timing_is_preserved_despite_converter_warnings(self):
-        source = reference_score()
+        source = mx.load(reference_score_path())
         bars = wf.harmony_bars(source.find('part'))
         self.assertEqual(len(bars), 139)
         self.assertEqual(bars[43], 'e1*3/8:m d1*3/8/fis |')
@@ -76,10 +80,32 @@ class LilyPondTests(unittest.TestCase):
 
     def test_managed_measure_markers(self):
         text = wf.managed_text('partMusic', ['c4 d e |', 'f2. |'])
+        self.assertTrue(text.startswith('\\version "2.24.4"\n'))
         self.assertEqual(text.count('% @measure'), 2)
         self.assertEqual(wf.parse_range('9-16'), (9, 16))
         with self.assertRaises(mx.MusicError):
             wf.parse_range('9:16')
+
+    def test_converter_measure_labels_before_or_after_music(self):
+        context = r'\clef "treble" \time 6/8 \key g \major'
+        for body in (context + ' | % 1\nc4 d4 e4 | % 2\nf2.\n',
+                     context + ' c4 d4 e4 | % 1\nf2.\n'):
+            bars = wf.converted_measures(body, 2)
+            self.assertEqual(len(bars), 2)
+            self.assertTrue(bars[0].startswith(context))
+            self.assertIn('c4 d4 e4', bars[0])
+            self.assertEqual(bars[1], 'f2.')
+        with self.assertRaisesRegex(mx.MusicError, 'measure count'):
+            wf.converted_measures('c2. | % 1\nd2. | % 2\ne2.', 2)
+
+    def test_converter_expands_rests_and_keeps_bar_number_checks(self):
+        self.assertEqual(wf.converted_measures('R2. | % 1\n\\barNumberCheck #2', 1), ['R2. |'])
+        bars = wf.converted_measures('\\time 6/8 | % 1\nR2.*2 | % 3\nc2. |\n\\barNumberCheck #4\nd2.', 4)
+        self.assertEqual(bars, ['\\time 6/8\nR2. |', 'R2. |', 'c2. |', 'd2.'])
+        bars = wf.converted_measures('\\time 6/8 | % 1\nR2.*139 \\bar "|."', 139)
+        self.assertEqual(len(bars), 139)
+        self.assertEqual(bars[0], '\\time 6/8\nR2. |')
+        self.assertEqual(bars[-1], 'R2. \\bar "|."')
 
     def test_incoming_tie_is_not_silently_lost(self):
         self.assertTrue(wf.incoming_tie('g2. ~ |'))
@@ -108,7 +134,7 @@ class ExchangeTests(unittest.TestCase):
     def test_real_source_excerpt_and_return(self):
         output = self.directory / 'phrase'
         self.cli('export-excerpt', '--part', 'violin1', '--bars', '9-16', '--output', output)
-        source = reference_score()
+        source = mx.load(reference_score_path())
         expected = mx.extract(source, 'P1', 9, 16, harmonies=False)
         actual = mx.load(output / 'baseline.musicxml')
         self.assertEqual(mx.compare(mx.measures(expected.find('part')), mx.measures(actual.find('part'))), [])
@@ -117,6 +143,13 @@ class ExchangeTests(unittest.TestCase):
         self.cli('prepare-return', '--manifest', output / 'manifest.json', '--edited', output / 'edit.musicxml')
         self.assertTrue((output / 'return/candidate.ily').is_file())
         self.assertEqual(wf.digest(ROOT / 'haruhikage/ly/violin1.ily'), master)
+
+    def test_full_source_import_preserves_all_measure_boundaries(self):
+        text = wf.convert(reference_score_path(), self.directory / 'full.ly')
+        names = re.findall(r'(?m)^(Part\w+VoiceOne)\s*=\s*\{', text)
+        self.assertEqual(len(names), 2)
+        for name in names:
+            self.assertEqual(len(wf.converted_measures(wf.assignment_body(text, name), 139)), 139)
 
     def test_stale_master_is_rejected(self):
         project = self.directory / 'project'
@@ -151,7 +184,7 @@ class ExchangeTests(unittest.TestCase):
             wf.export_xml("\\score { \\new Staff { \\time 6/8 g'4. \\tuplet 3/2 { c''8 d'' e'' } r8 | } }", self.directory / 'tuplet.musicxml')
 
     def test_dynamics_and_ties_roundtrip(self):
-        text = r'''\version "2.26.0"
+        text = r'''\version "2.24.4"
 \score { \new Staff { \clef treble \key g \major \time 6/8
 g'4.\p c''8( d'' e'') |
 g'4.(\< ~ g'4.\! | g'2.\f) |
@@ -168,6 +201,37 @@ g'4.(\< ~ g'4.\! | g'2.\f) |
         body = re.sub(r'\\barNumberCheck\s+#\d+', '', body)
         back = wf.export_xml('\\score { \\new Staff { ' + body + ' } }', self.directory / 'back.musicxml')
         self.assertEqual(mx.compare(mx.measures(root.find('part')), mx.measures(back.find('part'))), [])
+
+
+class LayoutProbeTests(unittest.TestCase):
+    def setUp(self):
+        base = ROOT / 'build/tests'
+        base.mkdir(parents=True, exist_ok=True)
+        directory = tempfile.TemporaryDirectory(prefix='probe-', dir=base)
+        self.addCleanup(directory.cleanup)
+        self.source = Path(directory.name) / 'probe.tex'
+        self.script = ROOT / 'galamian-scales-book/scripts/inspect_layout.py'
+
+    def test_accepts_224_and_226_geometry_probes(self):
+        for name in ('textwidth', 'paperwidth'):
+            with self.subTest(name=name):
+                self.source.write_text('\\begin{document}\n\\typeout{' + name + '=\\the\\' + name + '}\n\\end{document}')
+                with patch.object(sys, 'argv', [str(self.script), str(self.source)]), patch('subprocess.run') as run:
+                    run.return_value.returncode = 0
+                    with self.assertRaises(SystemExit) as result:
+                        runpy.run_path(str(self.script))
+                    self.assertEqual(result.exception.code, 0)
+                    run.assert_called_once()
+                self.assertIn(r'\null\end{document}', self.source.read_text())
+
+    def test_rejects_unrelated_document_without_modifying_it(self):
+        text = r'\begin{document}Original\end{document}'
+        self.source.write_text(text)
+        with patch.object(sys, 'argv', [str(self.script), str(self.source)]), patch('subprocess.run') as run:
+            with self.assertRaisesRegex(SystemExit, 'geometry inspection'):
+                runpy.run_path(str(self.script))
+            run.assert_not_called()
+        self.assertEqual(self.source.read_text(), text)
 
 
 class ScaleTests(unittest.TestCase):
