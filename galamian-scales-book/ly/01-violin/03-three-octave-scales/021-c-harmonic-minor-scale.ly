@@ -7,14 +7,14 @@
     \clef treble
     \key c \minor
 
-    c,4 ees d c d ees f g aes b c d
+    c,4^1_2 ees d c d ees f g aes^1 b c d
     \bar "|"
-    ees f g aes b c d ees f g aes b
+    ees_1 f g aes b \ottava #1 c d^1_1 ees f^1_1 g aes b
     \bar "|"
     \break
-    c b aes g f ees d c b aes g f
+    c^4_4 b^4_4 aes g f ees^4_4 d c \ottava #0 b aes g f
     \bar "|"
-    ees d c b aes g f ees d c ees d
+    ees d_2 c b aes g^1 f ees d c ees d
     \bar "||"
   }
 }

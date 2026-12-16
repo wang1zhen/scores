@@ -7,14 +7,14 @@
     \clef treble
     \key dis \minor
 
-    dis,4 fis eis dis eis fis gis ais bis cisis dis eis
+    dis,4^\markup \fontsize #-3 \bold \center-column { "D" "1" }_\markup \fontsize #-3 \bold \center-column { "2" "G" } fis eis dis eis fis gis ais bis cisis dis^1 eis
     \bar "|"
-    fis gis ais bis cisis dis eis fis gis ais bis cisis
+    fis gis ais bis cisis \ottava #1 dis^1_1 eis fis gis^1_1 ais bis cisis
     \bar "|"
     \break
-    dis cis b ais gis fis eis dis cis b ais gis
+    dis^4_4 cis^3_3 b ais^3 gis_3 fis eis^3 dis_4 \ottava #0 cis b^3 ais gis
     \bar "|"
-    fis eis dis cis b ais gis fis eis dis fis eis
+    fis eis dis cis b ais gis fis eis^2 dis fis eis
     \bar "||"
   }
 }

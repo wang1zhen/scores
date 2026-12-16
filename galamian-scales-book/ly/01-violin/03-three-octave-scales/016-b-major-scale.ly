@@ -7,12 +7,12 @@
     \clef treble
     \key b \major
 
-    b,4 dis cis b cis dis e fis gis ais b cis
+    b,4^1_2 dis cis b cis dis e fis gis ais b cis
     \bar "|"
-    dis e fis gis ais b cis dis e fis gis ais
+    dis_1 e^\markup \fontsize #-3 \bold \center-column { "(3)" "1" } fis gis ais b^\markup \fontsize #-3 \bold "(1)" cis_1 dis \ottava #1 e^1_1 fis gis ais
     \bar "|"
     \break
-    b ais gis fis e dis cis b ais gis fis e
+    b^4_4 ais^4_4 gis fis e \ottava #0 dis^3_3 cis b ais^2_3 gis fis e
     \bar "|"
     dis cis b ais gis fis e dis cis b dis cis
     \bar "||"

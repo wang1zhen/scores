@@ -7,14 +7,14 @@
     \clef alto
     \key a \minor
 
-    a4 c b a b c d e f gis a b
+    a4^\markup \fontsize #-3 \bold \center-column { "G" "1" }_\markup \fontsize #-3 \bold \center-column { "2" "C" } c b a b c d e f gis^\markup \fontsize #-3 \bold "(4)" a^1 b
     \bar "|"
-    c d e \clef treble f gis a b c d e f gis
+    \clef treble c_1 d e f gis^\markup \fontsize #-3 \bold "(4)" a^1 b_1 c d^1_1 e f gis
     \bar "|"
     \break
-    a gis f e d c b a gis f \clef alto e d
+    a^4_4 gis^4_4 f e d c^3_4 b a gis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } f^\markup \fontsize #-3 \bold "2)"_2 e d
     \bar "|"
-    c b a gis f e d c b a c b
+    \clef alto c b a gis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } f^\markup \fontsize #-3 \bold "2)" e d c b a c b
     \bar "||"
   }
 }

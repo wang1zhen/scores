@@ -1,0 +1,87 @@
+% A4 front cover. The illustration and type are native PDF vectors and text.
+\begin{titlepage}
+\thispagestyle{empty}
+\definecolor{coverPaper}{HTML}{F8F4E9}
+\definecolor{coverInk}{HTML}{123C3C}
+\definecolor{coverBrass}{HTML}{A3682D}
+\definecolor{coverGold}{HTML}{DBB675}
+\definecolor{coverEbony}{HTML}{09282B}
+\begin{tikzpicture}[remember picture,overlay,
+    shift={(current page.north west)},x=1mm,y=-1mm,
+    every node/.style={anchor=base west,inner sep=0pt,text=coverInk},
+    caps/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont
+                       \addfontfeatures{LetterSpace=16}}]
+  \fill[coverPaper] (0,0) rectangle (210,297);
+
+  % The instrument runs off the right edge. Coordinates are relative to
+  % the centre of the four strings, with the bridge at y = 171 mm.
+  \begin{scope}[shift={(192,0)}]
+    \def\bodyOutline{
+      (22,34) -- (0,34)
+      .. controls (-38,34) and (-58,51) .. (-58,86)
+      .. controls (-58,100) and (-51,107) .. (-56,120)
+      .. controls (-35,110) and (-31,168) .. (-61,163)
+      .. controls (-52,178) and (-73,185) .. (-73,223)
+      .. controls (-73,268) and (-44,286) .. (0,286)
+      -- (22,286) -- cycle}
+    \fill[coverInk] \bodyOutline;
+    \begin{scope}
+      \clip \bodyOutline;
+      % Fine spruce grain, with a double line of purfling.
+      \foreach \x in {-73,-72,...,19}
+        \draw[coverPaper!7!coverInk,line width=.18pt] (\x,32) -- (\x,288);
+      \draw[coverGold,line width=.47pt,double=coverInk,double distance=.72mm]
+        (19,37) -- (0,37)
+        .. controls (-36,37) and (-55,53) .. (-55,86)
+        .. controls (-55,99) and (-49,105) .. (-52,116)
+        .. controls (-32,113) and (-29,166) .. (-56,166)
+        .. controls (-51,178) and (-70,189) .. (-70,223)
+        .. controls (-70,266) and (-42,283) .. (0,283) -- (19,283);
+    \end{scope}
+
+    % Fingerboard, sound hole, bridge and tailpiece.
+    \fill[coverEbony] (-9,-1) -- (-15,139) .. controls (0,136) .. (15,139) -- (9,-1) -- cycle;
+    \draw[coverGold,line width=.45pt] (-9,-1) -- (-15,139) .. controls (0,136) .. (15,139) -- (9,-1);
+    \begin{scope}[shift={(-21,146)}]
+      \fill[coverPaper] (0,0) circle (2.3);
+      \fill[coverPaper] (0,0)
+        .. controls (7,-5) and (5,6) .. (1,11)
+        .. controls (-1,16) and (-3,21) .. (-4,25)
+        -- (-1,24) -- (-4.4,26)
+        .. controls (-6,31) and (-7,42) .. (-10,46)
+        .. controls (-13,52) and (-21,51) .. (-20,46)
+        .. controls (-19,44) and (-18,48) .. (-17,48)
+        .. controls (-10,51) and (-10,32) .. (-7,25.7)
+        -- (-10,26.5) -- (-6.5,24.4)
+        .. controls (-3,14) and (8,-1) .. (0,0) -- cycle;
+      \fill[coverPaper] (-18,46) circle (3);
+    \end{scope}
+    \draw[coverGold,line width=2mm] (-14,171) -- (14,171);
+    \draw[coverEbony,line width=1.6pt] (-2,277) -- (-2,286) (2,277) -- (2,286);
+    \fill[coverEbony] (-6,284) rectangle (6,286);
+    \fill[coverEbony] (-11,203) .. controls (0,200) .. (11,203)
+      .. controls (10,220) and (4,256) .. (5,278)
+      .. controls (0,282) .. (-5,278) .. controls (-4,256) and (-10,220) .. cycle;
+    \draw[coverGold,line width=.5pt] (-10.7,207) .. controls (0,204) .. (10.7,207);
+    \foreach \stringno/\weight in {-3/1,-1/.8,1/.6,3/.45}{
+      \draw[coverPaper,line width=\weight pt]
+        ({1.45*\stringno},-1) -- ({2.65*\stringno},171) -- ({2.35*\stringno},211);
+      \fill[coverGold] ({2.35*\stringno},211) circle (.85);
+    }
+  \end{scope}
+
+  \node[caps] at (19,28) {VIOLIN\enspace\textcolor{coverBrass}{/}\enspace
+                           VIOLA\enspace\textcolor{coverBrass}{/}\enspace CELLO};
+  \draw[coverBrass,line width=.7pt] (19,34) -- (49,34);
+
+  \node[font=\fontsize{69}{72}\selectfont] at (18,99) {Galamian};
+  \node[font=\itshape\fontsize{81}{84}\selectfont] at (18,126) {Scales};
+  \node[font=\fontsize{18}{21}\selectfont] at (19,143) {Scale and Arpeggio Exercises};
+
+  \node[caps,text=coverBrass] at (19,222) {ORIGINAL METHOD};
+  \node[font=\fontsize{26}{28}\selectfont] at (19,234) {Ivan Galamian};
+  \draw[coverBrass,line width=.6pt] (19,245) -- (49,245);
+  \node[font=\itshape\fontsize{13}{16}\selectfont] at (19,258) {Re-engraved and edited by};
+  \node[font=\fontsize{16}{18}\selectfont] at (19,267) {WANG Yizhen};
+\end{tikzpicture}
+\end{titlepage}

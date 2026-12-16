@@ -7,14 +7,14 @@
     \clef alto
     \key gis \minor
 
-    gis4 b ais gis ais b cis dis e! fisis gis ais
+    gis4^\markup \fontsize #-3 \bold \center-column { "G" "1" }_2 b ais gis ais b cis dis e! fisis^\markup \fontsize #-3 \bold "(4)" gis^1 ais
     \bar "|"
-    b cis dis e! \clef treble fisis gis ais b cis dis e! fisis
+    b_1 cis \clef treble dis e! fisis^\markup \fontsize #-3 \bold "(4)" gis^1 ais_1 b cis^1_1 dis e! fisis
     \bar "|"
     \break
-    gis fisis e! dis cis b ais gis fisis \clef alto e! dis cis
+    gis^4 fisis^4_4 e! dis cis b^3_4 ais gis fisis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } e!^\markup \fontsize #-3 \bold "2)" dis \clef alto cis
     \bar "|"
-    b ais gis fisis e! dis cis b ais gis b ais
+    b ais_2 gis fisis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } e!^\markup \fontsize #-3 \bold "2)" dis cis b ais gis b ais
     \bar "||"
   }
 }

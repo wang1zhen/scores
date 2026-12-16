@@ -1,3 +1,62 @@
 \chapter{Three-Octave Arpeggios}
-
-TBD
+\begingroup
+\ThreeOctaveTextLayout
+\def\betweenLilyPondSystem#1{\par\vfill\noindent}
+\subsection*{Key of C}
+Use B1, B3, B9 or R1, R3, R9 for groups of nine. Choose one fingering at a time.
+Play dominant sevenths in groups of twelve. For minor and major triads the lower fingering uses the thumb.
+\begin{center}
+\lilypondfile[staffsize=11,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
+\end{center}
+\par\vspace{2mm}
+\lilypondfile[staffsize=10.8,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/001-c.ly}
+\clearpage
+\subsection*{Key of D\ScaleFlat{}}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/002-des.ly}
+\clearpage
+\subsection*{Key of D}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/003-d.ly}
+\clearpage
+\subsection*{Key of E\ScaleFlat{}}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/004-ees.ly}
+\clearpage
+\subsection*{Key of E}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/005-e.ly}
+\clearpage
+\subsection*{Key of F}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/006-f.ly}
+\clearpage
+\subsection*{Key of F\ScaleSharp{}}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/007-fis.ly}
+\clearpage
+\subsection*{Key of G}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/008-g.ly}
+\clearpage
+\subsection*{Key of A\ScaleFlat{}}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/009-aes.ly}
+\clearpage
+\subsection*{Key of A}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/010-a.ly}
+\clearpage
+\subsection*{Key of B\ScaleFlat{}}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/011-bes.ly}
+\clearpage
+\subsection*{Key of B}
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/012-b.ly}
+\clearpage
+\subsection*{Thumb position}
+Apply these fingerings to root-position major and minor arpeggios. Roman numerals indicate strings.
+\par\vspace{2mm}
+\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/013-thumb.ly}
+\endgroup

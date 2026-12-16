@@ -7,14 +7,14 @@
     \clef treble
     \key ees \major
 
-    ees,4 g f ees f g aes bes c d ees f
+    ees,4^\markup \fontsize #-3 \bold \center-column { "D" "1" }_\markup \fontsize #-3 \bold \center-column { "2" "G" } g f ees f g aes bes c d ees^1 f
     \bar "|"
-    g aes bes c d ees f g aes bes c d
+    g_1 aes bes c d \ottava #1 ees^1 f_1 g aes^1_1 bes c d
     \bar "|"
     \break
-    ees d c bes aes g f ees d c bes aes
+    ees^4_4 d^4_4 c bes aes g^3_3 f ees \ottava #0 d^3_3 c_\markup \fontsize #-3 \bold \circle "R" bes aes
     \bar "|"
-    g f ees d c bes aes g f ees g f
+    g f ees d^3 c bes aes g f ees g f
     \bar "||"
   }
 }

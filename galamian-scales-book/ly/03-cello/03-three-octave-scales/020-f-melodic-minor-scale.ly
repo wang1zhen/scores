@@ -7,16 +7,14 @@
     \clef bass
     \key f \minor
 
-    f4 aes g f g aes bes c d e f g
+    f4^1 aes^4 g^3 f^1 g^3_0 aes^4_1 bes^1_2 c d^4_0 e^1_1 f g
     \bar "|"
-    \clef treble
-    aes bes c d e f g aes bes c d e
+    aes^1 bes c \clef treble d^1 e f g^1 aes bes^1 c d^1 e
     \bar "|"
     \break
-    f ees des c bes aes g f ees des c bes
+    f^3 ees des c^2 bes aes^2 g f^4 ees des \clef bass c^4 bes
     \bar "|"
-    \clef bass
-    aes g f ees des c bes aes g f aes g
+    aes g^4 f ees des^4 c bes aes^4 g f aes g
     \bar "||"
   }
 }

@@ -7,16 +7,14 @@
     \clef bass
     \key bes \major
 
-    bes4 d c bes c d ees f g a bes c
+    bes4^1 d^4 c^2 bes c d^\markup \fontsize #-3 \bold \center-column { "(0)" "4" } ees^1 f g a^0 bes^1 c^2
     \bar "|"
-    \clef treble
-    d ees f g a bes c d ees f g a
+    \clef treble d^1 ees f g^1 a bes c^1 d ees^1 f g^1 a
     \bar "|"
     \break
-    bes a g f ees d c bes a g f ees
+    bes^3 a g f^2 ees d^2 c bes^3 a g f^4 ees
     \bar "|"
-    \clef bass
-    d c bes a g f ees d c bes d c
+    \clef bass d c^2 bes a^0 g^4 f ees d^\markup \fontsize #-3 \bold \center-column { "(0)" "4" } c^2 bes^1 d c
     \bar "||"
   }
 }

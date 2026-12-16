@@ -24,295 +24,322 @@ the value of the quarter note remains the same throughout. Choose a slow tempo a
 (\lilypondfile[inline=-0.28,staffsize=8.8,ragged-right]{ly/03-cello/03-three-octave-scales/002-quarter-note.ly}=50--60),
 then gradually increase it. The exercise may also be practiced in reverse as a
 \textit{Retardation Exercise} by starting at the end with the thirty-second notes and finishing
-with the eighth notes.
+with the quarter notes.
 
 \vspace{2.2mm}
 
 \lilypondfile[
-  staffsize=11.0,
-  line-width=170\mm
+  staffsize=10.6,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/003-acceleration-exercise-demo.ly}
 
 \vspace{1.0mm}
 
+
+\noindent\textit{Fingering.} The upper and lower numbers give alternative fingerings. In harmonic minor the lower fingering avoids stretching between the sixth and seventh degrees. Roman numerals indicate strings. See the Duport examples at the end of this chapter.
+
+\clearpage
+
 \ScaleExampleName{C Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/004-c-major-scale.ly}
-\clearpage
+
+\ScaleExampleGap
 
 \ScaleExampleName{C Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/005-c-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{C Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/006-c-harmonic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{D\ScaleFlat{} Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/007-d-flat-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{C\ScaleSharp{} Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/008-c-sharp-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{C\ScaleSharp{} Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/009-c-sharp-harmonic-minor-scale.ly}
+
 \clearpage
 
 \ScaleExampleName{D Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/010-d-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{D Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/011-d-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{D Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/012-d-harmonic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{E\ScaleFlat{} Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/013-e-flat-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{D\ScaleSharp{} Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/014-d-sharp-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{D\ScaleSharp{} Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/015-d-sharp-harmonic-minor-scale.ly}
+
 \clearpage
 
 \ScaleExampleName{E Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/016-e-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{E Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/017-e-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{E Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/018-e-harmonic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{F Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/019-f-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{F Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/020-f-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{F Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/021-f-harmonic-minor-scale.ly}
+
 \clearpage
 
 \ScaleExampleName{F\ScaleSharp{} Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/022-f-sharp-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{F\ScaleSharp{} Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/023-f-sharp-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{F\ScaleSharp{} Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/024-f-sharp-harmonic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{G Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/025-g-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{G Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/026-g-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{G Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/027-g-harmonic-minor-scale.ly}
+
 \clearpage
 
 \ScaleExampleName{A\ScaleFlat{} Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/028-a-flat-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{G\ScaleSharp{} Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/029-g-sharp-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/030-g-sharp-harmonic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{A Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/031-a-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{A Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/032-a-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{A Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/033-a-harmonic-minor-scale.ly}
+
 \clearpage
 
 \ScaleExampleName{B\ScaleFlat{} Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/034-b-flat-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{A\ScaleSharp{} Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/035-a-sharp-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{A\ScaleSharp{} Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/036-a-sharp-harmonic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{B Major}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/037-b-major-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{B Melodic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/038-b-melodic-minor-scale.ly}
 
 \ScaleExampleGap
 
 \ScaleExampleName{B Harmonic Minor}
 \lilypondfile[
-  staffsize=11.5,
-  line-width=170\mm
+  staffsize=12.5,
+  line-width=186\mm
 ]{ly/03-cello/03-three-octave-scales/039-b-harmonic-minor-scale.ly}
+
+\clearpage
+
+\noindent\textbf{Jean Louis Duport's alternate fingerings}\par
+\medskip
+\noindent\textit{System 1 (above).} Group the first two octaves in threes. In the third octave, use 1--2, 1--2, 1--2--3.\par
+\smallskip
+\noindent\textit{System 2 (below).} Keep the groups of three through the third octave. Play 1--2--3 on the D string, then thumb--1--2--3 on the A string. Both systems avoid open strings except for the low C.\par
+\bigskip
+\ScaleExampleName{Duport --- C Major}
+\lilypondfile[staffsize=12.5,line-width=186\mm]{ly/03-cello/03-three-octave-scales/040-duport-c-major.ly}
+
+\vspace{12mm}
+
+\ScaleExampleName{Duport --- F\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=12.5,line-width=186\mm]{ly/03-cello/03-three-octave-scales/041-duport-f-sharp-melodic-minor.ly}
 
 \endgroup

@@ -9,12 +9,12 @@
 
     aes,4 c bes aes bes c des ees f g aes bes
     \bar "|"
-    c des ees f g aes bes c des ees f g
+    c des^\markup \fontsize #-3 \bold \center-column { "(3)" "1" }_1 ees f g aes^\markup \fontsize #-3 \bold "(1)" bes c_1 des^1 ees_1 f g
     \bar "|"
     \break
-    aes g f ees des c bes aes g f ees des
+    aes^4 g^4 f ees des_4 c^3 bes aes g^2 f ees des
     \bar "|"
-    c bes aes g f ees des c bes aes c bes
+    c_2 bes aes g f ees des c bes aes c bes
     \bar "||"
   }
 }

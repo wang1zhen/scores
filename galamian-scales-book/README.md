@@ -4,7 +4,7 @@ An ElegantBook/LilyPond edition of Galamian scale and arpeggio exercises for
 violin, viola, and cello. The front matter includes Ivan Galamian and Frederick
 Neumann's original English preface with its bowing and rhythm examples.
 
-This is a work-in-progress version 0.2. The Preface and Chapter 3 for violin,
+This is a work-in-progress version 0.2. The Preface and Chapters 3 and 7 for violin,
 viola, and cello are currently engraved; the remaining chapters are
 placeholders.
 
@@ -12,10 +12,71 @@ The completed three-octave scales use the scale-degree form
 `132123456712 | 345671234567 | 176543217654 | 321765432132`, without an
 additional final tonic.
 
+## Three-octave studies
+
+Each instrument has an acceleration exercise and 36 scales covering all twelve
+tonics in major, melodic minor and harmonic minor. The printed fingerings
+mark changes and alternatives. Unmarked notes are left open as in the sources.
+The book retains its key spellings, 48-note cycle and seven acceleration
+patterns, including the slower warm-up for violin.
+
+| Instrument | PDF pages in source | Additional material |
+| --- | --- | --- |
+| Violin | 9–17 | G major starting on G4 |
+| Viola | 36–44 | Underlined third fingering across both sides of the staff |
+| Cello | 17–25 | Duport's two systems for C major and F-sharp melodic minor |
+
+Follow one side of the staff at a time. Parentheses indicate alternatives.
+For the lower viola fingering skip parenthesized numbers. Letters name
+strings, and a circled R means to stay in position. For cello, Roman numerals
+identify strings. The lower harmonic minor fingerings avoid wide stretches.
+
+Run `make editions` here to create `build/three-octave/Three-Octave-Studies.zip`
+and the individual standalone `.ly`, `.pdf` and `.mscz` files for each instrument.
+Edit the numbered LilyPond snippets in `ly/` and rebuild to keep both editions
+in sync. The exporter uses the chapter's fixed acceleration rhythms and reads
+fingerings, clefs and octave lines from the snippets. It applies native
+MuseScore fingerings after MusicXML import, then reopens each score to
+verify pitch spelling, octave, fingering text and placement.
+
+## Three-octave arpeggios
+
+Run `make arpeggios` to write individual LilyPond, PDF and MuseScore files and
+`build/three-octave-arpeggios/Three-Octave-Arpeggios.zip`. Edit the numbered
+LilyPond sources in each instrument’s `07-three-octave-arpeggios/` folder.
+Each file is one page. Comments such as `% 2.5` identify the second bass
+pitch and the fifth pattern. Patterns 11–14 form the twelve-note series.
+Pattern 15 contains the three additional cello examples.
+
+| Instrument | PDF pages in source | Contents |
+| --- | --- | --- |
+| Violin | 34–48 | 119 arpeggios in the first series and 48 in the second |
+| Viola | 45–58 | Same order a fifth lower, with optional notes and a third fingering |
+| Cello | 32–44 | 120 arpeggios including the seventh chords and 3 thumb-position studies |
+
+In the viola part, for Nos. 5 and 10 of the first
+series, include the parenthesized notes for the lower fingering or omit
+them for the upper fingering. Follow the underlines across both sides for
+the third option. The cello uses the lower major and minor fingerings for
+thumb position. Roman numerals name strings.
+
+The edition keeps each ascent and descent together on one line. It retains the printed
+shifts, alternatives and string cues, with grouped alternatives written
+against individual notes. The rhythm models are shown on a single line
+in LilyPond and on a repeated staff pitch in MuseScore. Handwritten
+annotations are excluded. The closing whole notes belong to the series,
+so there is no extra bass note after every arpeggio.
+
+`make check` validates the chapter order, pitch spelling, three-octave
+ranges, measure boundaries, optional notes and open-string pitches.
+MuseScore export also checks the instrument and reads the saved file
+back through MusicXML to compare pitches and fingering placements.
+
 ## Requirements
 
 - The sources target LilyPond 2.24.4; local builds are also verified with 2.26.0.
 - LuaLaTeX and `latexmk` for the complete book.
+- MuseScore Studio 4 (`mscore` or `musescore`) for `make editions` and `make arpeggios`, tested with 4.7.8.
 
 `elegantbook.cls` is vendored from ElegantBook 4.7, so no system-wide
 ElegantBook installation is required. Its LPPL license is preserved as
@@ -42,8 +103,9 @@ Snippet and chapter output directories preserve the instrument/source hierarchy
 to avoid collisions between identically named examples. Bibliography commands
 are skipped when the authored sources contain no bibliography or citations.
 
-`make check` verifies all 108 completed scales against the 48-note pattern,
-including spelling, octaves and descending melodic minor. To generate a
+`make check` checks all 111 examples against the 48-note pattern,
+including spelling, octaves, descending melodic minor, fingering coverage
+and open strings. To generate a
 pitch-only draft without overwriting existing music:
 
 ```sh

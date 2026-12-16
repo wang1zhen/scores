@@ -7,14 +7,14 @@
     \clef treble
     \key fis \major
 
-    fis,4 ais gis fis gis ais b cis dis eis fis gis
+    fis,4^1_2 ais gis fis gis ais b cis dis_1 eis fis^1 gis
     \bar "|"
-    ais b cis dis eis fis gis ais b cis dis eis
+    ais b cis_1 \ottava #1 dis eis_1 fis^1 gis_1 ais b^1_1 cis dis eis
     \bar "|"
     \break
-    fis eis dis cis b ais gis fis eis dis cis b
+    fis^4_4 eis^4_4 dis cis b ais^3_3 gis fis eis^3_4 dis \ottava #0 cis b
     \bar "|"
-    ais gis fis eis dis cis b ais gis fis ais gis
+    ais_3 gis fis eis^3 dis cis b ais gis fis ais gis
     \bar "||"
   }
 }

@@ -15,6 +15,10 @@
     \override BarNumber.stencil = ##f
     \override TupletNumber.font-size = #-2.5
     \override TupletBracket.bracket-visibility = ##t
+    \override TupletBracket.direction = #UP
+    \override TupletBracket.padding = #0.9
+    \override Fingering.avoid-slur = #'outside
+    \override Fingering.padding = #0.45
     \override Slur.height-limit = #2.1
   }
   \context {
@@ -39,12 +43,12 @@
     \time 2/4
     g,4^\downbow( b^\upbow) | a^\downbow( g^\upbow) |
     a^\downbow( b^\upbow) | c^\markup \italic "sim."( d) |
-    e( fis) | g( a) | \clef treble b( c) | d( e) |
-    fis( g) | a( b) |
-    c( d) | e( fis) | \break
-    g( fis) | e( d) |
-    c( b) | a( g) | fis( e) | d( c) |
-    \clef bass b( a) | g( fis) |
+    e( fis) | g( a) | b( c) | d( e) |
+    fis( g) | \clef treble a( b) |
+    c( d) | e^1( fis) | \break
+    g^3( fis) | e( d^4) |
+    c( b) | \clef bass a^4( g) | fis( e) | d( c) |
+    b( a) | g( fis) |
     e( d) | c( b) | a4( g) | b( a) \bar "||"
     \set Timing.measurePosition = #(ly:make-moment 0)
     \break
@@ -52,13 +56,13 @@
     % Quarter-note triplets: one three-note bow per measure.
     \tuplet 3/2 { g4( b a) } |
     \tuplet 3/2 { g( a b) } |
+    \omit TupletNumber
+    \omit TupletBracket
     \tuplet 3/2 { c( d e) } | \tuplet 3/2 { fis( g a) } |
-    \clef treble
     \tuplet 3/2 { b( c d) } | \tuplet 3/2 { e( fis g) } |
-    \tuplet 3/2 { a( b c) } | \tuplet 3/2 { d( e fis) } | \break
-    \tuplet 3/2 { g( fis e) } | \tuplet 3/2 { d( c b) } |
-    \tuplet 3/2 { a( g fis) } | \tuplet 3/2 { e( d c) } |
-    \clef bass
+    \tuplet 3/2 { \clef treble a_1( b^1 c_1) } | \tuplet 3/2 { d( e^1_1 fis) } | \break
+    \tuplet 3/2 { g^3( fis e) } | \tuplet 3/2 { d^4_2( c b_3) } |
+    \tuplet 3/2 { \clef bass a^4( g_2 fis) } | \tuplet 3/2 { e( d c) } |
     \tuplet 3/2 { b( a g) } | \tuplet 3/2 { fis( e d) } |
     \tuplet 3/2 { c( b a) } | \tuplet 3/2 { g( b a) }
     \bar "||"
@@ -67,12 +71,12 @@
 
     % Eighth notes: four notes per bow.
     g8( b a g) | a( b c d) |
-    e( fis g a) | \clef treble b( c d e) |
-    fis( g a b) |
-    c( d e fis) |
-    g( fis e d) |
-    c( b a g) | fis( e d c) |
-    \clef bass b( a g fis) |
+    e( fis g a) | b( c d e) |
+    \clef treble fis( g a^4_1 b^1) |
+    c_1( d e^1_1 fis) |
+    g^3( fis e d^4_2) |
+    c( b_3 a^4 g_2) | \clef bass fis( e d c) |
+    b( a g fis) |
     e( d c b) | a8( [ g b a ]) \bar "||"
     \set Timing.measurePosition = #(ly:make-moment 0)
     \break
@@ -84,13 +88,11 @@
     \omit TupletNumber
     \omit TupletBracket
     \tuplet 3/2 { c( d e) } \tuplet 3/2 { fis( g a) } |
-    \clef treble
     \tuplet 3/2 { b( c d) } \tuplet 3/2 { e( fis g) } |
-    \tuplet 3/2 { a( b c) } \tuplet 3/2 { d( e fis) } |
-    \tuplet 3/2 { g( fis e) }
-    \tuplet 3/2 { d( c b) } |
-    \tuplet 3/2 { a( g fis) } \tuplet 3/2 { e( d c) } |
-    \clef bass
+    \tuplet 3/2 { \clef treble a_1( b^1 c_1) } \tuplet 3/2 { d( e^1_1 fis) } |
+    \tuplet 3/2 { g^3( fis e) }
+    \tuplet 3/2 { d^4_2( c b_3) } |
+    \tuplet 3/2 { \clef bass a^4( g_2 fis) } \tuplet 3/2 { e( d c) } |
     \tuplet 3/2 { b( a g) } \tuplet 3/2 { fis( e d) } |
     \tuplet 3/2 { c( b a) } \tuplet 3/2 { g( [ b a ]) }
     \bar "||"
@@ -102,14 +104,12 @@
       \set stemLeftBeamCount = #1 a b c d ]) |
     e( [ fis g \set stemRightBeamCount = #1 a
       \set stemLeftBeamCount = #1 b c d e ]) |
-    \clef treble
-    fis( [ g a \set stemRightBeamCount = #1 b
-      \set stemLeftBeamCount = #1 c d e fis ]) |
-    g( [ fis e \set stemRightBeamCount = #1 d
-      \set stemLeftBeamCount = #1 c b a g ]) |
-    fis( [ e d \set stemRightBeamCount = #1 c
+    \clef treble fis( [ g a_1 \set stemRightBeamCount = #1 b^1
+      \set stemLeftBeamCount = #1 c_1 d e^1_1 fis ]) |
+    g^3( [ fis e \set stemRightBeamCount = #1 d^4_2
+      \set stemLeftBeamCount = #1 c b_3 a^4 g_2 ]) |
+    \clef bass fis( [ e d \set stemRightBeamCount = #1 c
       \set stemLeftBeamCount = #1 b a g fis ]) |
-    \clef bass
     e( [ d c \set stemRightBeamCount = #1 b
       \set stemLeftBeamCount = #1 a g b a ]) \bar "||"
     \set Timing.measurePosition = #(ly:make-moment 0)
@@ -120,20 +120,18 @@
     \undo \omit TupletBracket
     \tuplet 6/4 { g16( [ b \set stemRightBeamCount = #1 a
       \set stemLeftBeamCount = #1 g a b ]) }
-    \tuplet 6/4 { c( [ d \set stemRightBeamCount = #1 e
-      \set stemLeftBeamCount = #1 fis g a ]) } |
-    \clef treble
     \omit TupletNumber
     \omit TupletBracket
+    \tuplet 6/4 { c( [ d \set stemRightBeamCount = #1 e
+      \set stemLeftBeamCount = #1 fis g a ]) } |
     \tuplet 6/4 { b( [ c \set stemRightBeamCount = #1 d
       \set stemLeftBeamCount = #1 e fis g ]) }
-    \tuplet 6/4 { a( [ b \set stemRightBeamCount = #1 c
-      \set stemLeftBeamCount = #1 d e fis ]) } |
-    \tuplet 6/4 { g( [ fis \set stemRightBeamCount = #1 e
-      \set stemLeftBeamCount = #1 d c b ]) }
-    \tuplet 6/4 { a( [ g \set stemRightBeamCount = #1 fis
+    \tuplet 6/4 { \clef treble a_1( [ b^1 \set stemRightBeamCount = #1 c_1
+      \set stemLeftBeamCount = #1 d e^1_1 fis ]) } |
+    \tuplet 6/4 { g^3( [ fis \set stemRightBeamCount = #1 e
+      \set stemLeftBeamCount = #1 d^4_2 c b_3 ]) }
+    \tuplet 6/4 { \clef bass a^4( [ g_2 \set stemRightBeamCount = #1 fis
       \set stemLeftBeamCount = #1 e d c ]) } |
-    \clef bass
     \tuplet 6/4 { b( [ a \set stemRightBeamCount = #1 g
       \set stemLeftBeamCount = #1 fis e d ]) }
     \tuplet 6/4 { c( [ b \set stemRightBeamCount = #1 a
@@ -149,14 +147,12 @@
       \set stemLeftBeamCount = #1 a b c d ]
       e [ fis g \set stemRightBeamCount = #1 a
       \set stemLeftBeamCount = #1 b c d e ]
-      \clef treble
-      fis [ g a \set stemRightBeamCount = #1 b
-      \set stemLeftBeamCount = #1 c d e fis ]) |
-    g32( [ fis e \set stemRightBeamCount = #1 d
-      \set stemLeftBeamCount = #1 c b a g ]
-      fis [ e d \set stemRightBeamCount = #1 c
+      \clef treble fis [ g a_1 \set stemRightBeamCount = #1 b^1
+      \set stemLeftBeamCount = #1 c_1 d e^1_1 fis ]) |
+    g32^3( [ fis e \set stemRightBeamCount = #1 d^4_2
+      \set stemLeftBeamCount = #1 c b_3 a^4 g_2 ]
+      \clef bass fis [ e d \set stemRightBeamCount = #1 c
       \set stemLeftBeamCount = #1 b a g fis ]
-      \clef bass
       e [ d c \set stemRightBeamCount = #1 b
       \set stemLeftBeamCount = #1 a g b a ])
     \bar "|."

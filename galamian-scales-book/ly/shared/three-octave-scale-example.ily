@@ -19,6 +19,8 @@
   }
   \context {
     \Staff
+    \override Fingering.font-size = #-4
+    \override Fingering.padding = #0.45
     \override Clef.full-size-change = ##t
     \remove "Time_signature_engraver"
   }

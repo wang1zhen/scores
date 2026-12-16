@@ -9,12 +9,12 @@
 
     a,4 cis b a b cis d e fis gis a b
     \bar "|"
-    cis d e fis gis a b cis d e fis gis
+    cis d^\markup \fontsize #-3 \bold \center-column { "(3)" "1" }_1 e fis gis a^\markup \fontsize #-3 \bold "(1)" b cis_1 \ottava #1 d^1 e_1 fis gis
     \bar "|"
     \break
-    a gis fis e d cis b a gis fis e d
+    a^4 gis^4 fis e d_4 \ottava #0 cis^3 b a gis^2 fis e d
     \bar "|"
-    cis b a gis fis e d cis b a cis b
+    cis_2 b a gis fis e d cis b a cis b
     \bar "||"
   }
 }

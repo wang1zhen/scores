@@ -7,16 +7,14 @@
     \clef bass
     \key ais \minor
 
-    ais4 cis bis ais bis cis dis eis fis gisis ais bis
+    ais4^1 cis^4 bis^3 ais bis cis dis^1 eis fis gisis^1_0 ais_1 bis^4_3
     \bar "|"
-    \clef treble
-    cis dis eis fis gisis ais bis cis dis eis fis gisis
+    \clef treble cis^1_4 dis_1 eis^4 fis^1_4 gisis^2_1 ais^3_2 bis^1_1 cis dis^1 eis_1 fis^1 gisis^2_1
     \bar "|"
     \break
-    ais gisis fis eis dis cis bis ais gisis fis eis dis
+    ais^3_2 gisis fis_2 eis^2 dis_3 cis^2 bis ais^3_2 gisis^2 fis_4 eis^4 dis
     \bar "|"
-    \clef bass
-    cis bis ais gisis fis eis dis cis bis ais cis bis
+    \clef bass cis_4 bis^4 ais gisis^1_0 fis^4_4 eis dis cis^4 bis ais cis bis
     \bar "||"
   }
 }

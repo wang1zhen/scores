@@ -7,14 +7,14 @@
     \clef alto
     \key g \minor
 
-    g4 bes a g a bes c d e! fis g a
+    g4^0_\markup \fontsize #-3 \bold \underline "2" bes a g a bes c d e! fis g^1 a
     \bar "|"
-    bes c d e! \clef treble fis g a bes c d e! fis
+    bes_\markup \fontsize #-3 \bold \underline "(1)" c \clef treble d e! fis g^1_1 a_\markup \fontsize #-3 \bold \underline "(1)" bes c^1_\markup \fontsize #-3 \bold \underline "1" d e! fis
     \bar "|"
     \break
-    g f ees d c bes a g f \clef alto ees d c
+    g^4_\markup \fontsize #-3 \bold \underline "4" f^3_\markup \fontsize #-3 \bold \underline "3" ees d^\markup \fontsize #-3 \bold \underline "3" c_3 bes a^\markup \fontsize #-3 \bold \center-column { "A" "4" }_\markup \fontsize #-3 \bold \underline "(3)" g_4 f ees d^3 \clef alto c
     \bar "|"
-    bes a g f ees d c bes a g bes a
+    bes a_\markup \fontsize #-3 \bold \underline "(2)" g f ees d c bes a g bes a
     \bar "||"
   }
 }

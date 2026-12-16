@@ -7,16 +7,14 @@
     \clef bass
     \key aes \major
 
-    aes4 c bes aes bes c des ees f g aes bes
+    aes4^1 c^4 bes^2 aes bes c des^1 ees f g^1 aes bes
     \bar "|"
-    \clef treble
-    c des ees f g aes bes c des ees f g
+    \clef treble c^1 des ees f^1 g^\markup \fontsize #-3 \bold \center-column { "(2" "3" } aes^\markup \fontsize #-3 \bold \center-column { "3)" "4" } bes^1 c des^1 ees f^1 g
     \bar "|"
     \break
-    aes g f ees des c bes aes g f ees des
+    aes^3 g f ees^2 des c^2 bes aes^\markup \fontsize #-3 \bold \center-column { "(3" "4" } g^\markup \fontsize #-3 \bold \center-column { "2)" "3" } f ees^4 des
     \bar "|"
-    \clef bass
-    c bes aes g f ees des c bes aes c bes
+    \clef bass c bes^4 aes g f^4 ees des c^4 bes aes c bes
     \bar "||"
   }
 }

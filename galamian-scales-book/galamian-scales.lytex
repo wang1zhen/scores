@@ -2,14 +2,19 @@
 
 \title{Galamian Scales}
 \subtitle{Scale and Arpeggio Exercises}
-\author{WANG Yizhen}
-\date{August 2026}
-\version{0.2}
+\author{Ivan Galamian}
+\date{}
+
+% Omit automatic creation and modification timestamps from the PDF.
+\ifluatex
+  \pdfvariable suppressoptionalinfo 96\relax
+\fi
 
 \hypersetup{
   pdftitle={Galamian Scales},
-  pdfauthor={WANG Yizhen},
-  pdfsubject={Scale and Arpeggio Exercises}
+  pdfauthor={Ivan Galamian},
+  pdfkeywords={violin, viola, cello, scales, arpeggios},
+  pdfsubject={Scale and Arpeggio Exercises for Violin, Viola and Cello}
 }
 
 % Chapters restart within each instrumental Part, while PDF destinations
@@ -27,21 +32,7 @@
 % enabled only when the Preface begins at roman page i.
 \hypersetup{pageanchor=false}
 
-\begin{titlepage}
-  \centering
-  \vspace*{0.22\textheight}
-  {\color{main}\rule{0.65\textwidth}{1.2pt}\par}
-  \vspace{2.2em}
-  {\Huge\bfseries Galamian Scales\par}
-  \vspace{1.2em}
-  {\Large Scale and Arpeggio Exercises\par}
-  \vfill
-  {\large WANG Yizhen\par}
-  \vspace{0.5em}
-  {August 2026\par}
-  \vspace{2em}
-  {\color{main}\rule{0.65\textwidth}{1.2pt}\par}
-\end{titlepage}
+\input{lytex/00-frontmatter/cover.tex}
 \pagenumbering{gobble}
 \tableofcontents
 \clearpage

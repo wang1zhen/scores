@@ -9,12 +9,12 @@
 
     c4 ees d c d ees f g aes b c d
     \bar "|"
-    ees f g aes b c d ees \clef treble f g aes b
+    ees f g^\markup \fontsize #-3 \bold \center-column { "(3)" "1" } aes_1 b c \clef treble d^\markup \fontsize #-3 \bold "(1)" ees f^1 g_1 aes b
     \bar "|"
     \break
-    c b aes g f \clef alto ees d c b aes g f
+    c^4 b^4 aes g f_3 ees^\markup \fontsize #-3 \bold \center-column { "A" "4" } d \clef alto c b aes g f
     \bar "|"
-    ees d c b aes g f ees d c ees d
+    ees d c b_2 aes g f ees d c ees d
     \bar "||"
   }
 }

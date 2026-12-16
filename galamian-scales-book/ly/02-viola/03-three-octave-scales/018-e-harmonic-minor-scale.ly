@@ -7,14 +7,14 @@
     \clef alto
     \key e \minor
 
-    e4 g fis e fis g a b c dis e fis
+    e4^1_2 g fis e fis g a b c^1_1 dis e fis
     \bar "|"
-    g a b c dis e \clef treble fis g a b c dis
+    g a b^1 c_1 \clef treble dis e fis^1 g a^1 b_1 c dis
     \bar "|"
     \break
-    e dis c b a g fis \clef alto e dis c b a
+    e^4 dis^4 c b a_4 g^4 fis e dis \clef alto c b a
     \bar "|"
-    g fis e dis c b a g fis e g fis
+    g_3 fis e dis c b^1 a g fis e g fis
     \bar "||"
   }
 }

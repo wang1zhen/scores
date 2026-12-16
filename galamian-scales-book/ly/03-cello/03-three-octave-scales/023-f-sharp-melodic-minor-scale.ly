@@ -7,16 +7,14 @@
     \clef bass
     \key fis \minor
 
-    fis4 a gis fis gis a b cis dis eis fis gis
+    fis4^1 a^4 gis^3 fis gis a b^1 cis dis eis^1 fis gis
     \bar "|"
-    \clef treble
-    a b cis dis eis fis gis a b cis dis eis
+    a^0 b^1 cis^3 \clef treble dis^1 eis fis gis^1 a b^1 cis dis^1 eis
     \bar "|"
     \break
-    fis e d cis b a gis fis e d cis b
+    fis^3 e d cis^2 b a^2 gis fis^4 e d \clef bass cis^3 b
     \bar "|"
-    \clef bass
-    a gis fis e d cis b a gis fis a gis
+    a^0 gis^4 fis e d^4 cis b a^4 gis fis a gis
     \bar "||"
   }
 }

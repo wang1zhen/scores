@@ -42,6 +42,10 @@ def lily_pitch(ordinal: int, alteration: int) -> str:
     return LETTERS[letter] + ("is" * alteration if alteration > 0 else "es" * -alteration) + ("'" * (octave - 3) if octave >= 3 else "," * (3 - octave))
 
 
+# Named groups keep pitch spelling and octave separate from fingerings.
+NOTE = re.compile(r"(?<![A-Za-z\\])(?P<pitch>[a-g](?:is|es)*)(?P<octave>[',]*)[!?]?\d*(?![A-Za-z])")
+
+
 def read_scale(source: str) -> tuple[str, list[tuple[int, int]]]:
     reference = re.search(r"\\relative\s+([a-g](?:is|es)*)([',]*)", source)
     key = re.search(r"\\key\s+([a-g](?:is|es)*)\s+\\(?:major|minor)", source)
@@ -51,12 +55,12 @@ def read_scale(source: str) -> tuple[str, list[tuple[int, int]]]:
     previous = letter + 7 * (3 + reference[2].count("'") - reference[2].count(","))
     music = source[key.end():]
     music = re.sub(r'\\clef\s+(?:"[^"]+"|\w+)|\\bar\s+"[^"]*"|\\break|%[^\n]*', "", music)
-    matches = list(re.finditer(r"(?<![A-Za-z\\])([a-g](?:is|es)*)([',]*)(?:[!?])?(?:\d+)?(?![A-Za-z])", music))
+    matches = NOTE.finditer(music)
     notes = []
     for match in matches:
-        letter, alteration = pitch_name(match[1])
+        letter, alteration = pitch_name(match["pitch"])
         ordinal = previous + (letter - previous % 7 + 3) % 7 - 3
-        ordinal += 7 * (match[2].count("'") - match[2].count(","))
+        ordinal += 7 * (match["octave"].count("'") - match["octave"].count(","))
         notes.append((ordinal, alteration))
         previous = ordinal
     return key[1], notes
@@ -64,24 +68,38 @@ def read_scale(source: str) -> tuple[str, list[tuple[int, int]]]:
 
 def check_book() -> list[str]:
     errors, count = [], 0
-    for directory in ["01-violin", "02-viola", "03-cello"]:
+    for directory, total, lowest in [("01-violin", 37, 43), ("02-viola", 36, 36), ("03-cello", 38, 24)]:
         sources = [p for p in sorted((BOOK / "ly" / directory / "03-three-octave-scales").glob("*.ly"))
                    if int(p.name[:3]) >= 4]
-        if len(sources) != 36:
-            errors.append(f"{directory}: expected 36 scales, found {len(sources)}")
+        if [int(p.name[:3]) for p in sources] != list(range(4, 4 + total)):
+            errors.append(f"{directory}: expected {total} consecutive examples, found {len(sources)}")
         for path in sources:
             count += 1
             mode = "melodic-minor" if "melodic-minor" in path.name else "harmonic-minor" if "harmonic-minor" in path.name else "major"
-            tonic, notes = read_scale(path.read_text())
+            source = path.read_text()
+            tonic, notes = read_scale(source)
+            halves = source.split(r"\break")
+            if len(halves) != 2 or not all(re.search(r"[\^_](?:[0-4]|\\markup)", h) for h in halves):
+                errors.append(f"{path.relative_to(BOOK)}: missing fingering on ascent or descent")
             if len(notes) != 48:
                 errors.append(f"{path.relative_to(BOOK)}: expected 48 pitches, found {len(notes)}")
                 continue
+            # An open string must match the instrument and sounding octave.
+            music = source.split(r"\key ", 1)[1].split("\n", 1)[1]
+            music = re.sub(r'%[^\n]*|\\clef\s+\w+', '', music)
+            for index, attack in enumerate(NOTE.finditer(music), 1):
+                if not re.match(r"(?:[\^_][1-4])?[\^_]0", music[attack.end():]):
+                    continue
+                ordinal, alteration = notes[index-1]
+                pitch = ordinal // 7 * 12 + NATURAL[ordinal % 7] + alteration
+                if pitch - lowest not in (0, 7, 14, 21):
+                    errors.append(f"{path.relative_to(BOOK)}: note {index}: invalid open string")
             wanted = expected(tonic, notes[0][0] // 7, mode)
             for index, (actual, target) in enumerate(zip(notes, wanted), 1):
                 if actual != target:
                     errors.append(f"{path.relative_to(BOOK)}: note {index}: {lily_pitch(*actual)} != {lily_pitch(*target)}")
     if not errors:
-        print(f"Checked {count} scales: 48 pitches, degree order, spelling and ascending/descending modes")
+        print(f"Checked {count} examples: pitches, modes, fingering coverage and open strings")
     return errors
 
 

@@ -7,14 +7,14 @@
     \clef alto
     \key fis \minor
 
-    fis4 a gis fis gis a b cis d eis fis gis
+    fis4^1_2 a gis fis gis a b cis d^1 eis fis gis
     \bar "|"
-    a b cis d \clef treble eis fis gis a b cis d eis
+    a_1 b cis \clef treble d eis fis gis^1_1 a b^1_1 cis d eis
     \bar "|"
     \break
-    fis eis d cis b a gis fis eis \clef alto d cis b
+    fis^4_4 eis^4_4 d cis b a^4_4 gis fis eis d \clef alto cis b
     \bar "|"
-    a gis fis eis d cis b a gis fis a gis
+    a gis_2 fis eis d cis^1 b a gis fis a gis
     \bar "||"
   }
 }

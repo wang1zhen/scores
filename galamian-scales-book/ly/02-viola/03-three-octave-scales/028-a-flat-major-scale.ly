@@ -7,14 +7,14 @@
     \clef alto
     \key aes \major
 
-    aes4 c bes aes bes c des ees f g aes bes
+    aes4^\markup \fontsize #-3 \bold \center-column { "G" "1" }_\markup \fontsize #-3 \bold \center-column { "2" "C" } c bes aes bes c des ees f g aes^1 bes
     \bar "|"
-    c des ees \clef treble f g aes bes c des ees f g
+    \clef treble c_\markup \fontsize #-3 \bold \center-column { "1" "D" } des ees f g aes^1 bes_1 c des^1_1 ees f g
     \bar "|"
     \break
-    aes g f ees des c bes aes g f \clef alto ees des
+    aes^4_4 g^4_4 f ees des c^3_3 bes aes g^3_3 f_\markup \fontsize #-3 \bold \circle "R" ees des
     \bar "|"
-    c bes aes g f ees des c bes aes c bes
+    \clef alto c bes aes g^3 f ees des c bes aes c bes
     \bar "||"
   }
 }

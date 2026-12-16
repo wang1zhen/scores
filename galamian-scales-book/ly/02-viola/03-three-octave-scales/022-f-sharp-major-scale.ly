@@ -7,12 +7,12 @@
     \clef alto
     \key fis \major
 
-    fis4 ais gis fis gis ais b cis dis eis fis gis
+    fis4^1_2 ais gis fis gis ais b cis dis eis fis gis
     \bar "|"
-    ais b cis dis \clef treble eis fis gis ais b cis dis eis
+    ais_1 b^\markup \fontsize #-3 \bold \center-column { "D" "1" } cis \clef treble dis eis fis^\markup \fontsize #-3 \bold "(1)" gis_1 ais b^1_1 cis dis eis
     \bar "|"
     \break
-    fis eis dis cis b ais gis fis eis \clef alto dis cis b
+    fis^4_4 eis^4_4 dis cis b ais^3_3 gis fis eis^2_3 dis \clef alto cis b
     \bar "|"
     ais gis fis eis dis cis b ais gis fis ais gis
     \bar "||"
