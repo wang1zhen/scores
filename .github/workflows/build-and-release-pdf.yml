@@ -32,12 +32,27 @@ jobs:
             biber \
             fonts-texgyre \
             latexmk \
-            lilypond \
             texlive-bibtex-extra \
             texlive-fonts-extra \
             texlive-fonts-recommended \
             texlive-latex-extra \
             texlive-luatex
+
+      # Keep lilypond-book and its EPS-to-PDF converter together. The Ubuntu
+      # LilyPond 2.24.4 package fails with the system Ghostscript on 26.04.
+      - name: Install the official LilyPond bundle
+        env:
+          LILYPOND_VERSION: 2.24.4
+          LILYPOND_SHA256: 53bc1df875ee56dabe56ae1f0b4550237e0c9acc837b60f0ef8c42fc35a68641
+        run: |
+          mkdir -p build/tools
+          cd build/tools
+          curl --fail --location --retry 3 --output lilypond.tar.gz \
+            "https://gitlab.com/lilypond/lilypond/-/releases/v${LILYPOND_VERSION}/downloads/lilypond-${LILYPOND_VERSION}-linux-x86_64.tar.gz"
+          echo "$LILYPOND_SHA256  lilypond.tar.gz" | sha256sum --check --strict -
+          tar -xzf lilypond.tar.gz
+          echo "$PWD/lilypond-$LILYPOND_VERSION/bin" >> "$GITHUB_PATH"
+          "./lilypond-$LILYPOND_VERSION/libexec/gs" --version
 
       - name: Verify build tools
         run: |
