@@ -12,6 +12,36 @@ The completed three-octave scales use the scale-degree form
 `132123456712 | 345671234567 | 176543217654 | 321765432132`, without an
 additional final tonic.
 
+## Fingering conventions
+
+Use this layout throughout this book, including examples, standalone LilyPond
+scores and MuseScore files. The same rules apply to all three instruments.
+
+| Fingering | Position | Example on the same note |
+| --- | --- | --- |
+| First | Above the staff | 1 |
+| Second | First row below the staff | 2 |
+| Third, where printed | Second row below the staff | <u>3</u> |
+
+Read one row throughout a passage. Parentheses around a finger number give
+an alternative in that row. Underline each third-row number individually,
+including parenthesized alternatives. Keep all three rows at the same type
+size. Repeat a shared number in each applicable row. Leave an unmarked
+position blank, even when only the third row has a number.
+
+In the viola source, some parentheses only separate the third fingering
+from the second. Omit these grouping marks once the two rows are separate.
+Preserve genuine alternate fingers in parentheses and keep optional
+noteheads distinct from fingering marks.
+
+In the numbered snippets, write `c^1_2` for two rows and
+`c^1_\markup \fingerRows "2" "3"` for three. The two quoted strings are the
+lower rows. Use `c^1_\markup \fingerRows "" "3"` to leave the second row
+empty. Separate string cues and a circled R from the number with a space,
+as in `\fingerRows "2 G" "2 C"`. The shared markup and the MuseScore
+exporter apply the underlining. Keep the printed string and position cues
+with the fingering they describe.
+
 ## Three-octave studies
 
 Each instrument has an acceleration exercise and 36 scales covering all twelve
@@ -23,13 +53,12 @@ patterns, including the slower warm-up for violin.
 | Instrument | PDF pages in source | Additional material |
 | --- | --- | --- |
 | Violin | 9–17 | G major starting on G4 |
-| Viola | 36–44 | Underlined third fingering across both sides of the staff |
+| Viola | 36–44 | Third fingering in a separate underlined row |
 | Cello | 17–25 | Duport's two systems for C major and F-sharp melodic minor |
 
-Follow one side of the staff at a time. Parentheses indicate alternatives.
-For the lower viola fingering skip parenthesized numbers. Letters name
-strings, and a circled R means to stay in position. For cello, Roman numerals
-identify strings. The lower harmonic minor fingerings avoid wide stretches.
+Letters name strings, and a circled R means to stay in position. For cello,
+Roman numerals identify strings. The second harmonic minor fingerings avoid
+wide stretches.
 
 Run `make editions` here to create `build/three-octave/Three-Octave-Studies.zip`
 and the individual standalone `.ly`, `.pdf` and `.mscz` files for each instrument.
@@ -55,10 +84,9 @@ Pattern 15 contains the three additional cello examples.
 | Cello | 32–44 | 120 arpeggios including the seventh chords and 3 thumb-position studies |
 
 In the viola part, for Nos. 5 and 10 of the first
-series, include the parenthesized notes for the lower fingering or omit
-them for the upper fingering. Follow the underlines across both sides for
-the third option. The cello uses the lower major and minor fingerings for
-thumb position. Roman numerals name strings.
+series, parentheses around noteheads mark optional notes. Include these
+notes for the second fingering and omit them for the first. The cello uses
+the second major and minor fingerings for thumb position. Roman numerals name strings.
 
 The edition keeps each ascent and descent together on one line. It retains the printed
 shifts, alternatives and string cues, with grouped alternatives written
@@ -105,7 +133,8 @@ are skipped when the authored sources contain no bibliography or citations.
 
 `make check` checks all 111 examples against the 48-note pattern,
 including spelling, octaves, descending melodic minor, fingering coverage
-and open strings. To generate a
+and open strings. It also checks the arpeggios and rejects misplaced or
+malformed third rows throughout the book. To generate a
 pitch-only draft without overwriting existing music:
 
 ```sh

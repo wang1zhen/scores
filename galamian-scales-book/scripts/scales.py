@@ -66,8 +66,30 @@ def read_scale(source: str) -> tuple[str, list[tuple[int, int]]]:
     return key[1], notes
 
 
+# A row starts with a finger, optionally followed by alternatives and cues.
+FINGER_ROW = r"(?:[0-4]|\([0-4]\))(?: (?:\([0-4]\)|[ACDEGR]))*"
+FINGER_ROWS = re.compile(rf'(?<=_)\\markup \\fingerRows "(?:{FINGER_ROW})?" "{FINGER_ROW}"')
+# Each note has at most one attachment per side. The two lower rows
+# share one attachment, including when the second fingering is blank.
+MARK = re.compile(
+    r'([\^_])([0-4]|' + FINGER_ROWS.pattern +
+    r'|\\markup \\fontsize #-3 \\bold (?:\\center-column \{[^}]+\}|(?:\\\w+ )?"[^"]+"))'
+)
+
+
+def check_fingering_rows() -> list[str]:
+    errors = []
+    for path in (BOOK / "ly").rglob("*.ly"):
+        for line, source in enumerate(path.read_text().splitlines(), 1):
+            music = source.partition("%")[0]
+            if re.search(r'\\underline\s+"?\(?[0-4]', music) or r"\fingerRows" in FINGER_ROWS.sub("", music):
+                errors.append(f"{path.relative_to(BOOK)}:{line}: use "
+                              r'_\markup \fingerRows "second" "third" for third fingerings')
+    return errors
+
+
 def check_book() -> list[str]:
-    errors, count = [], 0
+    errors, count = check_fingering_rows(), 0
     for directory, total, lowest in [("01-violin", 37, 43), ("02-viola", 36, 36), ("03-cello", 38, 24)]:
         sources = [p for p in sorted((BOOK / "ly" / directory / "03-three-octave-scales").glob("*.ly"))
                    if int(p.name[:3]) >= 4]
@@ -88,7 +110,10 @@ def check_book() -> list[str]:
             music = source.split(r"\key ", 1)[1].split("\n", 1)[1]
             music = re.sub(r'%[^\n]*|\\clef\s+\w+', '', music)
             for index, attack in enumerate(NOTE.finditer(music), 1):
-                if not re.match(r"(?:[\^_][1-4])?[\^_]0", music[attack.end():]):
+                end = attack.end()
+                while mark := MARK.match(music, end):
+                    end = mark.end()
+                if "0" not in music[attack.end():end]:
                     continue
                 ordinal, alteration = notes[index-1]
                 pitch = ordinal // 7 * 12 + NATURAL[ordinal % 7] + alteration

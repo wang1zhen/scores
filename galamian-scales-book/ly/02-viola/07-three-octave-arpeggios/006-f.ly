@@ -64,7 +64,7 @@
     % 6.9
     \clef alto \key f \major
     \textMark \markup \italic "9.  F   ·   Major"
-    f4^1_2 a c' f' a'_\markup \fontsize #-3 \bold \center-column { "1" "(3)" \underline "(3)" } \clef treble c''^\markup \fontsize #-3 \bold \center-column { "(4)" "2" } f'' a''^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "(1)" } c''' \bar "|"
+    f4^1_2 a c' f' a'_\markup \fingerRows "1 (3)" "3" \clef treble c''^\markup \fontsize #-3 \bold \center-column { "(4)" "2" } f'' a''^1_\markup \fingerRows "1" "1" c''' \bar "|"
     f''' c''' a'' f''^3_4 c'' \clef alto a' f' c' a \bar "||"
     \break
 

@@ -8,8 +8,8 @@ import subprocess
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from scales import BOOK, LETTERS, NATURAL, pitch_name, lily_pitch
-from editions import INSTRUMENTS, MARK, tag, export_mscz, marking_text, score_instrument
+from scales import BOOK, LETTERS, MARK, NATURAL, pitch_name, lily_pitch
+from editions import INSTRUMENTS, export_mscz, fingering_guide, marking_text, score_instrument, tag
 
 CHAPTER = "07-three-octave-arpeggios"
 OUT = BOOK / "build" / "three-octave-arpeggios"
@@ -203,9 +203,9 @@ def lilypond(paths, name, out):
             source.append(r'\pageBreak')
         if page == 0:
             source.append(r'\markup \bold "Groups of nine   ·   B1, B3, B9   /   R1, R3, R9"')
-            source.append(r'\markup \small "Follow one side of the staff at a time. Parentheses indicate alternatives."')
+            source.append(r'\markup \small "' + fingering_guide(name) + '"')
             if name == 'Viola':
-                source.append(r'\markup \small "Follow the underlined numbers for a third fingering. Use the lower fingering with the optional notes in 5 and 10."')
+                source.append(r'\markup \small "Include parenthesized notes in Nos. 5 and 10 for the second fingering."')
             if name == 'Cello':
                 source.append(r'\markup \small "Dominant sevenths use groups of twelve. In major and minor triads the lower fingering uses the thumb."')
         elif page == 12:

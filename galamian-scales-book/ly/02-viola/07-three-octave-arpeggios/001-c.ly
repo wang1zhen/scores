@@ -8,15 +8,15 @@
     % 1.1
     \clef alto \key c \major
     \textMark \markup \italic "1.  C   ·   Minor"
-    c4 ees^\markup \fontsize #-3 \bold \underline "2"_1 g^0_3 c'^\markup \fontsize #-3 \bold \underline "1" ees' g' \clef treble c''^\markup \fontsize #-3 \bold \center-column { "D" \underline "1" } ees'' g''_1 \bar "|"
-    c''' g'' ees''_\markup \fontsize #-3 \bold \center-column { "3" "A" \underline "(3)" \underline "(D)" } c'' \clef alto g'^\markup \fontsize #-3 \bold \center-column { "(3)" \underline "1" } ees' c' g^\markup \fontsize #-3 \bold \underline "0" ees \bar "||"
+    c4 ees^2_\markup \fingerRows "1" "2" g^0_3 c'^1_\markup \fingerRows "" "1" ees' g' \clef treble c''^\markup \fontsize #-3 \bold \center-column { "D" "1" }_\markup \fingerRows "" "1 D" ees'' g''_1 \bar "|"
+    c''' g'' ees''_\markup \fingerRows "3 A" "3 D" c'' \clef alto g'^\markup \fontsize #-3 \bold \center-column { "(3)" "1" }_\markup \fingerRows "" "1" ees' c' g^0_\markup \fingerRows "" "0" ees \bar "||"
     \break
 
     % 1.2
     \clef alto \key c \major
     \textMark \markup \italic "2.  C   ·   Flat submediant six"
-    c4 ees^\markup \fontsize #-3 \bold \underline "2"_\markup \fontsize #-3 \bold \center-column { "1" \circle "R" } aes c'^\markup \fontsize #-3 \bold \underline "1" ees' aes' \clef treble c''^\markup \fontsize #-3 \bold \underline "1" ees'' aes''_\markup \fontsize #-3 \bold \center-column { "2" "A" } \bar "|"
-    c''' aes'' ees''_\markup \fontsize #-3 \bold \center-column { "3" "A" \underline "(3)" \underline "(D)" } c'' \clef alto aes'^4_\markup \fontsize #-3 \bold \underline "(2)" ees' c' aes_\markup \fontsize #-3 \bold \underline "(1)" ees \bar "||"
+    c4 ees^2_\markup \fingerRows "1 R" "2" aes c'^1_\markup \fingerRows "" "1" ees' aes' \clef treble c''^1_\markup \fingerRows "" "1" ees'' aes''_\markup \fontsize #-3 \bold \center-column { "2" "A" } \bar "|"
+    c''' aes'' ees''_\markup \fingerRows "3 A" "3 D" c'' \clef alto aes'^4_\markup \fingerRows "" "2" ees' c' aes_\markup \fingerRows "" "1" ees \bar "||"
     \break
 
     % 1.3
@@ -29,8 +29,8 @@
     % 1.4
     \clef alto \key c \major
     \textMark \markup \italic "4.  C   ·   Relative minor six"
-    c4 e^\markup \fontsize #-3 \bold \underline "2"_1 a c'^\markup \fontsize #-3 \bold \underline "1" e' a' \clef treble c''^\markup \fontsize #-3 \bold \underline "1" e''_1 a''_3 \bar "|"
-    c'''^\markup \fontsize #-3 \bold \underline "4"_4 a'' e''_\markup \fontsize #-3 \bold \center-column { \underline "(3)" "(D)" } c''_\markup \fontsize #-3 \bold \underline "1" \clef alto a'^4_\markup \fontsize #-3 \bold \underline "(2)" e' c' a_\markup \fontsize #-3 \bold \underline "(1)" e \bar "||"
+    c4 e^2_\markup \fingerRows "1" "2" a c'^1_\markup \fingerRows "" "1" e' a' \clef treble c''^1_\markup \fingerRows "" "1" e''_1 a''_3 \bar "|"
+    c'''^4_\markup \fingerRows "4" "4" a'' e''_\markup \fingerRows "" "3 D" c''_\markup \fingerRows "" "1" \clef alto a'^4_\markup \fingerRows "" "2" e' c' a_\markup \fingerRows "" "1" e \bar "||"
     \break
 
     % 1.5
@@ -43,15 +43,15 @@
     % 1.6
     \clef alto \key c \major
     \textMark \markup \italic "6.  C   ·   Subdominant six-four"
-    c4 f^2_\markup \fontsize #-3 \bold \center-column { "1" \underline "(3)" } a c'_\markup \fontsize #-3 \bold \underline "(1)" f' a' \clef treble c''_\markup \fontsize #-3 \bold \underline "(1)" f''^\markup \fontsize #-3 \bold \underline "1" a'' \bar "|"
-    c''' a'' f'' c''^1 \clef alto a'_2 f' c' a_\markup \fontsize #-3 \bold \underline "(1)" f \bar "||"
+    c4 f^2_\markup \fingerRows "1" "3" a c'_\markup \fingerRows "" "1" f' a' \clef treble c''_\markup \fingerRows "" "1" f''^1_\markup \fingerRows "" "1" a'' \bar "|"
+    c''' a'' f'' c''^1 \clef alto a'_2 f' c' a_\markup \fingerRows "" "1" f \bar "||"
     \break
 
     % 1.7
     \clef alto \key c \major
     \textMark \markup \italic "7.  C   ·   Minor subdominant six-four"
-    c4 f^2_\markup \fontsize #-3 \bold \center-column { "1" \underline "(3)" } aes c'_\markup \fontsize #-3 \bold \underline "(1)" f' aes' \clef treble c''_1 f''^1 aes'' \bar "|"
-    c''' aes'' f'' c''^1 \clef alto aes'_2 f' c' aes_\markup \fontsize #-3 \bold \underline "(1)" f \bar "||"
+    c4 f^2_\markup \fingerRows "1" "3" aes c'_\markup \fingerRows "" "1" f' aes' \clef treble c''_1 f''^1 aes'' \bar "|"
+    c''' aes'' f'' c''^1 \clef alto aes'_2 f' c' aes_\markup \fingerRows "" "1" f \bar "||"
     \break
 
     % 1.8
@@ -64,8 +64,8 @@
     % 1.9
     \clef alto \key c \major
     \textMark \markup \italic "9.  C   ·   Major"
-    c4 e^\markup \fontsize #-3 \bold \underline "2"_1 g^\markup \fontsize #-3 \bold \underline "0" c'^\markup \fontsize #-3 \bold \underline "1" e'_1 g' \clef treble c''^\markup \fontsize #-3 \bold \underline "1" e'' g'' \bar "|"
-    c''' g'' e'' c'' \clef alto g'^\markup \fontsize #-3 \bold \center-column { \underline "(1)" "3" } e' c'_2 g^\markup \fontsize #-3 \bold \underline "0" e \bar "||"
+    c4 e^2_\markup \fingerRows "1" "2" g^0_\markup \fingerRows "" "0" c'^1_\markup \fingerRows "" "1" e'_1 g' \clef treble c''^1_\markup \fingerRows "" "1" e'' g'' \bar "|"
+    c''' g'' e'' c'' \clef alto g'^\markup \fontsize #-3 \bold \center-column { "(1)" "3" }_\markup \fingerRows "" "1" e' c'_2 g^0_\markup \fingerRows "" "0" e \bar "||"
     \break
 
     % 1.10

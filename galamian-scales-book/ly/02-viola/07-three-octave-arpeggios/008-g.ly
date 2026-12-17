@@ -8,29 +8,29 @@
     % 8.1
     \clef alto \key g \major
     \textMark \markup \italic "1.  G   ·   Minor"
-    g4^1_0 bes_\markup \fontsize #-3 \bold \center-column { "1" \underline "(2)" } d' g'_\markup \fontsize #-3 \bold \underline "1" bes'_1 \clef treble d''^\markup \fontsize #-3 \bold "(2)" g''_\markup \fontsize #-3 \bold \underline "1" bes''^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "2" } d'''_\markup \fontsize #-3 \bold \underline "(3)" \bar "|"
-    g'''_\markup \fontsize #-3 \bold \underline "(4)" d''' bes'' g''^3_\markup \fontsize #-3 \bold \center-column { "4" \underline "1" } d''_\markup \fontsize #-3 \bold \underline "1" \clef alto bes' g'_\markup \fontsize #-3 \bold \underline "(2)" d'_\markup \fontsize #-3 \bold \center-column { "0" \underline "1" } bes_1 \bar "||"
+    g4^1_0 bes_\markup \fingerRows "1" "2" d' g'_\markup \fingerRows "" "1" bes'_1 \clef treble d''^\markup \fontsize #-3 \bold "(2)" g''_\markup \fingerRows "" "1" bes''^1_\markup \fingerRows "1" "2" d'''_\markup \fingerRows "" "3" \bar "|"
+    g'''_\markup \fingerRows "" "4" d''' bes'' g''^3_\markup \fingerRows "4" "1" d''_\markup \fingerRows "" "1" \clef alto bes' g'_\markup \fingerRows "" "2" d'_\markup \fingerRows "0" "1" bes_1 \bar "||"
     \break
 
     % 8.2
     \clef alto \key g \major
     \textMark \markup \italic "2.  G   ·   Flat submediant six"
-    g4^1_\markup \fontsize #-3 \bold \center-column { \underline "0" \underline "(3)" } bes_\markup \fontsize #-3 \bold \center-column { "1" \underline "(2)" } ees'_4 g'_\markup \fontsize #-3 \bold \underline "1" bes'_1 \clef treble ees'' g''_\markup \fontsize #-3 \bold \underline "1" bes''^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "2" } ees'''^3_\markup \fontsize #-3 \bold \center-column { "3" \underline "(3)" } \bar "|"
-    g''' ees''' bes'' g''^3_\markup \fontsize #-3 \bold \center-column { "2" \underline "(1)" } ees''_\markup \fontsize #-3 \bold \underline "(4)" \clef alto bes' g'_2 ees' bes \bar "||"
+    g4^1_\markup \fingerRows "0" "0 (3)" bes_\markup \fingerRows "1" "2" ees'_4 g'_\markup \fingerRows "" "1" bes'_1 \clef treble ees'' g''_\markup \fingerRows "" "1" bes''^1_\markup \fingerRows "1" "2" ees'''^3_\markup \fingerRows "3" "3" \bar "|"
+    g''' ees''' bes'' g''^3_\markup \fingerRows "2" "1" ees''_\markup \fingerRows "" "4" \clef alto bes' g'_2 ees' bes \bar "||"
     \break
 
     % 8.3
     \clef alto \key g \major
     \textMark \markup \italic "3.  G   ·   Augmented"
-    g4^1_0 b^4_1 dis'^2_4 g'_\markup \fontsize #-3 \bold "D" b'^\markup \fontsize #-3 \bold \center-column { "D" "1" }_1 \clef treble dis''^\markup \fontsize #-3 \bold "A"_4 g'' b''^1_1 dis'''^\markup \fontsize #-3 \bold \center-column { "(2)" "3" \underline "(2)" }_3 \bar "|"
-    g'''^\markup \fontsize #-3 \bold \center-column { "(3)" "4" \underline "(3)" }_4 dis''' b'' g''^3_2 dis''_\markup \fontsize #-3 \bold \center-column { "4" "D" } \clef alto b'_1 g'_2 dis'_4 b_1 \bar "||"
+    g4^1_0 b^4_1 dis'^2_4 g'_\markup \fontsize #-3 \bold "D" b'^\markup \fontsize #-3 \bold \center-column { "D" "1" }_1 \clef treble dis''^\markup \fontsize #-3 \bold "A"_4 g'' b''^1_1 dis'''^\markup \fontsize #-3 \bold \center-column { "(2)" "3" }_\markup \fingerRows "3" "2" \bar "|"
+    g'''^\markup \fontsize #-3 \bold \center-column { "(3)" "4" }_\markup \fingerRows "4" "3" dis''' b'' g''^3_2 dis''_\markup \fontsize #-3 \bold \center-column { "4" "D" } \clef alto b'_1 g'_2 dis'_4 b_1 \bar "||"
     \break
 
     % 8.4
     \clef alto \key g \major
     \textMark \markup \italic "4.  G   ·   Relative minor six"
-    g4^1_\markup \fontsize #-3 \bold \underline "0" b_\markup \fontsize #-3 \bold \center-column { "1" \underline "(2)" } e'_4 g'_\markup \fontsize #-3 \bold \underline "1" b'_1 \clef treble e'' g''_\markup \fontsize #-3 \bold \underline "1" b''^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "(2)" } e'''^3_3 \bar "|"
-    g''' e''' b'' g''^3_\markup \fontsize #-3 \bold \center-column { "2" \underline "(1)" } e''_\markup \fontsize #-3 \bold \underline "(4)" \clef alto b' g'_2 e' b \bar "||"
+    g4^1_\markup \fingerRows "0" "0" b_\markup \fingerRows "1" "2" e'_4 g'_\markup \fingerRows "" "1" b'_1 \clef treble e'' g''_\markup \fingerRows "" "1" b''^1_\markup \fingerRows "1" "2" e'''^3_3 \bar "|"
+    g''' e''' b'' g''^3_\markup \fingerRows "2" "1" e''_\markup \fingerRows "" "4" \clef alto b' g'_2 e' b \bar "||"
     \break
 
     % 8.5
@@ -43,15 +43,15 @@
     % 8.6
     \clef alto \key g \major
     \textMark \markup \italic "6.  G   ·   Subdominant six-four"
-    g4^1_\markup \fontsize #-3 \bold \underline "0" c'_\markup \fontsize #-3 \bold \center-column { "1" \underline "(3)" } e' g'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fontsize #-3 \bold \underline "1" \clef treble c''_1 e'' g''_\markup \fontsize #-3 \bold \underline "(1)" c'''^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "2" } e'''_\markup \fontsize #-3 \bold \underline "(3)" \bar "|"
-    g'''_4 e''' c''' g''^3_\markup \fontsize #-3 \bold \center-column { "4" \underline "(1)" } e''_\markup \fontsize #-3 \bold \underline "(4)" c'' \clef alto g' e' c' \bar "||"
+    g4^1_\markup \fingerRows "0" "0" c'_\markup \fingerRows "1" "3" e' g'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fingerRows "" "1" \clef treble c''_1 e'' g''_\markup \fingerRows "" "1" c'''^1_\markup \fingerRows "1" "2" e'''_\markup \fingerRows "" "3" \bar "|"
+    g'''_4 e''' c''' g''^3_\markup \fingerRows "4" "1" e''_\markup \fingerRows "" "4" c'' \clef alto g' e' c' \bar "||"
     \break
 
     % 8.7
     \clef alto \key g \major
     \textMark \markup \italic "7.  G   ·   Minor subdominant six-four"
-    g4^1_\markup \fontsize #-3 \bold \underline "0" c'_\markup \fontsize #-3 \bold \center-column { "1" \underline "(3)" } ees' g'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fontsize #-3 \bold \underline "1" \clef treble c''_1 ees'' g''_\markup \fontsize #-3 \bold \underline "(1)" c'''^1_1 ees''' \bar "|"
-    g''' ees''' c''' g''^3_\markup \fontsize #-3 \bold \center-column { "4" \underline "(1)" } ees''_\markup \fontsize #-3 \bold \underline "(4)" c'' \clef alto g' ees' c' \bar "||"
+    g4^1_\markup \fingerRows "0" "0" c'_\markup \fingerRows "1" "3" ees' g'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fingerRows "" "1" \clef treble c''_1 ees'' g''_\markup \fingerRows "" "1" c'''^1_1 ees''' \bar "|"
+    g''' ees''' c''' g''^3_\markup \fingerRows "4" "1" ees''_\markup \fingerRows "" "4" c'' \clef alto g' ees' c' \bar "||"
     \break
 
     % 8.8
@@ -64,8 +64,8 @@
     % 8.9
     \clef alto \key g \major
     \textMark \markup \italic "9.  G   ·   Major"
-    g4^1_\markup \fontsize #-3 \bold \center-column { "0" \underline "(2)" } b_\markup \fontsize #-3 \bold \center-column { "1" \underline "4" } d' g'_\markup \fontsize #-3 \bold \underline "1" b'_1 \clef treble d''^\markup \fontsize #-3 \bold \center-column { "(4)" "2" } g''_\markup \fontsize #-3 \bold \underline "1" b''^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "(2)" } d''' \bar "|"
-    g''' d''' b'' g''^3_\markup \fontsize #-3 \bold \center-column { "4" \underline "(1)" } d''_\markup \fontsize #-3 \bold \underline "1" \clef alto b' g' d'_0 b_1 \bar "||"
+    g4^1_\markup \fingerRows "0" "2" b_\markup \fingerRows "1" "4" d' g'_\markup \fingerRows "" "1" b'_1 \clef treble d''^\markup \fontsize #-3 \bold \center-column { "(4)" "2" } g''_\markup \fingerRows "" "1" b''^1_\markup \fingerRows "1" "2" d''' \bar "|"
+    g''' d''' b'' g''^3_\markup \fingerRows "4" "1" d''_\markup \fingerRows "" "1" \clef alto b' g' d'_0 b_1 \bar "||"
     \break
 
     % 8.10

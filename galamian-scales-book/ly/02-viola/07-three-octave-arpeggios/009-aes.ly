@@ -8,8 +8,8 @@
     % 9.1
     \clef alto \key aes \major
     \textMark \markup \italic "1.  A♭   ·   Minor"
-    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" \underline "(2)" "(C)" } ces'_1 ees' aes' \clef treble ces''_1 ees''^2 aes'' ces'''^1_1 ees''' \bar "|"
-    aes''' ees''' ces''' aes''^3_4 ees'' ces'' \clef alto aes' ees'_\markup \fontsize #-3 \bold \center-column { "1" \underline "(2)" "(G)" } ces' \bar "||"
+    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fingerRows "1 G" "2 C" ces'_1 ees' aes' \clef treble ces''_1 ees''^2 aes'' ces'''^1_1 ees''' \bar "|"
+    aes''' ees''' ces''' aes''^3_4 ees'' ces'' \clef alto aes' ees'_\markup \fingerRows "1" "2 G" ces' \bar "||"
     \break
 
     % 9.2
@@ -29,7 +29,7 @@
     % 9.4
     \clef alto \key aes \major
     \textMark \markup \italic "4.  A♭   ·   Relative minor six"
-    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" \underline "(2)" "(C)" } c'_\markup \fontsize #-3 \bold \center-column { "1" \underline "(4)" } f' aes' \clef treble c''_1 f'' aes'' c'''^1_1 f'''^3_3 \bar "|"
+    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fingerRows "1 G" "2 C" c'_\markup \fingerRows "1" "4" f' aes' \clef treble c''_1 f'' aes'' c'''^1_1 f'''^3_3 \bar "|"
     aes''' f''' c''' aes''^3_\markup \fontsize #-3 \bold \center-column { "4" \circle "R" } f'' c'' \clef alto aes'_2 f' c' \bar "||"
     \break
 
@@ -43,28 +43,28 @@
     % 9.6
     \clef alto \key aes \major
     \textMark \markup \italic "6.  A♭   ·   Subdominant six-four"
-    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" \underline "(2)" "(C)" } des'_1 f' aes'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fontsize #-3 \bold \underline "(1)" \clef treble des''_\markup \fontsize #-3 \bold \center-column { "1" \underline "(4)" } f'' aes'' des'''^1_1 f''' \bar "|"
+    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fingerRows "1 G" "2 C" des'_1 f' aes'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fingerRows "" "1" \clef treble des''_\markup \fingerRows "1" "4" f'' aes'' des'''^1_1 f''' \bar "|"
     aes''' f''' des''' aes''^3_\markup \fontsize #-3 \bold \center-column { "4" \circle "R" } f'' des'' \clef alto aes' f' des' \bar "||"
     \break
 
     % 9.7
     \clef alto \key aes \major
     \textMark \markup \italic "7.  A♭   ·   Minor subdominant six-four"
-    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" \underline "(2)" "(C)" } des'_1 fes' aes'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fontsize #-3 \bold \underline "(1)" \clef treble des''_\markup \fontsize #-3 \bold \center-column { "1" \underline "(4)" } fes'' aes'' des'''^1_1 fes''' \bar "|"
+    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fingerRows "1 G" "2 C" des'_1 fes' aes'^\markup \fontsize #-3 \bold \center-column { "(4)" "2" }_\markup \fingerRows "" "1" \clef treble des''_\markup \fingerRows "1" "4" fes'' aes'' des'''^1_1 fes''' \bar "|"
     aes''' fes''' des''' aes''^3_\markup \fontsize #-3 \bold \center-column { "4" \circle "R" } fes'' des'' \clef alto aes' fes' des' \bar "||"
     \break
 
     % 9.8
     \clef alto \key aes \major
     \textMark \markup \italic "8.  A♭   ·   4–3 suspension"
-    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" } des'_1 ees' aes' \clef treble des''_\markup \fontsize #-3 \bold \center-column { "1" "(4)" \underline "(4)" } ees'' aes'' des'''^1_1 ees''' \bar "|"
+    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" } des'_1 ees' aes' \clef treble des''_\markup \fingerRows "1 (4)" "4" ees'' aes'' des'''^1_1 ees''' \bar "|"
     aes''' ees''' des''' aes''^3_4 ees'' des'' \clef alto aes' ees' des' \bar "||"
     \break
 
     % 9.9
     \clef alto \key aes \major
     \textMark \markup \italic "9.  A♭   ·   Major"
-    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" \underline "(2)" "(C)" } c'_\markup \fontsize #-3 \bold \center-column { "1" \underline "(4)" } ees' aes' \clef treble c''_1 ees''^\markup \fontsize #-3 \bold \center-column { "(4)" "2" } aes'' c'''^1_1 ees''' \bar "|"
+    aes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fingerRows "1 G" "2 C" c'_\markup \fingerRows "1" "4" ees' aes' \clef treble c''_1 ees''^\markup \fontsize #-3 \bold \center-column { "(4)" "2" } aes'' c'''^1_1 ees''' \bar "|"
     aes''' ees''' c''' aes''^3_\markup \fontsize #-3 \bold \center-column { "4" \circle "R" } ees'' c'' \clef alto aes' ees'_1 c' \bar "||"
     \break
 

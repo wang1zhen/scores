@@ -10,7 +10,7 @@ import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from scales import BOOK, LETTERS, NATURAL, NOTE, pitch_name, read_scale
+from scales import BOOK, LETTERS, MARK, NATURAL, NOTE, pitch_name, read_scale
 
 sys.path.insert(0, str(BOOK.parent))
 from scripts.musescore import execute
@@ -30,6 +30,13 @@ def page_start(index, name):
     # Two keys per page. Keep the upper G with the final pair of keys,
     # and start the two Duport examples together on a separate page.
     return index % 6 == 0 and (index < 36 or name == "Cello")
+
+
+def fingering_guide(name):
+    guide = "First above, second below."
+    if name == "Viola":
+        guide += " Third underlined below the second."
+    return guide + " Parentheses indicate alternate fingers."
 
 
 def portable_ly(paths, instrument, out):
@@ -81,9 +88,7 @@ def portable_ly(paths, instrument, out):
         if page_start(index, instrument):
             text.append(r"\pageBreak")
         if index == 0:
-            text.append(r'\markup \small \italic "Upper and lower fingerings are alternatives. Read each pattern in four groups of twelve."')
-            if instrument == "Viola":
-                text.append(r'\markup \small \italic "For the third fingering, follow the underlined numbers on both sides."')
+            text.append(r'\markup \small \italic "Read four groups of twelve. ' + fingering_guide(instrument) + '"')
             if instrument == "Cello":
                 text.append(r'\markup \small \italic "In harmonic minor the lower fingering avoids the stretch from degree six to seven."')
         if "040-duport" in path.name:
@@ -93,19 +98,21 @@ def portable_ly(paths, instrument, out):
     out.write_text("\n".join(text))
 
 
-# The chapter has one staff and two kinds of attachments. Ordinary LilyPond
-# fingerings use ^ and _. Compound alternatives use a small markup column.
-MARK = re.compile(r'([\^_])([0-4]|\\markup \\fontsize #-3 \\bold (?:\\center-column \{[^}]+\}|(?:\\\w+ )?"[^"]+"))')
 TOKEN = re.compile(r"\\clef (?P<clef>\w+)|\\ottava #(?P<shift>\d)|" + NOTE.pattern)
 
 
 def marking_text(value):
+    if value.startswith(r"\markup \fingerRows"):
+        second, third = re.findall(r'"([^"]*)"', value)
+        third = re.sub(r"\(?[0-4]\)?", r"<u>\g<0></u>", third)
+        third = third.replace("</u> <u>", "</u><u>")
+        return "\n".join(filter(None, (second, third))).replace("R", "Ⓡ")
     if not value.isdigit():
         lines = []
         for style, item in re.findall(r'(?:\\(\w+) )?"([^"]+)"', value):
             if style == "underline":
-                item = "<u>" + item + "</u>"
-            elif style == "circle":
+                raise ValueError("Use fingerRows below the note for third fingerings")
+            if style == "circle":
                 item = "Ⓡ"
             elif style == "musicglyph":
                 item = "<sym>stringsThumbPosition</sym>"
@@ -127,8 +134,10 @@ def markings(text):
             end = m.end()
             while mark := MARK.match(music, end):
                 end = mark.end()
-                value = mark[2]
-                sides["above" if mark[1] == "^" else "below"] = marking_text(value)
+                side = "above" if mark[1] == "^" else "below"
+                if side in sides:
+                    raise ValueError(f"Repeated {side} fingering near {music[m.start():end]!r}")
+                sides[side] = marking_text(mark[2])
             if re.match(r"[\^_](?!\\(?:upbow|downbow|markup \\italic))", music[end:]):
                 raise ValueError(f"Unsupported fingering near {music[m.start():end+40]!r}")
             yield clef, shift, sides
@@ -276,10 +285,12 @@ def export_mscz(xml, dest, notes, name, *, scale_demo=False):
         for placement, value in fingers.items():
             mark = tag(note, "Fingering")
             tag(mark, "placement", placement)
-            if scale_demo and idx < 336:
+            # MuseScore collapses blank leading lines. Reserve one line in
+            # staff spaces when the third fingering is the only one below.
+            if value.startswith("<u>"):
+                tag(mark, "minDistance", 2.65)
+            elif scale_demo and idx < 336:
                 tag(mark, "minDistance", 2.35)
-            # MuseScore drops line breaks between adjacent underline spans.
-            value = value.replace("</u>\n<u>", "\n")
             mark.append(ET.fromstring(f"<text>{value}</text>"))
     # Show the subdivision at the start of each repeated tuplet pattern.
     seen = {}
@@ -295,7 +306,8 @@ def export_mscz(xml, dest, notes, name, *, scale_demo=False):
             tag(time, "visible", 0)
     subtitle = tag(staff.find("VBox"), "Text")
     tag(subtitle, "style", "subtitle")
-    tag(subtitle, "text", "Galamian Scale System   ·   " + name)
+    caption = tag(subtitle, "text", "Galamian Scale System   ·   " + name + "\n")
+    tag(caption, "font", size="9").tail = fingering_guide(name)
     style = ET.fromstring(files["score_style.mss"])
     # MuseScore stores page dimensions in inches.
     margin = 9 / 25.4

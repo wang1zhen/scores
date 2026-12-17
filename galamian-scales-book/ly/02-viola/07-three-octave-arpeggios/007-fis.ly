@@ -15,7 +15,7 @@
     % 7.2
     \clef alto \key fis \major
     \textMark \markup \italic "2.  F♯   ·   Flat submediant six"
-    fis4^1_2 a d' fis'^1 a'_\markup \fontsize #-3 \bold \center-column { "1" "(3)" \underline "(3)" } \clef treble d'' fis''^1 a''_1 d'''_3 \bar "|"
+    fis4^1_2 a d' fis'^1 a'_\markup \fingerRows "1 (3)" "3" \clef treble d'' fis''^1 a''_1 d'''_3 \bar "|"
     fis'''_4 d''' a'' fis'' d''^2 \clef alto a' fis' d'^2 a \bar "||"
     \break
 
@@ -64,7 +64,7 @@
     % 7.9
     \clef alto \key fis \major
     \textMark \markup \italic "9.  F♯   ·   Major"
-    fis4^1_2 ais cis' fis' ais'_\markup \fontsize #-3 \bold \center-column { "1" "(3)" \underline "(3)" } \clef treble cis''^2 fis'' ais''^1_1 cis''' \bar "|"
+    fis4^1_2 ais cis' fis' ais'_\markup \fingerRows "1 (3)" "3" \clef treble cis''^2 fis'' ais''^1_1 cis''' \bar "|"
     fis''' cis''' ais'' fis''^3_4 cis'' \clef alto ais' fis' cis' ais \bar "||"
     \break
 

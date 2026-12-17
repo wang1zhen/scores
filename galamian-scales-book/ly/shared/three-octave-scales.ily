@@ -13,6 +13,9 @@
 }
 
 stemlessScales = {
+  \override Fingering.font-encoding = #'latin1
+  \override Fingering.font-series = #'bold
+  \override TextScript.self-alignment-X = #CENTER
   \omit Stem
   \omit Beam
   \omit Flag
@@ -24,3 +27,21 @@ stemlessScales = {
   \override Accidental.font-size = #-0.35
   \cadenzaOn
 }
+
+% One attachment keeps II and III together even if II has no printed digit.
+#(define-markup-command (fingerRows layout props second third) (string? string?)
+   (define (row text underline?)
+     (define (token s)
+       (cond ((string=? s "R") (make-circle-markup s))
+             ((and underline? (string-index s char-numeric?))
+              (make-underline-markup s))
+             (else s)))
+     (if (string-null? text)
+         (make-transparent-markup "0")
+         (make-line-markup (map token (string-split text #\space)))))
+   (define rows (make-center-column-markup (list (row second #f) (row third #t))))
+   (interpret-markup layout props
+     (markup #:fontsize -3 #:bold
+             #:override '(word-space . 0.3)
+             #:override '(baseline-skip . 1.85)
+             rows)))

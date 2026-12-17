@@ -3,8 +3,8 @@
 \ThreeOctaveTextLayout
 \def\betweenLilyPondSystem#1{\par\vfill\noindent}
 \subsection*{Key of C}
-Use B1, B3, B9 or R1, R3, R9 for groups of nine. Choose one fingering at a time.
-For the third fingering follow the underlined numbers on both sides. Include the parenthesized notes in Nos. 5 and 10 for the twelve-note version, using the lower fingering.
+Use B1, B3, B9 or R1, R3, R9 for groups of nine.
+Read the first fingering above the staff and the second below. The third is underlined below the second. Parenthesized finger numbers are alternatives. For the second fingering in Nos. 5 and 10, include the parenthesized notes to play groups of twelve.
 \begin{center}
 \lilypondfile[staffsize=11,line-width=120\mm]{ly/shared/arpeggios-nine-bows.ly}
 \end{center}

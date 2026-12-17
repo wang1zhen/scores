@@ -8,8 +8,8 @@
     % 3.1
     \clef alto \key d \major
     \textMark \markup \italic "1.  D   ·   Minor"
-    d4 f a d'^0_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" } f' a'^1_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" } \clef treble d''_1 f'' a''^1_1 \bar "|"
-    d''' a'' f''^\markup \fontsize #-3 \bold \center-column { "(2)" "3" }_\markup \fontsize #-3 \bold \center-column { "3" \underline "(3)" "(D)" } d'' \clef alto a'^\markup \fontsize #-3 \bold \center-column { "(1)" "0" }_\markup \fontsize #-3 \bold \center-column { "0" \underline "1" } f'^\markup \fontsize #-3 \bold "(2)"_\markup \fontsize #-3 \bold \underline "3" d' a_\markup \fontsize #-3 \bold \underline "(1)" f \bar "||"
+    d4 f a d'^0_\markup \fingerRows "0" "1" f' a'^1_\markup \fingerRows "0" "1" \clef treble d''_1 f'' a''^1_1 \bar "|"
+    d''' a'' f''^\markup \fontsize #-3 \bold \center-column { "(2)" "3" }_\markup \fingerRows "3 A" "3 D" d'' \clef alto a'^\markup \fontsize #-3 \bold \center-column { "(1)" "0" }_\markup \fingerRows "0" "1" f'^\markup \fontsize #-3 \bold "(2)"_\markup \fingerRows "" "3" d' a_\markup \fingerRows "" "1" f \bar "||"
     \break
 
     % 3.2
@@ -43,29 +43,29 @@
     % 3.6
     \clef alto \key d \major
     \textMark \markup \italic "6.  D   ·   Subdominant six-four"
-    d4 g_4 b d'^0_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" } g'^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "4" } b'_2 \clef treble d''^\markup \fontsize #-3 \bold \center-column { "(1)" "2" }_\markup \fontsize #-3 \bold \center-column { \underline "(1)" "(D)" } g''_\markup \fontsize #-3 \bold \underline "(4)" b'' \bar "|"
-    d''' b'' g''_\markup \fontsize #-3 \bold \center-column { \underline "(4)" "(D)" } d''^3_\markup \fontsize #-3 \bold \underline "1" \clef alto b'_\markup \fontsize #-3 \bold \underline "2" g'_\markup \fontsize #-3 \bold \center-column { \underline "4" "(G)" } d'^0_\markup \fontsize #-3 \bold \center-column { "0" \underline "1" } b_\markup \fontsize #-3 \bold \underline "(2)" g \bar "||"
+    d4 g_4 b d'^0_\markup \fingerRows "0" "1" g'^1_\markup \fingerRows "1" "4" b'_2 \clef treble d''^\markup \fontsize #-3 \bold \center-column { "(1)" "2" }_\markup \fingerRows "" "1 D" g''_\markup \fingerRows "" "4" b'' \bar "|"
+    d''' b'' g''_\markup \fingerRows "" "4 D" d''^3_\markup \fingerRows "" "1" \clef alto b'_\markup \fingerRows "" "2" g'_\markup \fingerRows "" "4 G" d'^0_\markup \fingerRows "0" "1" b_\markup \fingerRows "" "2" g \bar "||"
     \break
 
     % 3.7
     \clef alto \key d \major
     \textMark \markup \italic "7.  D   ·   Minor subdominant six-four"
-    d4 g_4 bes d'^0_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" } g'^1_\markup \fontsize #-3 \bold \center-column { "1" \underline "4" } bes' \clef treble d''^\markup \fontsize #-3 \bold \center-column { "D" "2" }_\markup \fontsize #-3 \bold \center-column { \underline "(1)" "(D)" } g''_1 bes'' \bar "|"
-    d''' bes'' g''_\markup \fontsize #-3 \bold \center-column { \underline "(4)" "(D)" } d''^3_\markup \fontsize #-3 \bold \underline "1" \clef alto bes'^3_\markup \fontsize #-3 \bold \underline "2" g'_\markup \fontsize #-3 \bold \center-column { \underline "4" "(G)" } d'^0_\markup \fontsize #-3 \bold \underline "1" bes_\markup \fontsize #-3 \bold \underline "(2)" g \bar "||"
+    d4 g_4 bes d'^0_\markup \fingerRows "0" "1" g'^1_\markup \fingerRows "1" "4" bes' \clef treble d''^\markup \fontsize #-3 \bold \center-column { "D" "2" }_\markup \fingerRows "" "1 D" g''_1 bes'' \bar "|"
+    d''' bes'' g''_\markup \fingerRows "" "4 D" d''^3_\markup \fingerRows "" "1" \clef alto bes'^3_\markup \fingerRows "" "2" g'_\markup \fingerRows "" "4 G" d'^0_\markup \fingerRows "" "1" bes_\markup \fingerRows "" "2" g \bar "||"
     \break
 
     % 3.8
     \clef alto \key d \major
     \textMark \markup \italic "8.  D   ·   4–3 suspension"
-    d4 g_4 a d'^0_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" } g'^1 a'_0 \clef treble d''^2_\markup \fontsize #-3 \bold \underline "(1)" g''_1 a'' \bar "|"
-    d''' a'' g'' d''_\markup \fontsize #-3 \bold \center-column { "3" "A" \underline "(1)" "(A)" } \clef alto a'^\markup \fontsize #-3 \bold \center-column { "(0)" "4" }_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" "(D)" } g' d'_4 a_\markup \fontsize #-3 \bold \underline "1" g \bar "||"
+    d4 g_4 a d'^0_\markup \fingerRows "0" "1" g'^1 a'_0 \clef treble d''^2_\markup \fingerRows "" "1" g''_1 a'' \bar "|"
+    d''' a'' g'' d''_\markup \fingerRows "3 A" "1 D" \clef alto a'^\markup \fontsize #-3 \bold \center-column { "(0)" "4" }_\markup \fingerRows "0" "1 D" g' d'_4 a_\markup \fingerRows "1" "1" g \bar "||"
     \break
 
     % 3.9
     \clef alto \key d \major
     \textMark \markup \italic "9.  D   ·   Major"
-    d4 fis a d'^0_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" } fis' a'^1_\markup \fontsize #-3 \bold \center-column { "0" \underline "(1)" "(D)" } \clef treble d''_1 fis'' a''^1_1 \bar "|"
-    d'''_4 a'' fis''^\markup \fontsize #-3 \bold \center-column { "(2)" "3" }_\markup \fontsize #-3 \bold \center-column { "3" \underline "(3)" "(A)" "(D)" } d''_\markup \fontsize #-3 \bold \underline "1" \clef alto a'^\markup \fontsize #-3 \bold \center-column { "(1)" "0" }_\markup \fontsize #-3 \bold \center-column { "0" \underline "1" } fis'^\markup \fontsize #-3 \bold "(2)" d' a_\markup \fontsize #-3 \bold \underline "(1)" fis \bar "||"
+    d4 fis a d'^0_\markup \fingerRows "0" "1" fis' a'^1_\markup \fingerRows "0" "1 D" \clef treble d''_1 fis'' a''^1_1 \bar "|"
+    d'''_4 a'' fis''^\markup \fontsize #-3 \bold \center-column { "(2)" "3" }_\markup \fingerRows "3 A" "3 D" d''_\markup \fingerRows "" "1" \clef alto a'^\markup \fontsize #-3 \bold \center-column { "(1)" "0" }_\markup \fingerRows "0" "1" fis'^\markup \fontsize #-3 \bold "(2)" d' a_\markup \fingerRows "" "1" fis \bar "||"
     \break
 
     % 3.10

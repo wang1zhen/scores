@@ -7,7 +7,7 @@
     \clef alto
     \key g \major
 
-    g4^0_2 b a g a b c d e fis g^\markup \fontsize #-3 \bold \underline "1" a
+    g4^0_2 b a g a b c d e fis g^1_\markup \fingerRows "" "1" a
     \bar "|"
     b_1 c \clef treble d e fis g^1 a_1 b c^1_1 d e fis
     \bar "|"

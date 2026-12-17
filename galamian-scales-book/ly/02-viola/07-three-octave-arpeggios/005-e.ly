@@ -44,14 +44,14 @@
     \clef alto \key e \major
     \textMark \markup \italic "6.  E   ·   Subdominant six-four"
     e4^1_2 a cis' e' a'_1 \clef treble cis'' e'' a''^1_1 cis''' \bar "|"
-    e''' cis''' a'' e''^3_\markup \fontsize #-3 \bold \center-column { "4" "A" } cis'' \clef alto a'_\markup \fontsize #-3 \bold \center-column { "0" \underline "(4)" } e' cis' a \bar "||"
+    e''' cis''' a'' e''^3_\markup \fontsize #-3 \bold \center-column { "4" "A" } cis'' \clef alto a'_\markup \fingerRows "0" "4" e' cis' a \bar "||"
     \break
 
     % 5.7
     \clef alto \key e \major
     \textMark \markup \italic "7.  E   ·   Minor subdominant six-four"
     e4^1_2 a c' e' a'_1 \clef treble c'' e'' a''^1_1 c''' \bar "|"
-    e''' c''' a'' e''^3_4 c'' \clef alto a'_\markup \fontsize #-3 \bold \center-column { "0" \underline "(4)" } e' c' a \bar "||"
+    e''' c''' a'' e''^3_4 c'' \clef alto a'_\markup \fingerRows "0" "4" e' c' a \bar "||"
     \break
 
     % 5.8
