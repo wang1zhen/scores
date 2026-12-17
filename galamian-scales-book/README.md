@@ -42,6 +42,12 @@ as in `\fingerRows "2 G" "2 C"`. The shared markup and the MuseScore
 exporter apply the underlining. Keep the printed string and position cues
 with the fingering they describe.
 
+Center each primary digit on its notehead. In a lower row, put the digit
+first so that a following string or position cue does not shift it. When
+one pair of parentheses spans two notes, use `\groupFinger "(4"` and
+`\groupFinger "2)"` inside the respective markups to keep both numbers
+centered.
+
 ## Three-octave studies
 
 Each instrument has an acceleration exercise and 36 scales covering all twelve

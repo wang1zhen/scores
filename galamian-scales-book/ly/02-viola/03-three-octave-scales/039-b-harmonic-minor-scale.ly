@@ -14,7 +14,7 @@
     \break
     b^4_4 ais^4_4 g fis e d^3_4 cis b ais^\markup \fontsize #-3 \bold \center-column { "(4)" "3" } g^\markup \fontsize #-3 \bold "(2)"_4 fis e
     \bar "|"
-    \clef alto d cis_2 b ais^\markup \fontsize #-3 \bold \center-column { "(4" "3" } g^\markup \fontsize #-3 \bold "2)" fis e d cis b d cis
+    \clef alto d cis_2 b ais^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } g^\markup \fontsize #-3 \bold \groupFinger "2)" fis e d cis b d cis
     \bar "||"
   }
 }

@@ -14,7 +14,7 @@
     \break
     fis^4_4 eis^4_4 d cis b a^3_4 gis fis eis^\markup \fontsize #-3 \bold \center-column { "(4)" "3" } d^\markup \fontsize #-3 \bold "(2)"_4 \ottava #0 cis b
     \bar "|"
-    a gis_2 fis eis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } d^\markup \fontsize #-3 \bold "2)" cis b a gis fis a gis
+    a gis_2 fis eis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } d^\markup \fontsize #-3 \bold \groupFinger "2)" cis b a gis fis a gis
     \bar "||"
   }
 }

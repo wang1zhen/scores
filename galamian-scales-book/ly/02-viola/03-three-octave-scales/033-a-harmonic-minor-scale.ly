@@ -12,9 +12,9 @@
     \clef treble c_1 d e f gis^\markup \fontsize #-3 \bold "(4)" a^1 b_1 c d^1_1 e f gis
     \bar "|"
     \break
-    a^4_4 gis^4_4 f e d c^3_4 b a gis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } f^\markup \fontsize #-3 \bold "2)"_2 e d
+    a^4_4 gis^4_4 f e d c^3_4 b a gis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } f^\markup \fontsize #-3 \bold \groupFinger "2)"_2 e d
     \bar "|"
-    \clef alto c b a gis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } f^\markup \fontsize #-3 \bold "2)" e d c b a c b
+    \clef alto c b a gis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } f^\markup \fontsize #-3 \bold \groupFinger "2)" e d c b a c b
     \bar "||"
   }
 }

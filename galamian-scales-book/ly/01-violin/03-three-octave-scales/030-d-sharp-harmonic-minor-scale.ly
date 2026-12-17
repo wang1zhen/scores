@@ -12,9 +12,9 @@
     fis_1 gis ais b cisis^\markup \fontsize #-3 \bold "(4)" \ottava #1 dis^1 eis_1 fis gis^1_1 ais b cisis
     \bar "|"
     \break
-    dis^4 cisis^4_4 b ais gis fis^3_4 eis dis \ottava #0 cisis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } b^\markup \fontsize #-3 \bold "2)" ais gis
+    dis^4 cisis^4_4 b ais gis fis^3_4 eis dis \ottava #0 cisis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } b^\markup \fontsize #-3 \bold \groupFinger "2)" ais gis
     \bar "|"
-    fis eis_2 dis cisis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } b^\markup \fontsize #-3 \bold "2)" ais gis fis eis dis fis eis
+    fis eis_2 dis cisis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } b^\markup \fontsize #-3 \bold \groupFinger "2)" ais gis fis eis dis fis eis
     \bar "||"
   }
 }

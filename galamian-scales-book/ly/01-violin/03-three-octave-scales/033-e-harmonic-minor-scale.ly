@@ -12,9 +12,9 @@
     g_1 a b c dis^\markup \fontsize #-3 \bold "(4)" \ottava #1 e^1 fis_1 g a^1_1 b c dis
     \bar "|"
     \break
-    e^4_4 dis^4_4 c b a g^3_4 fis e \ottava #0 dis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } c^\markup \fontsize #-3 \bold "2)"_2 b a
+    e^4_4 dis^4_4 c b a g^3_4 fis e \ottava #0 dis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } c^\markup \fontsize #-3 \bold \groupFinger "2)"_2 b a
     \bar "|"
-    g fis e dis^\markup \fontsize #-3 \bold \center-column { "(4" "3" } c^\markup \fontsize #-3 \bold "2)" b a g fis e g fis
+    g fis e dis^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } c^\markup \fontsize #-3 \bold \groupFinger "2)" b a g fis e g fis
     \bar "||"
   }
 }

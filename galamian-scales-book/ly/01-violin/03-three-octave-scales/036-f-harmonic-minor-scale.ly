@@ -14,7 +14,7 @@
     \break
     f^4_4 e^4_4 des c bes aes^3_4 g f e^\markup \fontsize #-3 \bold \center-column { "(4)" "3" } des^\markup \fontsize #-3 \bold "(2)"_4 \ottava #0 c bes
     \bar "|"
-    aes g_2 f e^\markup \fontsize #-3 \bold \center-column { "(4" "3" } des^\markup \fontsize #-3 \bold "2)" c bes aes g f aes g
+    aes g_2 f e^\markup \fontsize #-3 \bold \center-column { \groupFinger "(4" "3" } des^\markup \fontsize #-3 \bold \groupFinger "2)" c bes aes g f aes g
     \bar "||"
   }
 }
