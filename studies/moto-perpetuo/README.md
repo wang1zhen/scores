@@ -14,12 +14,13 @@ Alan Bonds 改编的 F 大调中提琴独奏版，共 148 小节。印刷排版�
 三份参考谱均与[原谱档案](../../originals/moto-perpetuo/)中的对应文件内容相同。
 [版本对照](source/comparison.md)记录了小节对应关系、音高差异和两处经人工确认的指法。
 
-## 编译
+## 编译与下载
 
 在仓库根目录运行以下命令，使用 LilyPond 2.24.4 生成三页 A4 乐谱和 MIDI。
 
 ```sh
-mkdir -p build/moto-perpetuo/tmp build/moto-perpetuo/cache
-TMPDIR="$PWD/build/moto-perpetuo/tmp" XDG_CACHE_HOME="$PWD/build/moto-perpetuo/cache" \
-  lilypond -dno-point-and-click -o build/moto-perpetuo/moto-perpetuo studies/moto-perpetuo/ly/moto-perpetuo.ly
+make moto-perpetuo
 ```
+
+本地输出为 `build/moto-perpetuo/moto-perpetuo.pdf` 和同名的 `.midi` 文件。
+每次推送到 `main` 后，GitHub Actions 会将 [Moto-Perpetuo-Viola.pdf](https://github.com/wang1zhen/scores/releases/download/continuous/Moto-Perpetuo-Viola.pdf) 发布到 `continuous` 预发布。

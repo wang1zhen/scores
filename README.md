@@ -14,6 +14,8 @@
 | 中提琴三八度大调音阶 | [LilyPond 谱稿](studies/viola-scales/ly/viola-scales.ly) | 11 个调，16 组练习 |
 | Galamian 音阶书 | [全书入口](books/galamian-scales-book/galamian-scales.lytex) | [三册参考谱](books/galamian-scales-book/source/) · [分章构建说明](books/galamian-scales-book/README.md) |
 
+推送到 `main` 或手动运行 GitHub Actions 后，CI 会在 [continuous 预发布](https://github.com/wang1zhen/scores/releases/tag/continuous) 中更新 Galamian 合订本、三份乐器分册和 [Moto Perpetuo 中提琴谱](https://github.com/wang1zhen/scores/releases/download/continuous/Moto-Perpetuo-Viola.pdf)。
+
 ## 作品内的目录
 
 按需使用以下子目录。项目配置、编辑说明和整书入口留在各自的作品目录顶层。
@@ -89,6 +91,6 @@ make chapter SOURCE=books/galamian-scales-book/lytex/01-violin/03-three-octave-s
 
 PDF 输出到 `books/galamian-scales-book/build/book/`。合订本为 `galamian-scales.pdf`，
 分册为 `galamian-scales-violin.pdf`、`galamian-scales-viola.pdf` 和 `galamian-scales-cello.pdf`。
-每册含记谱说明、前言、独立目录及该乐器的 14 章。推送到 `main` 后，CI 更新 `continuous` 预发布中的四份 PDF。
+每册含记谱说明、前言、独立目录及该乐器的 14 章。
 
 音阶草稿生成、排版结构等详见 [Galamian README](books/galamian-scales-book/README.md)。
