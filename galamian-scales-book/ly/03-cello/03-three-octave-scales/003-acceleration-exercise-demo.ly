@@ -18,7 +18,8 @@
     \override TupletBracket.direction = #UP
     \override TupletBracket.padding = #0.9
     \override Fingering.avoid-slur = #'outside
-    \override Fingering.padding = #0.45
+    \override Fingering.padding = #0.65
+    \override Fingering.font-size = #-2
     \override Slur.height-limit = #2.1
   }
   \context {
@@ -38,11 +39,10 @@
     \key g \major
     \numericTimeSignature
 
-    % Quarter notes: slur each pair. Mark alternating bow directions on the
-    % first six notes, then continue similarly.
+    % Quarter notes: slur each pair.
     \time 2/4
-    g,4^\downbow( b^\upbow) | a^\downbow( g^\upbow) |
-    a^\downbow( b^\upbow) | c^\markup \italic "sim."( d) |
+    g,4( b) | a( g) |
+    a( b) | c( d) |
     e( fis) | g( a) | b( c) | d( e) |
     fis( g) | \clef treble a( b) |
     c( d) | e^1( fis) | \break
@@ -81,20 +81,20 @@
     \set Timing.measurePosition = #(ly:make-moment 0)
     \break
 
-    % Eighth-note triplets: three notes per bow, two triplets per measure.
+    % Eighth-note triplets: six notes per bow.
     \undo \omit TupletNumber
     \undo \omit TupletBracket
-    \tuplet 3/2 { g8( b a) } \tuplet 3/2 { g( a b) } |
+    \tuplet 3/2 { g8( b a } \tuplet 3/2 { g a b) } |
     \omit TupletNumber
     \omit TupletBracket
-    \tuplet 3/2 { c( d e) } \tuplet 3/2 { fis( g a) } |
-    \tuplet 3/2 { b( c d) } \tuplet 3/2 { e( fis g) } |
-    \tuplet 3/2 { \clef treble a_1( b^1 c_1) } \tuplet 3/2 { d( e^1_1 fis) } |
-    \tuplet 3/2 { g^3( fis e) }
-    \tuplet 3/2 { d^4_2( c b_3) } |
-    \tuplet 3/2 { \clef bass a^4( g_2 fis) } \tuplet 3/2 { e( d c) } |
-    \tuplet 3/2 { b( a g) } \tuplet 3/2 { fis( e d) } |
-    \tuplet 3/2 { c( b a) } \tuplet 3/2 { g( [ b a ]) }
+    \tuplet 3/2 { c( d e } \tuplet 3/2 { fis g a) } |
+    \tuplet 3/2 { b( c d } \tuplet 3/2 { e fis g) } |
+    \tuplet 3/2 { \clef treble a_1( b^1 c_1 } \tuplet 3/2 { d e^1_1 fis) } |
+    \tuplet 3/2 { g^3( fis e }
+    \tuplet 3/2 { d^4_2 c b_3) } |
+    \tuplet 3/2 { \clef bass a^4( g_2 fis } \tuplet 3/2 { e d c) } |
+    \tuplet 3/2 { b( a g } \tuplet 3/2 { fis e d) } |
+    \tuplet 3/2 { c( b a } \tuplet 3/2 { g [ b a ]) }
     \bar "||"
     \set Timing.measurePosition = #(ly:make-moment 0)
     \break
@@ -115,26 +115,26 @@
     \set Timing.measurePosition = #(ly:make-moment 0)
     \break
 
-    % Sextuplet sixteenths: six notes per bow.
+    % Sextuplet sixteenths: twelve notes per bow.
     \undo \omit TupletNumber
     \undo \omit TupletBracket
     \tuplet 6/4 { g16( [ b \set stemRightBeamCount = #1 a
-      \set stemLeftBeamCount = #1 g a b ]) }
+      \set stemLeftBeamCount = #1 g a b ] }
+    \tuplet 6/4 { c [ d \set stemRightBeamCount = #1 e
+      \set stemLeftBeamCount = #1 fis g a ]) } |
     \omit TupletNumber
     \omit TupletBracket
-    \tuplet 6/4 { c( [ d \set stemRightBeamCount = #1 e
-      \set stemLeftBeamCount = #1 fis g a ]) } |
     \tuplet 6/4 { b( [ c \set stemRightBeamCount = #1 d
-      \set stemLeftBeamCount = #1 e fis g ]) }
-    \tuplet 6/4 { \clef treble a_1( [ b^1 \set stemRightBeamCount = #1 c_1
+      \set stemLeftBeamCount = #1 e fis g ] }
+    \tuplet 6/4 { \clef treble a_1 [ b^1 \set stemRightBeamCount = #1 c_1
       \set stemLeftBeamCount = #1 d e^1_1 fis ]) } |
     \tuplet 6/4 { g^3( [ fis \set stemRightBeamCount = #1 e
-      \set stemLeftBeamCount = #1 d^4_2 c b_3 ]) }
-    \tuplet 6/4 { \clef bass a^4( [ g_2 \set stemRightBeamCount = #1 fis
+      \set stemLeftBeamCount = #1 d^4_2 c b_3 ] }
+    \tuplet 6/4 { \clef bass a^4 [ g_2 \set stemRightBeamCount = #1 fis
       \set stemLeftBeamCount = #1 e d c ]) } |
     \tuplet 6/4 { b( [ a \set stemRightBeamCount = #1 g
-      \set stemLeftBeamCount = #1 fis e d ]) }
-    \tuplet 6/4 { c( [ b \set stemRightBeamCount = #1 a
+      \set stemLeftBeamCount = #1 fis e d ] }
+    \tuplet 6/4 { c [ b \set stemRightBeamCount = #1 a
       \set stemLeftBeamCount = #1 g b a ]) }
     \bar "||"
     \set Timing.measurePosition = #(ly:make-moment 0)

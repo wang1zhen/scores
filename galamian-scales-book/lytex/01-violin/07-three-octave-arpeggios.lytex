@@ -1,80 +1,82 @@
 \chapter{Three-Octave Arpeggios}
 \begingroup
-\ThreeOctaveTextLayout
-\def\betweenLilyPondSystem#1{\par\vfill\noindent}
+\MusicLayout
+\IndependentSystems
 \subsection*{Key of G}
-Use B1, B3, B9 or R1, R3, R9 for groups of nine.
-Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives. Letters name the strings.
+\PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
+\noindent Primary Patterns:\par
 \begin{center}
-\lilypondfile[staffsize=11,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
+\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
 \end{center}
 \par\vspace{2mm}
-\lilypondfile[staffsize=10.8,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/001-g.ly}
-\clearpage
+\lilypondfile[staffsize=compact]{ly/01-violin/07-three-octave-arpeggios/001-g.ly}
+\MusicPageBreak
 \subsection*{Key of A\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/002-aes.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/002-aes.ly}
+\MusicPageBreak
 \subsection*{Key of A}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/003-a.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/003-a.ly}
+\MusicPageBreak
 \subsection*{Key of B\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/004-bes.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/004-bes.ly}
+\MusicPageBreak
 \subsection*{Key of B}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/005-b.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/005-b.ly}
+\MusicPageBreak
 \subsection*{Key of C}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/006-c.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/006-c.ly}
+\MusicPageBreak
 \subsection*{Key of D\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/007-des.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/007-des.ly}
+\MusicPageBreak
 \subsection*{Key of D}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/008-d.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/008-d.ly}
+\MusicPageBreak
 \subsection*{Key of E\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/009-ees.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/009-ees.ly}
+\MusicPageBreak
 \subsection*{Key of E}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/010-e.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/010-e.ly}
+\MusicPageBreak
 \subsection*{Key of F}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/011-f.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/011-f.ly}
+\MusicPageBreak
 \subsection*{Key of F\ScaleSharp{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/012-fis.ly}
-\clearpage
-\subsection*{Groups of twelve notes}
-Use B1, B2, B3, B4, B6, B12 or the corresponding R patterns. Try one bow over both measures.
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/012-fis.ly}
+\MusicPageBreak
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+\noindent Primary Patterns:\par
+\textit{Practice this also with the slur extending over two measures.}
 \begin{center}
-\lilypondfile[staffsize=11,line-width=120\mm]{ly/shared/arpeggios-twelve.ly}
+\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-twelve.ly}
 \end{center}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/013-twelve-1.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/013-twelve-1.ly}
+\MusicPageBreak
 \subsection*{Groups of twelve notes}
-Use B1, B2, B3, B4, B6, B12 or the corresponding R patterns. Try one bow over both measures.
+\textit{Practice this also with the slur extending over two measures.}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/014-twelve-2.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/014-twelve-2.ly}
+\MusicPageBreak
 \subsection*{Groups of twelve notes}
-Use B1, B2, B3, B4, B6, B12 or the corresponding R patterns. Try one bow over both measures.
+\textit{Practice this also with the slur extending over two measures.}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/015-twelve-3.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/015-twelve-3.ly}
+\MusicPageBreak
 \subsection*{Groups of twelve notes}
-Use B1, B2, B3, B4, B6, B12 or the corresponding R patterns. Try one bow over both measures.
+\textit{Practice this also with the slur extending over two measures.}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/01-violin/07-three-octave-arpeggios/016-twelve-4.ly}
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/016-twelve-4.ly}
+\MusicPageBreak
 \endgroup

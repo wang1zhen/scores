@@ -88,6 +88,39 @@ def check_fingering_rows() -> list[str]:
     return errors
 
 
+def check_acceleration(folder: Path) -> list[str]:
+    """Compare each printed bow with the 48-note cycle in the demo's written G."""
+    path = folder / "003-acceleration-exercise-demo.ly"
+    if not path.exists():
+        return [f"{path}: missing acceleration exercise"]
+    source = path.read_text()
+    instrument = folder.parent.name
+    lengths = [4, 6, 8, 12, 24]
+    if instrument != "01-violin":
+        lengths = [2, 3] + lengths
+    music = source.split(r"\numericTimeSignature", 1)[1]
+    # Remove non-musical parentheses, including those used by Scheme.
+    music = re.sub(r'%[^\n]*|"[^"]*"|\\set Timing\.[^\n]*', '', music)
+    errors = []
+    attacks = list(NOTE.finditer(music))
+    if len(attacks) != 48 * len(lengths):
+        return [f"{path}: unexpected acceleration length {len(attacks)}"]
+    _, pitches = read_scale(source)
+    if pitches != expected("g", 3, "major") * len(lengths):
+        errors.append(f"{path}: acceleration differs from the three-octave cycle")
+    for i, attack in enumerate(attacks):
+        width = lengths[i // 48]
+        end = attacks[i + 1].start() if i+1 < len(attacks) else len(music)
+        marks = music[attack.end():end]
+        slur = "(" if i % width == 0 else ")" if i % width == width - 1 else ""
+        bow = []
+        if instrument == "02-viola" and i < 6:
+            bow = ["upbow" if i % 2 else "downbow"]
+        if re.sub(r"[^()]", "", marks) != slur or re.findall(r"\\(upbow|downbow)", marks) != bow:
+            errors.append(f"{path}: check bow at note {i+1}")
+    return errors
+
+
 def check_book() -> list[str]:
     errors, count = check_fingering_rows(), 0
     for directory, total, lowest in [("01-violin", 37, 43), ("02-viola", 36, 36), ("03-cello", 38, 24)]:
@@ -95,11 +128,17 @@ def check_book() -> list[str]:
                    if int(p.name[:3]) >= 4]
         if [int(p.name[:3]) for p in sources] != list(range(4, 4 + total)):
             errors.append(f"{directory}: expected {total} consecutive examples, found {len(sources)}")
+        errors.extend(check_acceleration(BOOK / "ly" / directory / "03-three-octave-scales"))
         for path in sources:
             count += 1
             mode = "melodic-minor" if "melodic-minor" in path.name else "harmonic-minor" if "harmonic-minor" in path.name else "major"
             source = path.read_text()
             tonic, notes = read_scale(source)
+            # Both minor forms keep the printed flat signatures in all three books.
+            flat_keys = {"b-flat": "bes", "e-flat": "ees"}
+            printed = next((key for name, key in flat_keys.items() if name in path.name), None)
+            if tonic in ("ais", "dis") or (printed and printed != tonic):
+                errors.append(f"{path}: check the printed minor key and heading")
             halves = source.split(r"\break")
             if len(halves) != 2 or not all(re.search(r"[\^_](?:[0-4]|\\markup)", h) for h in halves):
                 errors.append(f"{path.relative_to(BOOK)}: missing fingering on ascent or descent")

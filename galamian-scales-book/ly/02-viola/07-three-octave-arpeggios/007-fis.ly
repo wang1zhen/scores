@@ -35,7 +35,7 @@
 
     % 7.5
     \clef alto \key fis \major
-    \textMark \markup \italic "5.  F♯   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of B"
     fis4^1_2 ais_4 \parenthesize cis'_2 e'^2_4 fis'^\markup \fontsize #-3 \bold \center-column { "G" "1" } ais'_1 \parenthesize cis''_3 \clef treble e''^2_1 fis''^\markup \fontsize #-3 \bold \center-column { "D" "1" }_2 ais''_1 \parenthesize cis'''_2 e'''^\markup \fontsize #-3 \bold \center-column { "A" "2" }_3 \bar "|"
     fis'''^\markup \fontsize #-3 \bold "(4)"_4 e'''_3 \parenthesize cis'''_2 ais''^\markup \fontsize #-3 \bold \center-column { "D" "3" }_1 fis''_4 e''^2_3 \clef alto \parenthesize cis''_1 ais'^\markup \fontsize #-3 \bold \center-column { "G" "3" }_3 fis'_1 e'^2_4 \parenthesize cis'_2 ais^3_4 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 7.8
     \clef alto \key fis \major
-    \textMark \markup \italic "8.  F♯   ·   4–3 suspension"
+    \textMark \markup \italic "8.  F♯ with Four-three Suspension"
     fis4^\markup \fontsize #-3 \bold \center-column { "1" \circle "R" }_2 b cis' fis' b'_1 \clef treble cis'' fis'' b''^1_1 cis''' \bar "|"
     fis''' cis''' b'' fis''^3_4 cis'' \clef alto b' fis' cis' b \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 7.10
     \clef alto \key g \major
-    \textMark \markup \italic "10.  Diminished seventh of G"
+    \textMark \markup \italic "10.  Diminished (Seventh) of G"
     fis4_2 a^2_4 c'_1 \parenthesize ees'_3 fis'_1 a'_1 \clef treble c''_3 \parenthesize ees''_4 fis''_2 a''^1_1 c'''_2 \parenthesize ees'''_3 \bar "|"
     fis'''_4 \parenthesize ees''' c''' a'' fis''^2_4 \parenthesize ees''_2 c''_4 \clef alto a'_3 fis'_1 \parenthesize ees'_3 c'_1 a_4 \bar "||"
   }

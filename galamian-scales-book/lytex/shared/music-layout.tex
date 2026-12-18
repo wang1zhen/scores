@@ -1,0 +1,71 @@
+% Each authored group must fit between its two planned page turns.
+% An automatic break followed by a manual one would strand music. Count
+% globally because an explicit turn can occur inside a snippet (Violin 10).
+\newcount\MusicPageStart
+\newcommand{\MusicPageBreak}{%
+  \clearpage
+  \ifnum\value{page}>\numexpr\MusicPageStart+1\relax
+    \PackageError{Galamian}{Unplanned page turn in \InstrumentName,
+      chapter \thechapter, page \the\MusicPageStart}{Rebalance the group or use compact staves.}%
+  \fi
+  \global\MusicPageStart=\value{page}\relax}
+
+\newcommand{\MusicLayout}{%
+\global\MusicPageStart=\value{page}\relax
+\fontsize{9.6}{11.4}\selectfont
+% Keep standalone chapters and the complete book equally compact. The book's
+% paragraph spacing otherwise adds a gap around every embedded music system.
+\setlength{\parskip}{0pt}
+
+\newcommand{\PatternCodes}{%
+  \begin{tabular}[t]{@{}l@{}}
+    \textit{B1, B2, B3, B4, B6, B12}\\[-0.25em]
+    \textit{R1, R2, R3, R4, R6, R12}
+  \end{tabular}%
+}
+
+\newcommand{\ScaleExampleName}[1]{%
+  \par\noindent\ScaleTitle{##1}\par\nobreak\vspace{0.8mm}%
+}
+
+\newcommand{\ScaleFlat}{\ensuremath{\flat}}
+\newcommand{\ScaleSharp}{\ensuremath{\sharp}}
+
+% lilypond-book normally separates systems with a forced line break, which
+% produces underfull boxes for embedded scores. Separate them as paragraphs
+% and retain a small, consistent vertical gap instead.
+\def\betweenLilyPondSystem##1{\par\vspace{1.2mm}\noindent}
+
+% Stretch only the spaces between complete scale examples. This preserves the
+% chosen page groups while using the available page height evenly.
+\newcommand{\ScaleExampleGap}{\par\vspace{2mm plus 1fill}}
+
+}
+
+% The viola edition labels the numbered patterns separately from the primary ones.
+\newcommand{\PatternHeader}[4][Patterns]{%
+  \par\begin{center}
+  \begin{tabular}{@{}r@{\hspace{2.5mm}}l@{}}
+    #2 & \textsc{#1:} \begin{tabular}[t]{@{}l@{}}
+      \textit{#3}\\[-0.25em]
+      \textit{#4}
+    \end{tabular}
+  \end{tabular}
+  \end{center}%
+}
+
+% Headings inside a chapter and right-aligned closing remarks.
+\newcommand{\ExerciseSection}[1]{\par\vspace{1.5mm}\noindent\SectionTitle{#1}\par\nobreak\vspace{0.6mm}}
+\newcommand{\ExerciseLabel}[1]{\par\noindent\ScaleTitle{#1}\par\nobreak\vspace{0.4mm}}
+\newcommand{\ClosingRemark}[1]{\par\vspace{0.5mm}\hfill\textit{#1}\par}
+\newcommand{\ExerciseNote}[1]{\par\vspace{1mm}\noindent #1\par}
+
+% Independent studies can share the remaining height. For a continuous
+% phrase, limit expansion within the phrase and spend the rest between studies.
+\newcommand{\GroupedSystems}{%
+  \def\betweenLilyPondSystem##1{\par\vspace{1mm plus 1fil}\noindent}}
+\newcommand{\IndependentSystems}{%
+  \def\betweenLilyPondSystem##1{\par\vspace{1mm plus 1fill}\noindent}}
+\newcommand{\PairedSystems}{%
+  \def\betweenLilyPondSystem##1{\par\vspace{3mm plus 1fill}\noindent}%
+  \renewcommand{\ScaleExampleGap}{\par\vspace{5mm plus 3fill}}}

@@ -1,3 +1,65 @@
 \chapter{Arpeggios on One String}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\ExerciseSection{Triads}
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/09-arpeggios-on-one-string/001-triads-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Written for the C-string, the exercises in this section are to be practiced on
+all four strings.} Read the first fingering above the staff and the second, in thumb position,
+below. Parenthesized finger numbers are alternatives.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/09-arpeggios-on-one-string/002-triads-c-d.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/09-arpeggios-on-one-string/003-triads-e-flat-f-sharp.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/09-arpeggios-on-one-string/004-triads-g-b-flat.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/03-cello/09-arpeggios-on-one-string/005-triads-b.ly}
+
+\MusicPageBreak
+\ExerciseSection{Diminished Sevenths}
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8, B16}{R1, R2, R4, R8, R16}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/09-arpeggios-on-one-string/006-sevenths-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Written for the C-string, the exercises in this section are to be practiced on
+all four strings.}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/09-arpeggios-on-one-string/007-diminished-sevenths.ly}
+
+\MusicPageBreak
+\ExerciseSection{Dominant Sevenths}
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8, B16}{R1, R2, R4, R8, R16}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/09-arpeggios-on-one-string/006-sevenths-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Written for the C-string, the exercises in this section are to be practiced on
+all four strings.}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/09-arpeggios-on-one-string/008-dominant-sevenths.ly}
+
+\MusicPageBreak
+\endgroup

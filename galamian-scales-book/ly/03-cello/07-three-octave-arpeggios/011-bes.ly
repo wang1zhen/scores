@@ -35,7 +35,7 @@
 
     % 11.5
     \clef bass \key bes \major
-    \textMark \markup \italic "5.  B♭   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of E♭"
     bes,4^4_\markup \fontsize #-3 \bold "IV" d^1_\markup \fontsize #-3 \bold "III" f^4 aes^2 bes^3 \clef treble d'^1_\markup \fontsize #-3 \bold "II" f'^3 aes'^2 bes'^3 d''^1_\markup \fontsize #-3 \bold "I" f''^3 aes''^2 \bar "|"
     bes''^3 aes''^2 f''^3 d''^1 bes'^3_\markup \fontsize #-3 \bold "II" aes'^2 f'^3 d'^1_\markup \fontsize #-3 \bold "III" \clef bass bes^3 aes^2 f^4 d^1 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 11.8
     \clef bass \key bes \major
-    \textMark \markup \italic "8.  B♭   ·   4–3 suspension"
+    \textMark \markup \italic "8.  B♭ with Four-three Suspension"
     bes,4^4_\markup \fontsize #-3 \bold "IV" ees^1 f^2 bes^1_\markup \fontsize #-3 \bold "III" \clef treble ees'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" }_\markup \fontsize #-3 \bold "II" f'^1 bes'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" }_\markup \fontsize #-3 \bold "I" ees''^3 f''^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \bar "|"
     bes''^3 f''^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ees''^3 bes'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } f'^1_\markup \fontsize #-3 \bold "II" ees'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \clef bass bes^1_\markup \fontsize #-3 \bold "III" f^2_\markup \fontsize #-3 \bold "IV" ees^1 \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 11.10
     \clef bass \key b \major
-    \textMark \markup \italic "10.  Dominant seventh of B"
+    \textMark \markup \italic "10.  Dominant Seventh of B"
     ais,4^1_\markup \fontsize #-3 \bold "IV" cis^3 e^2 fis^3 ais^1 \clef treble cis'^3 e'^2 fis'^3 ais'^1 cis''^3 e''^2 fis''^3 \bar "|"
     ais''^1 fis''^3 e''^2 cis''^3 ais'^1 fis'^3 e'^2 cis'^3 \clef bass ais^1 fis^3 e^2 cis^3 \bar "||"
   }

@@ -35,7 +35,7 @@
 
     % 12.5
     \clef alto \key b \major
-    \textMark \markup \italic "5.  B   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of E"
     b4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "2" "C" } dis'_4 \parenthesize fis'_2 a'^\markup \fontsize #-3 \bold \center-column { "G" "2" }_4 b' \clef treble dis''^\markup \fontsize #-3 \bold \center-column { "D" "1" }_1 \parenthesize fis''_1 a''^4_1 b''^\markup \fontsize #-3 \bold \center-column { "A" "2" }_2 dis'''^1_1 \parenthesize fis'''_2 a'''^2_3 \bar "|"
     b'''^3_4 a''' \parenthesize fis''' dis'''^1_1 b''^2_4 a''^\markup \fontsize #-3 \bold \center-column { "D" "4" }_3 \parenthesize fis''_1 dis''^1_\markup \fontsize #-3 \bold \center-column { "3" "D" } \clef alto b'^\markup \fontsize #-3 \bold \center-column { "G" "3" }_1 a'_\markup \fontsize #-3 \bold \center-column { "4" "G" } \parenthesize fis'_1 dis'^\markup \fontsize #-3 \bold \center-column { "C" "3" }_4 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 12.8
     \clef alto \key b \major
-    \textMark \markup \italic "8.  B   ·   4–3 suspension"
+    \textMark \markup \italic "8.  B with Four-three Suspension"
     b4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "2" "G" } e'_1 fis' b' \clef treble e''_1 fis'' b'' e'''^1_1 fis''' \bar "|"
     b'''^3_3 fis'''^2_2 e''' b''^3_4 fis'' e'' \clef alto b' fis'_1 e' \bar "||"
     \break

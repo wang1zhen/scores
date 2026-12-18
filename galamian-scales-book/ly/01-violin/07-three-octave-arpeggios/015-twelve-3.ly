@@ -36,28 +36,28 @@
     % 8.11
     \clef treble \key d \major
     \textMark \markup \italic "1.  D   ·   Added second"
-    d'4^0_2 e' fis' a'^0 d''^1 e''_1 fis'' a'' \ottava #1 d'''^1 e''' fis'''_1 a''' \bar "|"
-    d''''^3 a''' fis''' e'''^3_3 d''' \ottava #0 a''^\markup \fontsize #-3 \bold \center-column { "E" "3" } fis'' e''^0_2 d'' a' fis' e' \bar "||"
+    d'4^0_2 e' fis' a'^0 d''^1 e'' fis''_1 a'' d'''^1 \ottava #1 e''' fis'''^1_1 a''' \bar "|"
+    d''''^4 a'''^3 fis''' e'''^2_3 d''' \ottava #0 a''^\markup \fontsize #-3 \bold \center-column { "E" "3" } fis'' e''^0_2 d'' a' fis' e' \bar "||"
     \break
 
     % 8.12
     \clef treble \key d \major
     \textMark \markup \italic "2.  D   ·   Dominant seventh"
-    d'4^0_2 fis' a'^0 c'' d''^1_1 fis'' a'' c''' \ottava #1 d'''^1 fis'''_1 a'''^1_2 c''''_3 \bar "|"
-    d''''_4 c'''' a'''_2 fis'''^3_1 d'''_4 \ottava #0 c'''^3 a'' fis''^2 d'' c'' a' fis' \bar "||"
+    d'4^0_2 fis' a'^0 c'' d''^1 fis''_1 a'' c''' d'''^1 \ottava #1 fis'''_1 a'''^1_2 c''''_3 \bar "|"
+    d''''_4 c'''' a'''_2 fis'''^3_1 d'''_4 \ottava #0 c'''^3 a'' fis'' d'' c''^2 a' fis' \bar "||"
     \break
 
     % 8.13
     \clef treble \key d \major
     \textMark \markup \italic "3.  D   ·   Diminished seventh"
-    d'4^0_2 f' gis'^4 b' d''^1 f''_1 gis''^4_3 b''_4 \ottava #1 d'''^1_2 f'''^2_1 gis'''^1_2 b'''^2_3 \bar "|"
+    d'4^0_2 f' gis'^4 b' d''^1 f''_1 gis''^4_3 b''_4 d'''^1_2 \ottava #1 f'''^2_1 gis'''^1_2 b'''^2_3 \bar "|"
     d''''^3_4 b'''^2_3 gis'''^1_2 f'''^2_1 d'''^1_\markup \fontsize #-3 \bold \center-column { "4" "E" } \ottava #0 b''^4 gis''_4 f'' d'' b' gis'^4 f'^2 \bar "||"
     \break
 
     % 8.14
     \clef treble \key ees \major
     \textMark \markup \italic "4.  Dominant seventh, first inversion of E♭"
-    d'4^0_2 f' aes' bes' d''^1 f''_1 aes'' bes''^1 \ottava #1 d'''_1 f'''_1 aes'''^1_2 bes'''_3 \bar "|"
+    d'4^0_2 f' aes' bes' d''^1 f''_1 aes'' bes'' d'''^1 \ottava #1 f'''_1 aes'''^1_2 bes'''_3 \bar "|"
     d''''_4 bes'''_3 aes''' f'''^3_1 d'''_4 \ottava #0 bes''^4 aes'' f'' d'' bes' aes' f' \bar "||"
     \break
 

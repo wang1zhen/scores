@@ -23,6 +23,25 @@ def command(args, cwd, env, log):
     return result.stdout + result.stderr
 
 
+# Resolve named sizes before lilypond-book hashes the snippets. Full-width
+# examples inherit the geometry probe's text width, including the binding.
+STAFF_SIZES = {"standard": 14, "compact": 13, "pattern": 12}
+
+
+def prepare_chapters(out: Path) -> Path:
+    stage = out / "inputs"
+    for path in (BOOK / "lytex").glob("0[123]*/*.lytex"):
+        target = stage / path.relative_to(BOOK)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        text = path.read_text()
+        for role, size in STAFF_SIZES.items():
+            text = text.replace(f"staffsize={role}", f"staffsize={size}")
+        if re.search(r"staffsize=[a-z]", text):
+            raise ValueError(f"Unknown staff size in {path}")
+        target.write_text(text)
+    return stage
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=["snippet", "chapter", "book"])
@@ -57,10 +76,25 @@ def main() -> int:
             return 0
         if args.target == "chapter":
             driver = out / "chapter.lytex"
-            driver.write_text('\\documentclass[en,simple,black,normal,onecol,hang,11pt]{elegantbook}\n\\input{lytex/shared/three-octave-layout.tex}\n\\begin{document}\n\\input{' + source.relative_to(BOOK).as_posix() + '}\n\\end{document}\n')
+            part = source.parent.name.partition("-")[2].title()
+            chapter = int(source.name[:2]) if source.name[:2].isdigit() else 1
+            driver.write_text(
+                r"\documentclass[en,simple,black,normal,onecol,hang,11pt]{elegantbook}" "\n"
+                r"\input{lytex/shared/book-layout.tex}" "\n"
+                r"\begin{document}" "\n"
+                rf"\renewcommand{{\InstrumentName}}{{{part}}}" "\n"
+                rf"\setcounter{{chapter}}{{{chapter - 1}}}" "\n"
+                rf"\input{{{source.relative_to(BOOK).as_posix()}}}" "\n"
+                r"\end{document}" "\n")
             source = driver
         probe = shlex.join([sys.executable, str(BOOK / "scripts/inspect_layout.py")])
-        output = command(["lilypond-book", "--pdf", "--latex-program=" + probe, "--output=" + str(out), str(source)], BOOK, env, out / "lilypond-book.log")
+        stage = prepare_chapters(out)
+        args_book = ["lilypond-book", "--pdf", "-I", str(stage), "-I", str(BOOK),
+                     "--latex-program=" + probe, "--output=" + str(out)]
+        if args.target == "book":
+            jobs = min(6, os.cpu_count() or 1)
+            args_book.append(f"--process=lilypond --formats=ps -djob-count={jobs}")
+        output = command([*args_book, str(source)], stage, env, out / "lilypond-book.log")
         if "Unable to auto-detect default settings" in output:
             raise RuntimeError(f"LuaLaTeX page detection failed; inspect {out / 'lilypond-book.log'} and the local font cache before publishing")
         tex = out / (source.stem + ".tex")

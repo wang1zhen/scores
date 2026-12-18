@@ -1,3 +1,95 @@
 \chapter{Four-Octave Arpeggios}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/08-four-octave-arpeggios/000-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Four-octave arpeggios should also be studied as acceleration exercises. For
+arpeggios containing twelve notes use 2, 3, 6 and 12 notes to the bow. For arpeggios containing
+sixteen notes (Diminished Seventh and Dominant Seventh) use 2, 4, 8 and 16 notes to the bow. For
+an explanation of acceleration exercises see Chapter~3.}
+
+\vspace{3mm}
+\noindent\textit{Explanation of Fingerings:}
+
+\begin{enumerate}[label=\Roman*.,leftmargin=*]
+\item The Major and Minor Arpeggios have two basic fingering systems notated:
+  \begin{enumerate}[label=\Alph*),leftmargin=*]
+  \item \textit{Above the Staff}\\
+    For the top octave two different fingerings are suggested: 1\,-\,3\,-\,1\,-\,3 and
+    thumb\,-\,1\,-\,2\,-\,3. The second of these is notated only in the keys of C and D\ScaleFlat{} but
+    should be used in all keys.
+  \item \textit{Below the Staff (These fingerings are also used in Chapter~7, ``Three-Octave
+    Arpeggios.'')}\\
+    These fingerings are the standard fingerings for the Four-Octave Arpeggios and are the
+    same for all keys. Play three notes on the C string, three notes on the G string, three
+    notes on the D string, and the last four notes on the A string. Two fingerings can be used
+    for the last four notes on the A string: 2\,-\,1\,-\,2\,-\,3 or 2\,-\,1\,-\,2\,-\,4. The
+    second of these is notated only in the keys of C and D\ScaleFlat{} but should be used in all keys.
+  \end{enumerate}
+\item The Subdominant Six-Four and the Minor Subdominant Six-Four
+
+  \textit{Below the staff:} These fingerings are created to develop the use of the thumb.
+\end{enumerate}
+
+\noindent Read the first fingering above the staff and the second below. Parenthesized finger
+numbers are alternatives. Roman numerals indicate strings.
+
+\MusicPageBreak
+
+\subsection*{Key of C}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/001-key-of-c.ly}
+\MusicPageBreak
+
+\subsection*{Key of D\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/002-key-of-d-flat.ly}
+\MusicPageBreak
+
+\subsection*{Key of D}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/003-key-of-d.ly}
+\MusicPageBreak
+
+\subsection*{Key of E\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/004-key-of-e-flat.ly}
+\MusicPageBreak
+
+\subsection*{Key of E}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/005-key-of-e.ly}
+\MusicPageBreak
+
+\subsection*{Key of F}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/006-key-of-f.ly}
+\MusicPageBreak
+
+\subsection*{Key of F\ScaleSharp{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/007-key-of-f-sharp.ly}
+\MusicPageBreak
+
+\subsection*{Key of G}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/008-key-of-g.ly}
+\MusicPageBreak
+
+\subsection*{Key of A\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/009-key-of-a-flat.ly}
+\MusicPageBreak
+
+\subsection*{Key of A}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/010-key-of-a.ly}
+\MusicPageBreak
+
+\subsection*{Key of B\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/011-key-of-b-flat.ly}
+\MusicPageBreak
+
+\subsection*{Key of B}
+\lilypondfile[staffsize=standard]{ly/03-cello/08-four-octave-arpeggios/012-key-of-b.ly}
+
+\MusicPageBreak
+\endgroup

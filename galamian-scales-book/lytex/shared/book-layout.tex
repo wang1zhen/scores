@@ -1,0 +1,20 @@
+\geometry{twoside,inner=17mm,outer=11mm,top=17mm,bottom=17mm,headheight=6mm,headsep=3mm,footskip=9mm}
+\setlength{\headwidth}{\textwidth}
+\makeatletter
+\@openrightfalse
+\makeatother
+
+\newcommand{\InstrumentName}{Galamian Scales}
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\value{chapter}<10 0\fi\thechapter\quad #1}{}}
+% ElegantBook draws an unconditional rule, even for a zero rule width.
+\renewcommand{\headrule}{\hrule height\headrulewidth width\headwidth}
+\newcommand{\PageFolio}{\fancyfoot[LE,RO]{\small\bfseries\thepage}}
+\fancypagestyle{plain}{\fancyhf{}\PageFolio\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{practice}{%
+  \fancyhf{}\PageFolio
+  \fancyhead[L]{\small\textsc{\InstrumentName}}
+  \fancyhead[R]{\small\nouppercase{\leftmark}}
+  \renewcommand{\headrulewidth}{0.3pt}}
+\pagestyle{practice}
+\input{lytex/shared/typography.tex}
+\input{lytex/shared/music-layout.tex}

@@ -1,3 +1,77 @@
 \chapter{Four-Octave Scales}
 
-TBD
+\begingroup
+\MusicLayout
+\PairedSystems
+
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/05-four-octave-scales/001-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives. Letters indicate strings.
+
+\vspace{1mm}
+
+\ScaleExampleName{C Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/002-c-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/003-c-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/004-c-melodic-minor-scale.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{D\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/005-d-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/006-c-sharp-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/007-c-sharp-melodic-minor-scale.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{D Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/008-d-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/009-d-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/010-d-melodic-minor-scale.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{E\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/011-e-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/012-e-flat-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/05-four-octave-scales/013-e-flat-melodic-minor-scale.ly}
+
+\MusicPageBreak
+\endgroup

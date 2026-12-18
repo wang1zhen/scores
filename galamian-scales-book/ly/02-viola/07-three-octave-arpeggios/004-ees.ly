@@ -35,7 +35,7 @@
 
     % 4.5
     \clef alto \key ees \major
-    \textMark \markup \italic "5.  E♭   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant (Seventh) of A♭"
     ees4^1_2 g_0 \parenthesize bes des'^2 ees'^1 g'_1 \parenthesize bes'_3 \clef treble des''^2_1 ees''^1_2 g''_1 \parenthesize bes''_2 des'''^2_3 \bar "|"
     ees'''^4_4 des'''^2_3 \parenthesize bes''_2 g''^3_1 ees''_4 des''^2_2 \clef alto \parenthesize bes' g'^3_3 ees' des'^2 \parenthesize bes g^3_0 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 4.8
     \clef alto \key ees \major
-    \textMark \markup \italic "8.  E♭   ·   4–3 suspension"
+    \textMark \markup \italic "8.  E♭ with Four-three Suspension"
     ees4^1_2 aes bes ees' aes'_1 bes' \clef treble ees'' aes''^1_1 bes'' \bar "|"
     ees''' bes'' aes'' ees''^\markup \fontsize #-3 \bold \center-column { "A" "3" }_\markup \fontsize #-3 \bold \center-column { "4" "A" } \clef alto bes' aes' ees' bes aes \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 4.10
     \clef alto \key e \major
-    \textMark \markup \italic "10.  Diminished seventh of E"
+    \textMark \markup \italic "10.  Diminished (Seventh) of E"
     dis4_1 fis^2_3 a_1 \parenthesize c'_3 dis'^4_1 fis'_2 a'^1_0 \parenthesize c''_2 \clef treble dis''_4 fis''^2_1 a''^1_2 \parenthesize c'''_3 \bar "|"
     dis'''_4 \parenthesize c'''_3 a''_3 fis''_2 dis''^2_4 \clef alto \parenthesize c''_1 a'^0_0 fis'_3 dis'_1 \parenthesize c'_1 a_3 fis_3 \bar "||"
   }

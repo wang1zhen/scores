@@ -1,3 +1,245 @@
 \chapter{Four-Octave Scales}
 
-TBD
+\begingroup
+\MusicLayout
+\PairedSystems
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/05-four-octave-scales/001-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below.
+Parenthesized finger numbers are alternatives. Roman numerals indicate strings.
+
+\noindent Note: See \textit{Alternate Fingering Systems for Four-Octave Scales} at the end of
+this chapter for alternate fingering systems for the four-octave scales.
+
+\vspace{2mm}
+\ScaleExampleName{C Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/002-c-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/003-c-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/004-c-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{C\ScaleSharp{} Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/005-c-sharp-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/006-c-sharp-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/007-c-sharp-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{D Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/008-d-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/009-d-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/010-d-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{E\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/011-e-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/012-e-flat-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/013-e-flat-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{E Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/014-e-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/015-e-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/016-e-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{F Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/017-f-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/018-f-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/019-f-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{F\ScaleSharp{} Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/020-f-sharp-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F\ScaleSharp{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/021-f-sharp-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/022-f-sharp-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{G Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/023-g-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/024-g-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/025-g-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{A\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/026-a-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/027-g-sharp-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/028-g-sharp-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{A Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/029-a-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/030-a-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/031-a-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{B\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/032-b-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B\ScaleFlat{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/033-b-flat-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B\ScaleFlat{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/034-b-flat-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{B Major}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/035-b-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/036-b-harmonic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/037-b-melodic-minor.ly}
+
+\MusicPageBreak
+
+\vspace{3mm}
+\ExerciseLabel{Alternate Fingering Systems for Four-Octave Scales.}
+\noindent In addition to the fingerings notated previously in this chapter there are two fingering systems
+shown in the examples below which can be applied to all four-octave scales, both major and minor.
+To retain consistency throughout these two systems open strings are not used in any key (with the
+exception of those beginning on open C).
+
+\vspace{1mm}
+\noindent\textit{System 1 -- Groups of three notes for the entire scale.}\par
+\noindent The third note in the scale should be played with the first finger. Thereafter, play in
+groups of three notes.
+
+\vspace{1mm}
+\noindent\textit{System 2 -- Groups of three notes for the first two octaves.}\par
+\noindent Play in groups of three notes from the beginning. For the keys of C and C\ScaleSharp{} end the
+second octave with the 4th finger on the D-string. For the keys of D, E\ScaleFlat{}, E, F, F\ScaleSharp{}, G and
+A\ScaleFlat{} end the second octave with the 4th finger on the A-string. For the keys of A, B\ScaleFlat{} and B
+end the second octave with the 3rd finger on the A-string. The upper two octaves are always
+fingered 1\,-\,2\,-\,1\,-\,2\,-\,1\,-\,2\,-\,3.
+
+\vspace{1mm}
+\noindent Examples:\par
+\ScaleExampleName{C Major}
+\noindent{\footnotesize System 1:}\par\nobreak
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/038-alternate-c-major.ly}
+\par\nobreak\noindent{\footnotesize System 2:}\par
+\vspace{1mm}
+\ScaleExampleName{D Major}
+\noindent{\footnotesize System 1:}\par\nobreak
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/039-alternate-d-major.ly}
+\par\nobreak\noindent{\footnotesize System 2:}\par
+\vspace{1mm}
+\ScaleExampleName{D Harmonic Minor}
+\noindent{\footnotesize System 1:}\par\nobreak
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/040-alternate-d-harmonic-minor.ly}
+\par\nobreak\noindent{\footnotesize System 2:}\par
+\vspace{1mm}
+\ScaleExampleName{D Melodic Minor}
+\noindent{\footnotesize System 1:}\par\nobreak
+\lilypondfile[staffsize=standard]{ly/03-cello/05-four-octave-scales/041-alternate-d-melodic-minor.ly}
+\par\nobreak\noindent{\footnotesize System 2:}\par
+\vspace{1mm}
+
+\MusicPageBreak
+\endgroup

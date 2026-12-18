@@ -1,3 +1,173 @@
 \chapter{Broken Thirds}
 
-TBD
+\begingroup
+\MusicLayout
+\PairedSystems
+\GroupedSystems
+
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/10-broken-thirds/001-primary-patterns.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys.}
+Read the first fingering above the staff and the second below.
+
+\ExerciseSection{In One Position}
+\noindent\textit{Practice both fingerings to cover all the positions.}
+Roman numerals give the positions: the upper numeral goes with the upper fingering.
+\par\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/002-one-position.ly}
+
+\ExerciseSection{On One String}
+\noindent\textit{Practice in all the keys.} Eight different fingerings are given.
+They may all be applied to any string.
+\par\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/003-one-string.ly}
+
+\MusicPageBreak
+\def\betweenLilyPondSystem#1{\par\vspace{1.5mm}\noindent}
+\ExerciseSection{Entire Scales}
+
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/10-broken-thirds/004-primary-patterns-eight.ly}
+\end{center}
+
+\noindent Vi- and -de mark the cut for the two-octave version (see the footnote).
+\par\vspace{1mm}
+
+\ScaleExampleName{C Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/005-c-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/006-a-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/007-f-major.ly}
+
+
+\vspace{2mm}
+\noindent\footnotesize * To play two-octave broken thirds, cut from Vi- to -de.\par
+\noindent Practice suggestions: (1) review finger patterns before playing and (2) play as a double stop when possible.\par
+
+\MusicPageBreak
+
+\ScaleExampleName{D Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/008-d-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/009-b-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/010-g-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{E\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/011-e-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/012-c-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/013-a-flat-major.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{F Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/014-f-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/015-d-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B\ScaleFlat{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/016-b-flat-melodic-minor.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{G\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/017-g-flat-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/018-e-flat-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/019-b-major.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{G\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/020-g-sharp-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/021-e-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/022-c-sharp-melodic-minor.ly}
+
+
+\vspace{2mm}
+\noindent\footnotesize * To play the two-octave version use the fingerings in parentheses.\par
+
+\MusicPageBreak
+
+\ScaleExampleName{A Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/023-a-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/024-f-sharp-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{D Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/025-d-major.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{B Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/026-b-melodic-minor.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Major}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/027-g-major.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/028-e-melodic-minor.ly}
+
+\MusicPageBreak
+\endgroup

@@ -1,3 +1,34 @@
 \chapter{Scales in One Position}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8, (B16)}{R1, R2, R4, R8, (R16)}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/eight-notes.ly}
+\end{center}
+
+\noindent\textit{Practice this exercise in all the major and minor keys.*}
+Roman numerals give the position.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/01-scales-in-one-position/001-positions.ly}
+
+\ClosingRemark{This may be continued into higher positions.}
+
+\vspace{2mm}
+\noindent *Example:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,line-width=170\mm]{ly/01-violin/01-scales-in-one-position/002-example.ly}
+\end{center}
+
+\vfill
+{\centering\footnotesize
+\textit{Original imprint}\quad GMC 2356\quad
+\textcopyright{} Copyright 1966, by Galaxy Music Corporation, for all countries,\\
+\textit{a division of} ECS Publishing, Boston, Massachusetts.\quad Printed in U.S.A.\par}
+\MusicPageBreak
+\endgroup

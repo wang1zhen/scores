@@ -1,0 +1,50 @@
+% Inside front cover, opposite the start of the contents.
+\chapter*{Notation and Editorial Conventions}
+\thispagestyle{empty}
+\begingroup
+\setlength{\leftskip}{8mm}
+\setlength{\rightskip}{8mm}
+\setlength{\parskip}{4pt}
+\newcommand{\GuideHeading}[2]{\par\noindent\SectionTitle{#1}\hfill
+  {\small\itshape #2}\par\nobreak}
+\noindent Choose one fingering and follow it through the passage. To try another, return to the
+beginning of the line and read the new row throughout.
+
+\vfill
+\GuideHeading{Reading the three rows}{Viola \enspace / \enspace Chapter 3}
+\begin{center}
+  \lilypondfile[staffsize=18,line-width=112\mm]{ly/00-frontmatter/02-notation/001-rows.ly}
+\end{center}
+\textbf{Above the staff} is the first fingering. The first row \textbf{below the staff}
+gives the second. The \underline{underlined} row gives the third, even where the
+original edition placed an underlined digit above the staff.\par
+Look at the first two notes. The second row begins with a blank, then a 3. The third reads \underline{4}, \underline{4}. A blank leaves the choice
+unmarked. Only a printed 0 means an open string. On the sixth note,
+the parenthesized 4 is an alternative to 2 in the first fingering.
+
+\vfill
+\GuideHeading{Optional notes and string names}{Viola \enspace / \enspace Chapter 7}
+\begin{center}
+  \lilypondfile[staffsize=18,line-width=112\mm]{ly/00-frontmatter/02-notation/002-optional.ly}
+\end{center}
+Parentheses around a \textbf{notehead} mark an optional note. Play this arpeggio
+with the parenthesized notes when following the lower fingering. Omit them
+when following the upper one. The D below the sixth note names the string.
+
+\vfill
+\GuideHeading{Thumb and position signs}{Cello \enspace / \enspace Chapter 12}
+\begin{center}
+  \lilypondfile[staffsize=18,line-width=112\mm]{ly/00-frontmatter/02-notation/003-thumb.ly}
+\end{center}
+The sign on the first and last notes indicates the left thumb. Elsewhere,
+a circled R means to stay in position. Roman numerals can name a position
+or a string. Follow the instruction at the start of the exercise.
+
+\vfill
+\GuideHeading{Bowing and rhythm}{Preface}
+\textbf{B} identifies a bowing pattern and \textbf{R} a rhythm pattern.
+The number gives the length of the group in notes. For example, a twelve-note
+group takes four repetitions of B3 or three repetitions of R4.
+\par\vspace{4mm}
+\endgroup
+\clearpage

@@ -39,10 +39,17 @@ def fingering_guide(name):
     return guide + " Parentheses indicate alternate fingers."
 
 
+def portable_engraving():
+    """Embed both the finger markups and their placement in standalone scores."""
+    shared = BOOK / "ly/shared"
+    fingers = (shared / "fingerings.ily").read_text().split("\n", 1)[1]
+    settings = (shared / "three-octave-scales.ily").read_text()
+    return fingers + "\n" + settings[settings.index("stemlessScales ="):]
+
+
 def portable_ly(paths, instrument, out):
     """Inline the book snippets so the result can be opened outside this checkout."""
     shared = BOOK / "ly/shared"
-    stemless = (shared / "three-octave-scales.ily").read_text().split("stemlessScales =", 1)[1]
     style = (shared / "three-octave-scale-example.ily").read_text().split(r"\layout", 1)[1]
     # Keep each layout local to its score. The scale layout removes the
     # time signature engraver, which the acceleration exercise needs.
@@ -79,7 +86,7 @@ def portable_ly(paths, instrument, out):
   evenHeaderMarkup = \oddHeaderMarkup
 }
 '''.replace("INSTRUMENT", instrument)
-    text = [header, "stemlessScales =" + stemless,
+    text = [header, portable_engraving(),
             r'\markup \vspace #1',
             r'\markup \bold "Acceleration Exercise"',
             r'\markup \small "Keep the quarter note steady. Start at 50–60 beats per minute."',
@@ -178,20 +185,24 @@ def musicxml(paths, name, program, output):
         letter, alter = pitch_name(key)
         fifths = [0, 2, 4, -1, 1, 3, 5][letter] + 7 * alter - 3 * ("minor" in path.name)
         marks = list(markings(source))
-        if len(marks) != (336 if demo else 48):
+        # The violin printing begins at eighth notes. The two slower
+        # passes are printed only for viola and cello.
+        first_row = 2 if demo and name == "Violin" else 0
+        if len(marks) != (48 * (7 - first_row) if demo else 48):
             raise ValueError(f"{path}: unexpected note count {len(marks)}")
         for i, (clef, shift, fingers) in enumerate(marks):
-            # Seven acceleration passes, then four unmetered groups of twelve.
             row, pos = divmod(i, 48)
+            row += first_row
             count = [2, 3, 4, 6, 8, 12, 24][row] if demo else 12
             group = [2, 3, 4, 3, 8, 6, 24][row] if demo else 0
             if pos % count == 0:
                 measure = tag(part, "measure", number=str(len(part)+1))
                 if section and not i and page_start(section - 1, name):
                     tag(measure, "print", **{"new-page": "yes"})
-                elif (i or section) and (not pos or (pos == 24 and (not demo or row < 4))):
+                elif (i or section) and (not pos or (pos == 24 and (not demo or row < 2))):
                     tag(measure, "print", **{"new-system": "yes"})
-            if not i or clef or (demo and i == 288):
+            final_pass = demo and row == 6 and pos == 0
+            if not i or clef or final_pass:
                 attr = tag(measure, "attributes")
                 if not i and demo:
                     tag(attr, "divisions", 24)
@@ -200,9 +211,9 @@ def musicxml(paths, name, program, output):
                     tag(key_node, "fifths", fifths)
                     tag(key_node, "mode", "minor" if "minor" in path.name else "major")
                     previous_key = fifths
-                if (demo and i in (0, 288)) or (section == 1 and not i):
+                if (demo and (not i or final_pass)) or (section == 1 and not i):
                     time = tag(attr, "time")
-                    tag(time, "beats", (3 if row else 2) if demo else 12)
+                    tag(time, "beats", (3 if final_pass else 2) if demo else 12)
                     tag(time, "beat-type", 4)
                 if (not i and demo) or clef:
                     sign, line = {"treble": ("G", 2), "alto": ("C", 3), "bass": ("F", 4)}[clef or home]
@@ -216,6 +227,10 @@ def musicxml(paths, name, program, output):
                 if demo:
                     tag(direction, "sound", tempo="56")
                 ottava = 0
+            if demo and name == "Viola" and pos == 0:
+                label = "1. Slower tempo warm-up / 2." if not row else f"{row + 2}."
+                direction = tag(measure, "direction", placement="above")
+                tag(tag(direction, "direction-type"), "words", label)
             if shift is not None:
                 ottava = int(shift)
                 direction = tag(measure, "direction", placement="above")
@@ -241,11 +256,16 @@ def musicxml(paths, name, program, output):
             if demo and pos % group in (0, group-1):
                 notation = tag(note, "notations")
                 which = "start" if pos % group == 0 else "stop"
-                tag(notation, "slur", type=which, number="1")
+                # A bow spans the complete measure, even for two tuplets.
+                if pos % count in (0, count-1):
+                    tag(notation, "slur", type=which, number="1")
                 if tuplet:
                     tag(notation, "tuplet", type=which)
-                if i < 6:
+                if name == "Viola" and i < 6:
                     tag(tag(notation, "technical"), "up-bow" if i % 2 else "down-bow")
+                    if i == 5:
+                        direction = tag(measure, "direction", placement="above")
+                        tag(tag(direction, "direction-type"), "words", "sim.")
             if pos == 47:
                 tag(tag(measure, "barline", location="right"), "bar-style",
                     "light-heavy" if path == paths[-1] else "light-light")
@@ -289,7 +309,7 @@ def export_mscz(xml, dest, notes, name, *, scale_demo=False):
             # staff spaces when the third fingering is the only one below.
             if value.startswith("<u>"):
                 tag(mark, "minDistance", 2.65)
-            elif scale_demo and idx < 336:
+            elif scale_demo and idx < (240 if name == "Violin" else 336):
                 tag(mark, "minDistance", 2.35)
             mark.append(ET.fromstring(f"<text>{value}</text>"))
     # Show the subdivision at the start of each repeated tuplet pattern.
@@ -366,6 +386,10 @@ def verify_export(original, reopened, notes):
                 raise ValueError(f"{reopened}: note {index}: changed {field}")
         if a.find("notehead[@parentheses='yes']") is not None and b.find("notehead[@parentheses='yes']") is None:
             raise ValueError(f"{reopened}: note {index}: missing parentheses")
+        for mark in ("slur", "up-bow", "down-bow", "tuplet"):
+            if sorted(e.get("type", "") for e in a.iter(mark)) != sorted(
+                    e.get("type", "") for e in b.iter(mark)):
+                raise ValueError(f"{reopened}: note {index}: changed {mark}")
         # MusicXML flattens MSCX text styling, including underlines.
         expected = [(side, re.sub(r"</?(?:u|sym)>", "", text)) for side, text in fingers.items()]
         actual = [(f.get("placement"), f.text) for f in b.iter("fingering")]

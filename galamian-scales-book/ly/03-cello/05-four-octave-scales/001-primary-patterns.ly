@@ -1,0 +1,20 @@
+\version "2.24.4"
+\include "ly/shared/patterns/patterns.ily"
+
+% Groups of eight: eighths over one bar, then the whole four-octave scale
+% (seven groups of eight thirty-seconds, one slur per direction).
+\score {
+  \new Staff \relative e' {
+    \numericTimeSignature
+    \time 4/4
+    e8( e e e e e e e) \bar "||" \noBreak
+    \time 7/4
+    e32( e e e e e e e \bar ";" \noBreak
+    e e e e e e e e \bar ";" \noBreak
+    e e e e e e e e \bar ";" \noBreak
+    e e e e) e( e e e \bar ";" \noBreak
+    e e e e e e e e \bar ";" \noBreak
+    e e e e e e e e \bar ";" \noBreak
+    e e e e e e e e) \bar "||"
+  }
+}

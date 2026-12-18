@@ -1,0 +1,87 @@
+\chapter{Broken Fourths, Fifths and Sixths}
+
+\begingroup
+\MusicLayout
+\GroupedSystems
+
+\ExerciseSection{Fourths in One Position}
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/11-broken-fourths-fifths-sixths/001-patterns-twelve.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} The thumb sign marks the thumb.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/11-broken-fourths-fifths-sixths/002-fourths-one-position.ly}
+
+\ClosingRemark{This may be continued into higher positions.}
+
+\MusicPageBreak
+\ExerciseSection{Fourths on One String}
+\noindent (Preparatory exercises for fourth interval artificial harmonics)\par
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/11-broken-fourths-fifths-sixths/001-patterns-twelve.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys. All four of the following fingerings may be applied to any string.}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/11-broken-fourths-fifths-sixths/003-fourths-one-string.ly}
+
+\vspace{0pt plus 2fil}
+\MusicPageBreak
+\ExerciseSection{Fifths on One String}
+\noindent (Preparatory exercises for fifth interval artificial harmonics)\par
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/11-broken-fourths-fifths-sixths/004-patterns-eight.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} This exercise can be played in two different ways:\par
+\vspace{0.5mm}
+\noindent 1) by shifting in the traditional manner and maintaining the stretch of a fifth throughout.\par
+\par\noindent\hspace*{8mm}\begin{minipage}{80mm}
+\lilypondfile[staffsize=standard,line-width=70\mm,ragged-right]{ly/03-cello/11-broken-fourths-fifths-sixths/005-fifths-stretch-example.ly}
+\end{minipage}\par
+\noindent 2) with ``creeping'' fingering. (Distance between the thumb and the third finger varies).\par
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/11-broken-fourths-fifths-sixths/006-fifths-one-string.ly}
+
+\vspace{0pt plus 2fil}
+\MusicPageBreak
+\ExerciseSection{Sixths on One String}
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/11-broken-fourths-fifths-sixths/004-patterns-eight.ly}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} This exercise can be played in three different ways:\par
+\vspace{0.5mm}
+\noindent 1) shifting one step while maintaining the stretch of a \textit{fifth}\par
+\par\noindent\hspace*{8mm}\begin{minipage}{80mm}
+\lilypondfile[staffsize=standard,line-width=70\mm,ragged-right]{ly/03-cello/11-broken-fourths-fifths-sixths/007-sixths-shift-example.ly}
+\end{minipage}\par
+\noindent 2) maintaining the stretch of a \textit{sixth} throughout (in the manner of tenths).\\
+\hspace*{4mm}This is only possible for cellists with large hands.\par
+\noindent 3) ``creeping'' fingering (distance between thumb and third finger varies).\par
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/11-broken-fourths-fifths-sixths/008-sixths-one-string.ly}
+
+\vspace{0pt plus 3fil}
+\MusicPageBreak
+\endgroup

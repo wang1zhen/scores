@@ -1,3 +1,70 @@
 \chapter{Arpeggios in One Position}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/06-arpeggios-in-one-position/001-primary-patterns-twelve.ly}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives. Letters indicate strings.
+
+\vspace{1mm}
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/002-twelve-1.ly}
+
+\vfill
+\noindent\textit{*Stay in second position and reach back with the first finger.}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/003-twelve-2.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/004-twelve-3.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/005-twelve-4.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/006-twelve-5.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/007-twelve-6.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/008-twelve-7.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/009-twelve-8.ly}
+
+\vfill
+
+\PatternHeader[Additional Patterns]{Groups of sixteen notes.}{B1, B2, B4, B8, B16}{R1, R2, R4, R8, R16}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/06-arpeggios-in-one-position/010-primary-patterns-sixteen.ly}
+\end{center}
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/011-sixteen-1.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/012-sixteen-2.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/06-arpeggios-in-one-position/013-sixteen-3.ly}
+
+\MusicPageBreak
+\endgroup

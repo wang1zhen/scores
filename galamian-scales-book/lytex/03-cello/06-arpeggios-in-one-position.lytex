@@ -1,3 +1,49 @@
 \chapter{Arpeggios in One Position}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\begin{center}
+  {\large (Using the Thumb in the Lower Registers)}
+\end{center}
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/twelve-notes.ly}
+\end{center}
+
+\noindent Read the first fingering above the staff and the second below.
+Parenthesized finger numbers are alternatives.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/001-e-f.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/002-f-f-sharp.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/003-f-sharp-a-flat.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/004-a-flat-b-flat.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/005-b-flat-b.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/006-b-c-sharp.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/007-c-sharp-d.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/008-d-e-flat.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/03-cello/06-arpeggios-in-one-position/009-e.ly}
+
+\MusicPageBreak
+\endgroup

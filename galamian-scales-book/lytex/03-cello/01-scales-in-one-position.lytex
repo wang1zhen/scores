@@ -1,3 +1,38 @@
 \chapter{Scales in One Position}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8, B16}{R1, R2, R4, R8, R16}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/eight-notes.ly}
+\end{center}
+
+\noindent\textit{Practice each line in this chapter as a major and minor scale using the first
+note as the tonic.* In addition, practice each line in all other keys.**}
+The thumb sign marks the first note on each string.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/01-scales-in-one-position/001-lower-positions.ly}
+
+\vspace{2mm}
+\noindent *Example:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,line-width=176\mm]{ly/03-cello/01-scales-in-one-position/003-example-d.ly}
+\end{center}
+
+\MusicPageBreak
+\ExerciseLabel{The higher positions.}
+\lilypondfile[staffsize=standard]{ly/03-cello/01-scales-in-one-position/002-higher-positions.ly}
+
+\vspace{2mm}
+\noindent **Example:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,line-width=176\mm]{ly/03-cello/01-scales-in-one-position/004-example-b-c.ly}
+\end{center}
+
+\MusicPageBreak
+\endgroup

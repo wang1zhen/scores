@@ -1,0 +1,120 @@
+\chapter{The Chromatic Scale}
+
+\begingroup
+\MusicLayout
+\PairedSystems
+
+\ExerciseSection{The Chromatic Scale in One Position}
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/12-chromatic-scale/000-one-position-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below.
+The thumb sign marks the notes taken with the thumb.
+
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/001-one-position-c-sharp2.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/002-one-position-d-sharp2.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/003-one-position-f2.ly}
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/004-one-position-g2.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/005-one-position-a2.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/006-one-position-b2.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/007-one-position-c3.ly}
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/008-one-position-c-sharp3.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/009-one-position-d-sharp3.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/010-one-position-f3.ly}
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/011-one-position-g3.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/012-one-position-a3.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/013-one-position-b3.ly}
+\ScaleExampleGap
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/014-one-position-c4.ly}
+\MusicPageBreak
+
+\ExerciseSection{Chromatic Scales in Four Octaves}
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/12-chromatic-scale/015-four-octaves-primary-patterns.ly}\par
+  \textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Fingering.} Parenthesized finger numbers are alternatives; a second fingering,
+where printed, is below the staff.
+
+\ScaleExampleName{C}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/016-four-octaves-c.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{C\ScaleSharp{} / D\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/017-four-octaves-c-sharp.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{D}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/018-four-octaves-d.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{E\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/019-four-octaves-e-flat.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{E}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/020-four-octaves-e.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{F}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/021-four-octaves-f.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{F\ScaleSharp{} / G\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/022-four-octaves-f-sharp.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/023-four-octaves-g.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{G\ScaleSharp{} / A\ScaleFlat{}}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/024-four-octaves-g-sharp.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/025-four-octaves-a.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{B\ScaleFlat{} (Three Octave)}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/026-four-octaves-b-flat.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B (Three Octave)}
+\lilypondfile[staffsize=standard]{ly/03-cello/12-chromatic-scale/027-four-octaves-b.ly}
+
+\MusicPageBreak
+\endgroup

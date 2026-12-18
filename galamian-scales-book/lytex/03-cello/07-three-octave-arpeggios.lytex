@@ -1,62 +1,81 @@
 \chapter{Three-Octave Arpeggios}
 \begingroup
-\ThreeOctaveTextLayout
-\def\betweenLilyPondSystem#1{\par\vfill\noindent}
+\MusicLayout
+\IndependentSystems
 \subsection*{Key of C}
-Use B1, B3, B9 or R1, R3, R9 for groups of nine.
-Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives. Play dominant sevenths in groups of twelve. In major and minor triads the second fingering uses the thumb.
+\PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
+\noindent Primary Patterns:\par
 \begin{center}
-\lilypondfile[staffsize=11,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
+\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
 \end{center}
+\textit{Note:} The Dominant Seventh Arpeggios contain twelve notes in each measure rather than nine like the other arpeggios. Adjust the bowings accordingly. For additional information and an explanation of the Three-Octave Arpeggios please see the end of this chapter.\par
 \par\vspace{2mm}
-\lilypondfile[staffsize=10.8,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/001-c.ly}
-\clearpage
+\lilypondfile[staffsize=compact]{ly/03-cello/07-three-octave-arpeggios/001-c.ly}
+\MusicPageBreak
 \subsection*{Key of D\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/002-des.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/002-des.ly}
+\MusicPageBreak
 \subsection*{Key of D}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/003-d.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/003-d.ly}
+\MusicPageBreak
 \subsection*{Key of E\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/004-ees.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/004-ees.ly}
+\MusicPageBreak
 \subsection*{Key of E}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/005-e.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/005-e.ly}
+\MusicPageBreak
 \subsection*{Key of F}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/006-f.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/006-f.ly}
+\MusicPageBreak
 \subsection*{Key of F\ScaleSharp{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/007-fis.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/007-fis.ly}
+\MusicPageBreak
 \subsection*{Key of G}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/008-g.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/008-g.ly}
+\MusicPageBreak
 \subsection*{Key of A\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/009-aes.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/009-aes.ly}
+\MusicPageBreak
 \subsection*{Key of A}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/010-a.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/010-a.ly}
+\MusicPageBreak
 \subsection*{Key of B\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/011-bes.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/011-bes.ly}
+\MusicPageBreak
 \subsection*{Key of B}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/012-b.ly}
-\clearpage
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/012-b.ly}
+\MusicPageBreak
 \subsection*{Thumb position}
-Apply these fingerings to root-position major and minor arpeggios. Roman numerals indicate strings.
+\textit{An explanation of fingerings for the Major and Minor Arpeggios in Chapter~7, “Three-Octave Arpeggios”:}\par
+\medskip
+\textit{A) Above the Staff}\par
+\medskip
+The fingerings above the staff are the standard fingerings used for the Three-Octave Arpeggios. They
+are also very useful for the Four-Octave Arpeggios in Chapter~8. (These standard fingerings appear
+below the staff in the Four-Octave Arpeggios.) See “B) Below the Staff”, in Chapter~8 for
+further explanation.\par
+\medskip
+\textit{B) Below the Staff}\par
+\medskip
+The fingerings below the staff utilize the thumb. It is important in modern cello playing to be able to
+shift effortlessly from the lower to the higher positions using the thumb.\par
+\medskip
+In addition to the fingerings notated in this chapter, fingerings given in the examples below will work for all
+major and minor arpeggios in root position.\par
+\bigskip
+\textit{Examples:}
 \par\vspace{2mm}
-\lilypondfile[staffsize=12.4,line-width=186\mm]{ly/03-cello/07-three-octave-arpeggios/013-thumb.ly}
+\lilypondfile[staffsize=standard]{ly/03-cello/07-three-octave-arpeggios/013-thumb.ly}
+\MusicPageBreak
 \endgroup

@@ -1,3 +1,62 @@
 \chapter{Arpeggios on One String}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\ExerciseSection{Triads}
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/09-arpeggios-on-one-string/001-patterns-twelve.ly}
+\end{center}
+
+\noindent\textit{Written out for the C-string, the exercises in this section are to be practiced on all four strings.}
+Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/002-triads-1.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/003-triads-2.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/004-triads-3.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/005-triads-4.ly}
+
+\vspace{4mm}
+\ExerciseSection{Diminished Seventh Arpeggios on One String}
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8, (B16)}{R1, R2, R4, R8, (R16)}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/09-arpeggios-on-one-string/006-patterns-eight-diminished.ly}
+\end{center}
+
+\noindent Written for the C-string, the exercises are to be practiced on all four strings.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/007-diminished-sevenths.ly}
+
+\vspace{4mm}
+\ExerciseSection{Dominant Seventh Arpeggios on One String}
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8, (B16)}{R1, R2, R4, R8, (R16)}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/09-arpeggios-on-one-string/008-patterns-eight-dominant.ly}
+\end{center}
+
+\noindent The exercises are to be practiced on all four strings.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/009-dominant-sevenths-1.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/02-viola/09-arpeggios-on-one-string/010-dominant-sevenths-2.ly}
+
+\MusicPageBreak
+\endgroup

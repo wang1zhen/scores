@@ -8,8 +8,8 @@
     % 9.1
     \clef bass \key aes \major
     \textMark \markup \italic "1.  A♭   ·   Minor"
-    aes,4^2_1 ces^1_3 ees^3_1 aes^2_3 \clef treble ces'^1_1 ees'^3_3 aes'^2_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ces''^1_2 ees''^3_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \bar "|"
-    aes''^2_3 ees''^3_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ces''^1_2 aes'^2_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ees'^3_3 ces'^1_1 \clef bass aes^2_3 ees^3_1 ces^1_3 \bar "||"
+    aes,4^2_1 ces^1_4 ees^3_1 aes^2_3 \clef treble ces'^1_1 ees'^3_3 aes'^2_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ces''^1_2 ees''^3_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \bar "|"
+    aes''^2_3 ees''^3_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ces''^1_2 aes'^2_\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ees'^3_3 ces'^1_1 \clef bass aes^2_3 ees^3_1 ces^1_4 \bar "||"
     \break
 
     % 9.2
@@ -35,7 +35,7 @@
 
     % 9.5
     \clef bass \key aes \major
-    \textMark \markup \italic "5.  A♭   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of D♭"
     aes,4^4_\markup \fontsize #-3 \bold "IV" c^1_\markup \fontsize #-3 \bold "III" ees^4 ges^2 aes^3 \clef treble c'^1_\markup \fontsize #-3 \bold "II" ees'^3 ges'^2 aes'^3 c''^1_\markup \fontsize #-3 \bold "I" ees''^3 ges''^2 \bar "|"
     aes''^3 ges''^2 ees''^3 c''^1 aes'^3_\markup \fontsize #-3 \bold "II" ges'^2 ees'^3 c'^1_\markup \fontsize #-3 \bold "III" \clef bass aes^3 ges^2 ees^4 c^1 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 9.8
     \clef bass \key aes \major
-    \textMark \markup \italic "8.  A♭   ·   4–3 suspension"
+    \textMark \markup \italic "8.  A♭ with Four-three Suspension"
     aes,4^4_\markup \fontsize #-3 \bold "IV" des^1 ees^2 aes^1_\markup \fontsize #-3 \bold "III" \clef treble des'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" }_\markup \fontsize #-3 \bold "II" ees'^1 aes'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" }_\markup \fontsize #-3 \bold "I" des''^3 ees''^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \bar "|"
     aes''^3 ees''^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } des''^3 aes'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } ees'^1_\markup \fontsize #-3 \bold "II" des'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \clef bass aes^1_\markup \fontsize #-3 \bold "III" ees^2_\markup \fontsize #-3 \bold "IV" des^1 \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 9.10
     \clef bass \key a \major
-    \textMark \markup \italic "10.  Dominant seventh of A"
+    \textMark \markup \italic "10.  Dominant Seventh of A"
     gis,4^1_\markup \fontsize #-3 \bold "IV" b,^4 d^2 e^3 gis^1 b^3 \clef treble d'^2 e'^3 gis'^1 b'^3 d''^2 e''^3 \bar "|"
     gis''^1 e''^3 d''^2 b'^3 gis'^1 e'^3 d'^2 \clef bass b^3 gis^1 e^3 d^2 b,^4_3 \bar "||"
   }

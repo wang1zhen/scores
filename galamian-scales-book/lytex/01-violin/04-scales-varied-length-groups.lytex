@@ -1,3 +1,64 @@
 \chapter{Scales of Varied Length and Different Groups of Notes}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\begin{center}\textit{Practice these scales in all the major and minor keys.}\end{center}
+
+\PatternHeader{Groups of five notes.}{B1, B5}{R1, R5}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/04-scales-varied-length-groups/001-patterns-five.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/002-five-1.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/003-five-2.ly}
+
+\vfill
+\noindent\textit{*Whenever the two highest notes of these scales form a half-step, they will best be played by the same finger.}\par
+\noindent Example:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,line-width=110\mm,ragged-right]{ly/01-violin/04-scales-varied-length-groups/004-five-example.ly}
+\end{center}
+
+\MusicPageBreak
+\PatternHeader{Groups of seven notes.}{B1, B7}{R1, R7}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/04-scales-varied-length-groups/005-patterns-seven.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/006-seven-1.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/007-seven-2.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/008-seven-3.ly}
+
+\MusicPageBreak
+\PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/04-scales-varied-length-groups/009-patterns-nine.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/010-nine-1.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/011-nine-2.ly}
+
+\vfill
+\lilypondfile[staffsize=standard]{ly/01-violin/04-scales-varied-length-groups/012-nine-3.ly}
+
+\MusicPageBreak
+\endgroup

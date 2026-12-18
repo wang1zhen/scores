@@ -35,7 +35,7 @@
 
     % 10.5
     \clef alto \key a \major
-    \textMark \markup \italic "5.  A   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of D"
     a4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" } cis'_3 \parenthesize e' g'^\markup \fontsize #-3 \bold \center-column { "G" "2" }_1 a' \clef treble cis''^\markup \fontsize #-3 \bold \center-column { "D" "1" } \parenthesize e''_1 g''^4_2 a''^\markup \fontsize #-3 \bold \center-column { "A" "2" }_1 cis'''^1_1 \parenthesize e''' g'''^3_3 \bar "|"
     a'''_4 g''' \parenthesize e''' cis'''^1_1 a''^2_\markup \fontsize #-3 \bold \center-column { "4" "A" } g''^\markup \fontsize #-3 \bold \center-column { "D" "4" }_3 \parenthesize e'' cis''^1_\markup \fontsize #-3 \bold \center-column { "3" "D" } \clef alto a'^\markup \fontsize #-3 \bold \center-column { "G" "3" }_1 g'_\markup \fontsize #-3 \bold \center-column { "4" "G" } \parenthesize e'_2 cis'^\markup \fontsize #-3 \bold \center-column { "C" "3" }_1 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 10.8
     \clef alto \key a \major
-    \textMark \markup \italic "8.  A   ·   4–3 suspension"
+    \textMark \markup \italic "8.  A with Four-three Suspension"
     a4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fingerRows "1 G" "2" d'_1 e' a' \clef treble d''_1 e'' a'' d'''^1_1 e''' \bar "|"
     a''' e''' d''' a''^3_4 e'' d'' \clef alto a' e'_1 d' \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 10.10
     \clef alto \key bes \major
-    \textMark \markup \italic "10.  Diminished seventh of B♭"
+    \textMark \markup \italic "10.  Diminished (Seventh) of B♭"
     a4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_1 c'^2_3 ees'_1 \parenthesize ges'_3 a'_1 \clef treble c''_3 ees''_1 \parenthesize ges''_3 a''_1 c'''^1_3 ees'''_1 \parenthesize ges'''_3 \bar "|"
     a'''_4 \parenthesize ges'''_3 ees'''_1 c'''_4 a''^2_3 \parenthesize ges''^\markup \fontsize #-3 \bold \circle "R"_1 ees''_4 c''_2 \clef alto a'_0 \parenthesize ges'_3 ees'_1 c'_3 \bar "||"
   }

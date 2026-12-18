@@ -1,0 +1,41 @@
+\chapter{The Chromatic Scale}
+
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\begin{center}
+Groups of twelve notes. Use the \textit{Acceleration Exercise} (Chapter~3) in addition to
+\end{center}
+\vspace{-3mm}
+\PatternHeader{}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/12-chromatic-scale/000-primary-patterns.ly}\par
+  \textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below.
+Roman numerals give the position. Letters name the strings; brackets below the staff mark the
+string crossings of the lower fingering. Parenthesized finger numbers are alternatives.
+
+\ExerciseSection{In One Position}
+\lilypondfile[staffsize=standard]{ly/01-violin/12-chromatic-scale/001-in-one-position.ly}
+
+\ClosingRemark{The exercise may be continued into higher positions.}
+
+\MusicPageBreak
+\ExerciseSection{On One String}
+\noindent\textit{Practice also on the D and A strings.} All four fingerings may be applied to any
+string. Other fingerings may be devised.\par
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/12-chromatic-scale/002-on-one-string.ly}
+
+\vspace{4mm plus 1fil}
+\ExerciseSection{Four-Octave Scale}
+\lilypondfile[staffsize=standard]{ly/01-violin/12-chromatic-scale/003-four-octave-scale.ly}
+
+\vspace{0pt plus 3fil}
+\MusicPageBreak
+\endgroup

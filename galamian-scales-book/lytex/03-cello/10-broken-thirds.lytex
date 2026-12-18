@@ -1,3 +1,107 @@
 \chapter{Broken Thirds}
 
-TBD
+\begingroup
+\MusicLayout
+\def\betweenLilyPondSystem#1{\par\vspace{5mm}\noindent}
+
+\ExerciseSection{Broken Thirds in One Position}
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/10-broken-thirds/001-primary-patterns-twelve.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{All exercises in this section should be practiced in all the keys. Start with
+D Major in the first exercise, F Major in the second and A Major in the third etc. using the
+first note as the tonic. Begin all exercises on the C-string.}
+The thumb sign marks the first note on each string.
+
+\ExerciseLabel{Lower Positions}
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/002-one-position-lower.ly}
+
+\ExerciseLabel{Higher Positions}
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/003-one-position-higher.ly}
+\ClosingRemark{This may be continued into higher positions.}
+
+\MusicPageBreak
+\ExerciseSection{Broken Thirds on One String}
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/10-broken-thirds/001-primary-patterns-twelve.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} Seven different fingerings are given and can be
+applied to any string. The two fingerings shown on the first system are the standard fingerings
+for broken thirds. These should be mastered before experimenting with the other fingerings shown
+later. In the first bar, depending upon the key, use either 3--2 or 4--2 on the notes where no
+fingerings are given.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/004-one-string.ly}
+
+\MusicPageBreak
+\IndependentSystems
+\ExerciseSection{Broken Thirds in Two Octaves}
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/10-broken-thirds/005-primary-patterns-eight.ly}
+\end{center}
+
+\noindent Read the first fingering above the staff and the second, where given, below.
+Roman numerals give the string.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/006-two-octaves-c-d.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/007-two-octaves-b-flat-f.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/008-two-octaves-d-flat-g-sharp.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/009-two-octaves-e-b.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/010-two-octaves-g-e.ly}
+
+\MusicPageBreak
+\ExerciseSection{Broken Thirds in Three Octaves}
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/10-broken-thirds/005-primary-patterns-eight.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/011-three-octaves-c-f.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/012-three-octaves-d-e-flat.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/013-three-octaves-c-d-flat.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/014-three-octaves-b-flat-b.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/015-three-octaves-g-sharp-a.ly}
+
+\MusicPageBreak
+\lilypondfile[staffsize=standard]{ly/03-cello/10-broken-thirds/016-three-octaves-f-sharp-e.ly}
+
+\MusicPageBreak
+\endgroup

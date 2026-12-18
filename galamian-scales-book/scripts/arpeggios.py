@@ -9,7 +9,8 @@ from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from scales import BOOK, LETTERS, MARK, NATURAL, pitch_name, lily_pitch
-from editions import INSTRUMENTS, export_mscz, fingering_guide, marking_text, score_instrument, tag
+from editions import (INSTRUMENTS, export_mscz, fingering_guide, marking_text,
+                      portable_engraving, score_instrument, tag)
 
 CHAPTER = "07-three-octave-arpeggios"
 OUT = BOOK / "build" / "three-octave-arpeggios"
@@ -174,7 +175,6 @@ def chapter(inst, folder):
 
 def lilypond(paths, name, out):
     shared = BOOK / "ly/shared"
-    stemless = (shared / "three-octave-scales.ily").read_text().split("stemlessScales =", 1)[1]
     style = (shared / "three-octave-arpeggios.ily").read_text().split('arpeggioLayout =', 1)[1]
     source = [r'''\version "2.24.4"
 #(set-global-staff-size 14)
@@ -197,7 +197,7 @@ def lilypond(paths, name, out):
   }
   evenHeaderMarkup = \oddHeaderMarkup
 }
-'''.replace('INSTRUMENT', name), "stemlessScales =" + stemless, "arpeggioLayout =" + style]
+'''.replace('INSTRUMENT', name), portable_engraving(), "arpeggioLayout =" + style]
     for page, path in enumerate(paths):
         if page:
             source.append(r'\pageBreak')

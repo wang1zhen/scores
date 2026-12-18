@@ -1,3 +1,41 @@
 \chapter{Broken Thirds}
 
-TBD
+\begingroup
+\MusicLayout
+\GroupedSystems
+
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/10-broken-thirds/001-primary-patterns.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys.}
+Read the first fingering above the staff and the second below.
+
+\ExerciseSection{In One Position}
+\noindent\textit{Practice both fingerings to cover all the positions.}
+Roman numerals give the positions: the upper numeral goes with the upper fingering.
+\par\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/10-broken-thirds/002-one-position.ly}
+
+\ExerciseSection{On One String}
+\noindent\textit{Practice in all the keys.} Eight different fingerings are given.
+They may all be applied to any string.
+\par\vspace{1mm}
+% As in the source, the G-string line closes the first page.
+{\def\betweenLilyPondSystem#1{\ifnum#1=1 \par\MusicPageBreak\else\par\vspace{1mm plus 1fil}\fi\noindent}%
+\lilypondfile[staffsize=standard]{ly/01-violin/10-broken-thirds/003-one-string.ly}\par}
+
+\ExerciseSection{Entire Scales}
+\noindent\textit{Practice in all the keys.}
+\par\vspace{1mm}
+{\def\betweenLilyPondSystem#1{\par\vspace{2mm}\noindent}%
+\lilypondfile[staffsize=standard]{ly/01-violin/10-broken-thirds/004-entire-scale-1.ly}
+\par\vspace{4mm plus 1fil}
+\lilypondfile[staffsize=standard]{ly/01-violin/10-broken-thirds/005-entire-scale-2.ly}\par}
+
+\MusicPageBreak
+\endgroup

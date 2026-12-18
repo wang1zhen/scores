@@ -1,3 +1,33 @@
 \chapter{Scales in One Position}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8, (B16)}{R1, R2, R4, R8, (R16)}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/eight-notes.ly}
+\end{center}
+
+\noindent\textit{Practice this exercise in all the major and minor keys.*}
+Roman numerals give the position.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/01-scales-in-one-position/001-positions.ly}
+
+\ClosingRemark{This can be continued into higher positions.}
+
+\vspace{2mm}
+\noindent *Example:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,line-width=170\mm]{ly/02-viola/01-scales-in-one-position/002-example.ly}
+\end{center}
+
+\ExerciseNote{Note: A simple written list of the seven note names of the scale (for example,
+D, E, F\ScaleSharp, G, A, B, C\ScaleSharp) is helpful in learning the finger patterns in all
+positions on each string.}
+
+\MusicPageBreak
+\endgroup

@@ -1,3 +1,62 @@
 \chapter{Arpeggios on One String}
 
-TBD
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\ExerciseSection{Triads}
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/09-arpeggios-on-one-string/001-patterns-twelve.ly}
+\end{center}
+
+\noindent\textit{Written for the G-string, the exercises in this section are to be practiced on all four strings.}
+Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/002-triads-1.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/003-triads-2.ly}
+
+\vspace{3mm}
+\noindent *\textit{Ossia:}\par
+\lilypondfile[staffsize=pattern]{ly/01-violin/09-arpeggios-on-one-string/004-ossia.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/005-triads-3.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/006-triads-4.ly}
+
+\vspace{4mm}
+\ExerciseSection{Diminished Sevenths}
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8, (B16)}{R1, R2, R4, R8, (R16)}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/09-arpeggios-on-one-string/007-patterns-eight-diminished.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/008-diminished-sevenths.ly}
+
+\vspace{4mm}
+\ExerciseSection{Dominant Sevenths}
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8, (B16)}{R1, R2, R4, R8, (R16)}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/09-arpeggios-on-one-string/009-patterns-eight-dominant.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/010-dominant-sevenths-1.ly}
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/011-dominant-sevenths-2.ly}
+
+\MusicPageBreak
+\endgroup

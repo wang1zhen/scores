@@ -1,0 +1,97 @@
+\chapter{Broken Fourths, Fifths and Sixths}
+
+\begingroup
+\MusicLayout
+\GroupedSystems
+
+\ExerciseSection{Fourths in One Position}
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/001-patterns-twelve.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} Practice each exercise first with the upper, then with the lower fingering.
+Roman numerals give the positions: the upper numeral goes with the upper fingering. A circled R means to stay in position.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/11-broken-fourths-fifths-sixths/002-fourths-one-position.ly}
+
+\MusicPageBreak
+\ExerciseSection{Fourths on One String}
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/001-patterns-twelve.ly}
+  \par\textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Practice in all keys.} All six of the succeeding fingerings may be applied to any string.
+The ``Creeping''* or ``caterpillar'' style of execution is applicable to fingerings 1), 2) and 3).
+Fingering 4) uses extensions throughout in the manner of fingered octaves.
+The first line gives two fingerings, the upper and the lower.
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/11-broken-fourths-fifths-sixths/003-fourths-one-string.ly}
+
+\vspace{2mm plus 1fil}
+{\small\noindent *``Creeping'' fingering as shown in example a) should be played as illustrated in example b).
+While the fourth finger plays the d$'$, the first finger contracts to b. It then acts as a pivot for the
+shift of the hand and arm toward the next position. Example c) shows the use of an extension: the third
+finger stretches up to a$'$ while the first finger remains on e$'$. The third finger then acts as a pivot
+for the shift of the first finger and the hand to the second position.\par
+\vspace{0.8mm}
+\noindent The same principle applies in descending fingerings as shown in examples d) and e); the former
+with contractions, the latter with extensions.\par}
+\begin{center}
+  \lilypondfile[staffsize=standard,line-width=175\mm,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/004-creeping-examples.ly}
+\end{center}
+
+\MusicPageBreak
+\ExerciseSection{Fifths on One String}
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/005-patterns-eight.ly}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} This exercise can be played in three different ways:\par
+\vspace{0.5mm}
+\noindent 1) by shifting in the traditional manner.\par
+\noindent 2) by maintaining the stretch of a fifth throughout:\par
+\par\noindent\hspace*{8mm}\begin{minipage}{80mm}
+\lilypondfile[staffsize=standard,line-width=70\mm,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/006-fifths-stretch-example.ly}
+\end{minipage}\par
+\noindent 3) with ``creeping'' fingering.\par
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/11-broken-fourths-fifths-sixths/007-fifths-one-string.ly}
+
+\MusicPageBreak
+\ExerciseSection{Sixths on One String}
+\PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/005-patterns-eight.ly}
+\end{center}
+
+\noindent\textit{Practice in all the keys.} Here, too, three different ways are possible:\par
+\vspace{0.5mm}
+\noindent 1) shifting one step while maintaining the stretch of a fifth:\par
+\par\noindent\hspace*{8mm}\begin{minipage}{80mm}
+\lilypondfile[staffsize=standard,line-width=70\mm,ragged-right]{ly/02-viola/11-broken-fourths-fifths-sixths/008-sixths-shift-example.ly}
+\end{minipage}\par
+\noindent 2) maintaining throughout the stretch of a sixth in the manner of tenths.\par
+\noindent 3) ``creeping'' fingering.\par
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/11-broken-fourths-fifths-sixths/009-sixths-one-string.ly}
+
+\vspace{0pt plus 3fil}
+\MusicPageBreak
+\endgroup

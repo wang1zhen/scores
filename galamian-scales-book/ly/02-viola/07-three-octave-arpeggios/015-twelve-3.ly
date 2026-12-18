@@ -36,29 +36,29 @@
     % 8.11
     \clef alto \key g \major
     \textMark \markup \italic "1.  G   ·   Added second"
-    g4^0_2 a b d'^0 g'^1 a'_1 b' \clef treble d'' g''^1 a'' b''_1 d''' \bar "|"
-    g'''^3 d''' b'' a''^3_3 g'' d''^\markup \fontsize #-3 \bold \center-column { "A" "3" } \clef alto b' a'^0_2 g' d' b a \bar "||"
+    g4^0_2 a b d'^0 g'^1 a' b'_1 d'' \clef treble g''^1 a'' b''^1_1 d''' \bar "|"
+    g'''^4 d'''^3 b'' a''^2_3 g'' \clef alto d''^\markup \fontsize #-3 \bold \center-column { "A" "3" } b' a'^0_2 g' d' b a \bar "||"
     \break
 
     % 8.12
     \clef alto \key g \major
     \textMark \markup \italic "2.  G   ·   Dominant seventh"
-    g4^0_2 b d'^0 f' g'^1_1 b' \clef treble d'' f'' g''^1 b''_1 d'''^1_2 f'''_3 \bar "|"
-    g'''_4 f''' d'''_2 b''^3_1 g''_4 f''^3 d'' \clef alto b'^2 g' f' d' b \bar "||"
+    g4^0_2 b d'^0 f' g'^1 b'_1 d'' \clef treble f'' g''^1 b''_1 d'''^1_2 f'''_3 \bar "|"
+    g'''_4 f''' d'''_2 b''^3_1 g''_4 f''^3 \clef alto d'' b' g' f'^2 d' b \bar "||"
     \break
 
     % 8.13
     \clef alto \key g \major
     \textMark \markup \italic "3.  G   ·   Diminished seventh"
-    g4^0_2 bes cis'^4 e' g'^1 bes'_1 \clef treble cis''^4_3 e''_4 g''^1_2 bes''^2_1 cis'''^1_2 e'''^2_3 \bar "|"
+    g4^0_2 bes cis'^4 e' g'^1 bes'_1 cis''^4_3 e''_4 \clef treble g''^1_2 bes''^2_1 cis'''^1_2 e'''^2_3 \bar "|"
     g'''^3_4 e'''^2_3 cis'''^1_2 bes''^2_1 g''^1_\markup \fontsize #-3 \bold \center-column { "4" "A" } e''^4 cis''_4 \clef alto bes' g' e' cis'^4 bes^2 \bar "||"
     \break
 
     % 8.14
     \clef alto \key aes \major
     \textMark \markup \italic "4.  Dominant seventh, first inversion of A♭"
-    g4^0_2 bes des' ees' g'^1 bes'_1 \clef treble des'' ees''^1 g''_1 bes''_1 des'''^1_2 ees'''_3 \bar "|"
-    g'''_4 ees'''_3 des''' bes''^3_1 g''_4 ees''^4 des'' \clef alto bes' g' ees' des' bes \bar "||"
+    g4^0_2 bes des' ees' g'^1 bes'_1 des'' ees'' \clef treble g''^1 bes''_1 des'''^1_2 ees'''_3 \bar "|"
+    g'''_4 ees'''_3 des''' bes''^3_1 g''_4 \clef alto ees''^4 des'' bes' g' ees' des' bes \bar "||"
     \break
 
     % 9.11

@@ -24,7 +24,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.4\baselineskip}
 
-\input{lytex/shared/three-octave-layout.tex}
+\input{lytex/shared/book-layout.tex}
 
 \begin{document}
 
@@ -34,6 +34,8 @@
 
 \input{lytex/00-frontmatter/cover.tex}
 \pagenumbering{gobble}
+\setcounter{page}{2}
+\input{lytex/00-frontmatter/notation-guide.lytex}
 \tableofcontents
 \clearpage
 \frontmatter
@@ -43,6 +45,7 @@
 \mainmatter
 
 \part{Violin}
+\renewcommand{\InstrumentName}{Violin}
 \setcounter{chapter}{0}
 \input{lytex/01-violin/01-scales-in-one-position.lytex}
 \input{lytex/01-violin/02-scales-on-one-string.lytex}
@@ -54,8 +57,13 @@
 \input{lytex/01-violin/08-four-octave-arpeggios.lytex}
 \input{lytex/01-violin/09-arpeggios-on-one-string.lytex}
 \input{lytex/01-violin/10-broken-thirds.lytex}
+\input{lytex/01-violin/11-broken-fourths-fifths-sixths.lytex}
+\input{lytex/01-violin/12-chromatic-scale.lytex}
+\input{lytex/01-violin/13-whole-tone-scale.lytex}
+\input{lytex/01-violin/14-non-traditional-scales-arpeggios.lytex}
 
 \part{Viola}
+\renewcommand{\InstrumentName}{Viola}
 \setcounter{chapter}{0}
 \input{lytex/02-viola/01-scales-in-one-position.lytex}
 \input{lytex/02-viola/02-scales-on-one-string.lytex}
@@ -67,8 +75,13 @@
 \input{lytex/02-viola/08-four-octave-arpeggios.lytex}
 \input{lytex/02-viola/09-arpeggios-on-one-string.lytex}
 \input{lytex/02-viola/10-broken-thirds.lytex}
+\input{lytex/02-viola/11-broken-fourths-fifths-sixths.lytex}
+\input{lytex/02-viola/12-chromatic-scale.lytex}
+\input{lytex/02-viola/13-whole-tone-scale.lytex}
+\input{lytex/02-viola/14-non-traditional-scales-arpeggios.lytex}
 
 \part{Cello}
+\renewcommand{\InstrumentName}{Cello}
 \setcounter{chapter}{0}
 \input{lytex/03-cello/01-scales-in-one-position.lytex}
 \input{lytex/03-cello/02-scales-on-one-string.lytex}
@@ -80,5 +93,9 @@
 \input{lytex/03-cello/08-four-octave-arpeggios.lytex}
 \input{lytex/03-cello/09-arpeggios-on-one-string.lytex}
 \input{lytex/03-cello/10-broken-thirds.lytex}
+\input{lytex/03-cello/11-broken-fourths-fifths-sixths.lytex}
+\input{lytex/03-cello/12-chromatic-scale.lytex}
+\input{lytex/03-cello/13-whole-tone-scale.lytex}
+\input{lytex/03-cello/14-non-traditional-scales-arpeggios.lytex}
 
 \end{document}

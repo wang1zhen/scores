@@ -1,3 +1,32 @@
 \chapter{Scales on One String}
 
-TBD
+\begingroup
+\MusicLayout
+\GroupedSystems
+
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/ch02-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Practice this exercise on all four strings in all the major and minor keys.}
+A line after a finger number means that the same finger continues on the following notes. The letter C names the string.
+
+\ExerciseSection{One-Finger Scales}
+\lilypondfile[staffsize=standard]{ly/02-viola/02-scales-on-one-string/001-one-finger.ly}
+
+\ExerciseSection{Two-Finger Scales}
+\lilypondfile[staffsize=standard]{ly/02-viola/02-scales-on-one-string/002-two-finger.ly}
+
+\MusicPageBreak
+\ExerciseSection{Three-Finger Scales on One String}
+\lilypondfile[staffsize=standard]{ly/02-viola/02-scales-on-one-string/003-three-finger.ly}
+
+\ExerciseSection{Four-Finger Scales on One String}
+\lilypondfile[staffsize=standard]{ly/02-viola/02-scales-on-one-string/004-four-finger.ly}
+
+\vspace{0pt plus 3fil}
+\MusicPageBreak
+\endgroup

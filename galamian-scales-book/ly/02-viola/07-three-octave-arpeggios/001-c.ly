@@ -35,7 +35,7 @@
 
     % 1.5
     \clef alto \key c \major
-    \textMark \markup \italic "5.  C   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of F"
     c4 e^3_2 \parenthesize g_0 bes^2_2 c'^1_3 e'_\markup \fontsize #-3 \bold \center-column { "1" "D" } \parenthesize g'_1 bes'^2_3 \clef treble c''^1_\markup \fontsize #-3 \bold \center-column { "4" "D" } e''_\markup \fontsize #-3 \bold \center-column { "2" "A" } \parenthesize g''_1 bes''^2_3 \bar "|"
     c''' bes'' \parenthesize g'' e''^\markup \fontsize #-3 \bold \center-column { "D" "3" }_\markup \fontsize #-3 \bold \center-column { "4" "A" } c''_2 \clef alto bes'^2_1 \parenthesize g'_3 e'^3_1 c' bes^2 \parenthesize g e^3 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 1.8
     \clef alto \key c \major
-    \textMark \markup \italic "8.  C   ·   4–3 suspension"
+    \textMark \markup \italic "8.  C with Four-three Suspension"
     c4 f^2_1 g c' f' g' \clef treble c''_1 f''^1 g'' \bar "|"
     c''' g'' f'' c''^1 \clef alto g'_1 f' c' g f \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 1.10
     \clef alto \key des \major
-    \textMark \markup \italic "10.  Diminished seventh of D♭"
+    \textMark \markup \italic "10.  Diminished (Seventh) of D♭"
     c4 ees_2 ges^4_4 \parenthesize a_1 c'_3 ees'_1 ges'^1_2 \parenthesize a'_0 \clef treble c''_\markup \fontsize #-3 \bold \center-column { "2" "A" } ees''_1 ges''^1_2 \parenthesize a''_3 \bar "|"
     c'''_4 \parenthesize a''_3 ges''_2 ees''^4_1 c''_2 \clef alto \parenthesize a'_0 ges'_3 ees'_1 c'_3 \parenthesize a_1 ges_4 ees_2 \bar "||"
   }

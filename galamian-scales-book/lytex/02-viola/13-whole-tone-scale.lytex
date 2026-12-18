@@ -1,0 +1,53 @@
+\chapter{The Whole-Tone Scale}
+
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+\PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/13-whole-tone-scale/000-primary-patterns.ly}\par
+  \textit{Also slur two measures.}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below.
+Letters name the strings: above the staff for the upper fingering, below the staff for the lower one.
+
+\ExerciseSection{On One String}
+\noindent\textit{Play on all four strings.}\par
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/001-on-one-string.ly}
+
+\vspace{2mm plus 1fill}
+\ExerciseSection{Across the Strings}
+\noindent\textit{Patterns as above.}\par
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/002-across-the-strings.ly}
+
+\MusicPageBreak
+\ExerciseSection{Three-Octave Whole-Tone Scales}
+\PatternHeader[Additional Patterns]{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/13-whole-tone-scale/003-patterns-nine.ly}
+\end{center}
+
+\vspace{1mm}
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/004-three-octave-1.ly}
+
+\vspace{0pt plus 2fill}
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/005-three-octave-2.ly}
+
+\vspace{0pt plus 2fill}
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/006-three-octave-3.ly}
+
+\vspace{0pt plus 2fill}
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/007-three-octave-4.ly}
+
+\vspace{0pt plus 2fill}
+\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/008-three-octave-5.ly}
+
+\vspace{0pt plus 3fill}
+\MusicPageBreak
+\endgroup

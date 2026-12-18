@@ -1,3 +1,77 @@
 \chapter{Four-Octave Scales}
 
-TBD
+\begingroup
+\MusicLayout
+\PairedSystems
+
+\PatternHeader{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
+
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/05-four-octave-scales/001-primary-patterns.ly}
+\end{center}
+
+\noindent\textit{Fingering.} Read the first fingering above the staff and the second below; in G\ScaleSharp{} minor a third fingering is underlined below the second. Parenthesized finger numbers are alternatives. Letters indicate strings.
+
+\vspace{1mm}
+
+\ScaleExampleName{G Major}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/002-g-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/003-g-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/004-g-melodic-minor-scale.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{A\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/005-a-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/006-g-sharp-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{G\ScaleSharp{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/007-g-sharp-melodic-minor-scale.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{A Major}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/008-a-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/009-a-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{A Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/010-a-melodic-minor-scale.ly}
+
+\MusicPageBreak
+
+\ScaleExampleName{B\ScaleFlat{} Major}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/011-b-flat-major-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B\ScaleFlat{} Harmonic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/012-b-flat-harmonic-minor-scale.ly}
+
+\ScaleExampleGap
+
+\ScaleExampleName{B\ScaleFlat{} Melodic Minor}
+\lilypondfile[staffsize=standard]{ly/01-violin/05-four-octave-scales/013-b-flat-melodic-minor-scale.ly}
+
+\MusicPageBreak
+\endgroup

@@ -20,10 +20,10 @@
   } \relative e' {
     \numericTimeSignature
     \time 4/4
-    \tuplet 3/2 { e8( e e) }
-    \tuplet 3/2 { e8( e e) }
-    \tuplet 3/2 { e8( e e) }
-    \tuplet 3/2 { e8( e e) }
+    \tuplet 3/2 { e8( e e }
+    \tuplet 3/2 { e8 e e }
+    \tuplet 3/2 { e8 e e }
+    \tuplet 3/2 { e8 e e) }
     \bar "||"
 
     \time 3/4

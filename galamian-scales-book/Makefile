@@ -15,5 +15,6 @@ chapter:
 check:
 	$(PYTHON) scripts/scales.py check
 	$(PYTHON) scripts/arpeggios.py --format check
+	$(PYTHON) scripts/exercises.py
 generate-scale:
 	$(PYTHON) scripts/scales.py generate --tonic "$(TONIC)" --octave "$(OCTAVE)" --mode "$(MODE)" --clef "$(or $(CLEF),treble)" --output "$(OUTPUT)"

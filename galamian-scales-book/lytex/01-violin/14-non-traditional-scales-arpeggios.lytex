@@ -1,0 +1,87 @@
+\chapter{A Few Non-Traditional Scales and Arpeggios}
+
+\begingroup
+\MusicLayout
+\IndependentSystems
+
+The scales and arpeggios in this section are intended as introductory study material for
+contemporary music. Each exercise is built from a basic interval or series of intervals
+indicated by the lower bracket and regularly repeated at a definite interval-distance
+shown by the upper bracket. The resulting non-traditional sequences provide a technical
+basis for an approach to present-day music.
+
+\ExerciseSection{Scales}
+\PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/ch14-nine-scales.ly}
+\end{center}
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/001-scales-01-03.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/002-scales-04-07.ly}
+\ExerciseNote{\textit{The upper accidentals in the third scale on this page represent a second version of the scale.}}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/003-scales-08-11.ly}
+
+\MusicPageBreak
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/ch14-twelve-scales.ly}\par
+  \textit{Also slur two measures.}
+\end{center}
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/004-scales-12-15.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/005-scales-16-17.ly}
+
+\vfill
+\ExerciseSection{Arpeggios}
+\PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/ch14-twelve-arpeggios.ly}\par
+  \textit{Also slur two measures.}
+\end{center}
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/006-arpeggios-twelve-01-03.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/007-arpeggios-twelve-04-11.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/008-arpeggios-twelve-12-19.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/009-arpeggios-twelve-20-27.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/010-arpeggios-twelve-28-31.ly}
+
+\vfill
+\PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
+\noindent Primary Patterns:\par
+\begin{center}
+  \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/ch14-nine-arpeggios.ly}\par
+  \textit{Also slur two measures.}
+\end{center}
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/011-arpeggios-nine-01-04.ly}
+
+\MusicPageBreak
+
+\lilypondfile[staffsize=standard]{ly/01-violin/14-non-traditional-scales-arpeggios/012-arpeggios-nine-05-11.ly}
+
+\MusicPageBreak
+\endgroup

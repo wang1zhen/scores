@@ -35,7 +35,7 @@
 
     % 11.5
     \clef alto \key bes \major
-    \textMark \markup \italic "5.  B♭   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of E♭"
     bes4^1_\markup \fontsize #-3 \bold \center-column { "2" "C" } d'_4 \parenthesize f'_2 aes'^\markup \fontsize #-3 \bold \center-column { "G" "2" }_4 bes' \clef treble d''^\markup \fontsize #-3 \bold \center-column { "D" "1" }_1 \parenthesize f''_1 aes''^4_1 bes''^\markup \fontsize #-3 \bold \center-column { "A" "2" }_2 d'''^1_1 \parenthesize f'''_2 aes'''^2_3 \bar "|"
     bes'''^3_4 aes'''_3 \parenthesize f'''_2 d'''^1_1 bes''^2_4 aes''^\markup \fontsize #-3 \bold \center-column { "D" "4" } \parenthesize f''_1 d''^1_\markup \fontsize #-3 \bold \center-column { "3" "D" } \clef alto bes'^\markup \fontsize #-3 \bold \center-column { "G" "3" }_1 aes'_\markup \fontsize #-3 \bold \center-column { "4" "G" } \parenthesize f'_2 d'^\markup \fontsize #-3 \bold \center-column { "C" "3" }_4 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 11.8
     \clef alto \key bes \major
-    \textMark \markup \italic "8.  B♭   ·   4–3 suspension"
+    \textMark \markup \italic "8.  B♭ with Four-three Suspension"
     bes4^\markup \fontsize #-3 \bold \center-column { "C" "1" }_\markup \fontsize #-3 \bold \center-column { "1" "G" } ees'_1 f' bes' \clef treble ees''_1 f'' bes'' ees'''^1_1 f''' \bar "|"
     bes'''^3_3 f'''^2_2 ees''' bes''^3_4 f'' ees'' \clef alto bes' f'_1 ees' \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 11.10
     \clef alto \key b \major
-    \textMark \markup \italic "10.  Diminished seventh of B"
+    \textMark \markup \italic "10.  Diminished (Seventh) of B"
     ais4^\markup \fontsize #-3 \bold "C"_\markup \fontsize #-3 \bold \center-column { "2" "C" } cis'^2_4 e'_1 \parenthesize g'_3 ais'_1 \clef treble cis''_1 e''_1 \parenthesize g''_3 ais''_4 cis'''^1_2 e'''^2_1 \parenthesize g'''_3 \bar "|"
     ais'''^3_4 \parenthesize g''' e'''_2 cis'''_1 ais''^2_4 \parenthesize g''_2 e''_4 cis''_3 \clef alto ais'_1 \parenthesize g'_3 e'_1 cis'_4 \bar "||"
   }

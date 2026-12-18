@@ -35,7 +35,7 @@
 
     % 12.5
     \clef bass \key b \major
-    \textMark \markup \italic "5.  B   ·   Dominant seventh"
+    \textMark \markup \italic "5.  Dominant Seventh of E"
     b,4^4_\markup \fontsize #-3 \bold "IV" dis^1_\markup \fontsize #-3 \bold "III" fis^4 a^2 b^3 \clef treble dis'^1_\markup \fontsize #-3 \bold "II" fis'^3 a'^2 b'^3 dis''^1_\markup \fontsize #-3 \bold "I" fis''^3 a''^2 \bar "|"
     b''^3 a''^2 fis''^3 dis''^1 b'^3_\markup \fontsize #-3 \bold "II" a'^2 fis'^3 dis'^1_\markup \fontsize #-3 \bold "III" \clef bass b^3 a^2 fis^4 dis^1 \bar "||"
     \break
@@ -56,7 +56,7 @@
 
     % 12.8
     \clef bass \key b \major
-    \textMark \markup \italic "8.  B   ·   4–3 suspension"
+    \textMark \markup \italic "8.  B with Four-three Suspension"
     b,4^4_\markup \fontsize #-3 \bold "IV" e^1 fis^2 b^1_\markup \fontsize #-3 \bold "III" \clef treble e'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" }_\markup \fontsize #-3 \bold "II" fis'^1 b'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" }_\markup \fontsize #-3 \bold "I" e''^3 fis''^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \bar "|"
     b''^3 fis''^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } e''^3 b'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } fis'^1_\markup \fontsize #-3 \bold "II" e'^\markup \fontsize #-3 \bold \center-column { \fontsize #5 \musicglyph "scripts.thumb" } \clef bass b^1_\markup \fontsize #-3 \bold "III" fis^2_\markup \fontsize #-3 \bold "IV" e^1 \bar "||"
     \break
@@ -70,7 +70,7 @@
 
     % 12.10
     \clef bass \key c \major
-    \textMark \markup \italic "10.  Dominant seventh of C"
+    \textMark \markup \italic "10.  Dominant Seventh of C"
     b,4^1_\markup \fontsize #-3 \bold "IV" d^3 f^2 g^3 b^1 \clef treble d'^3 f'^2 g'^3 b'^1 d''^3 f''^2 g''^3 \bar "|"
     b''^1 g''^3 f''^2 d''^3 b'^1 g'^3 f'^2 d'^3 \clef bass b^1 g^3 f^2 d^3 \bar "|"
     \once \override NoteHead.duration-log = #0 c1^2 \bar "|."
