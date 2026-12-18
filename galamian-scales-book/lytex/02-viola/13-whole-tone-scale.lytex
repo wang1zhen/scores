@@ -17,12 +17,12 @@ Letters name the strings: above the staff for the upper fingering, below the sta
 
 \ExerciseSection{On One String}
 \noindent\textit{Play on all four strings.}\par
-\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/001-on-one-string.ly}
+\lilypondfile[staffsize=compact]{ly/02-viola/13-whole-tone-scale/001-on-one-string.ly}
 
 \vspace{2mm plus 1fill}
 \ExerciseSection{Across the Strings}
 \noindent\textit{Patterns as above.}\par
-\lilypondfile[staffsize=standard]{ly/02-viola/13-whole-tone-scale/002-across-the-strings.ly}
+\lilypondfile[staffsize=compact]{ly/02-viola/13-whole-tone-scale/002-across-the-strings.ly}
 
 \MusicPageBreak
 \ExerciseSection{Three-Octave Whole-Tone Scales}
