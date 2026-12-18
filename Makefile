@@ -1,20 +1,24 @@
 UV ?= uv
+PROJECT ?= haruhikage
+BOOK := books/galamian-scales-book
 export PYTHONDONTWRITEBYTECODE = 1
+export TMPDIR := $(CURDIR)/build/tmp
+export XDG_CACHE_HOME := $(CURDIR)/build/cache
 WORKFLOW = $(UV) run --locked --cache-dir build/cache/uv python -m scripts.workflow
 
-.PHONY: doctor score parts midi excerpt check-excerpt prepare-return import-musicxml book snippet chapter check test ai-begin ai-finish musescore-check
+.PHONY: doctor score parts midi excerpt check-excerpt prepare-return import-musicxml book snippet chapter check test ai-begin ai-finish musescore-check clean clean-cache
 ai-begin:
-	$(WORKFLOW) ai-begin $(if $(SOURCE),--source "$(SOURCE)")
+	$(WORKFLOW) ai-begin --project "$(PROJECT)" $(if $(SOURCE),--source "$(SOURCE)")
 ai-finish:
-	$(WORKFLOW) ai-finish
+	$(WORKFLOW) ai-finish --project "$(PROJECT)"
 musescore-check:
 	$(WORKFLOW) musescore-check "$(SOURCE)"
 doctor:
 	$(WORKFLOW) doctor
 score parts midi:
-	$(WORKFLOW) build --target $@
+	$(WORKFLOW) build --project "$(PROJECT)" --target $@
 excerpt:
-	$(WORKFLOW) export-excerpt --part "$(PART)" --bars "$(BARS)" $(if $(OUTPUT),--output "$(OUTPUT)")
+	$(WORKFLOW) export-excerpt --project "$(PROJECT)" --part "$(PART)" --bars "$(BARS)" $(if $(OUTPUT),--output "$(OUTPUT)")
 check-excerpt:
 	$(WORKFLOW) check-excerpt --manifest "$(MANIFEST)" --edited "$(EDITED)" $(if $(ALLOW_CHANGES),--allow-changes)
 prepare-return:
@@ -22,10 +26,16 @@ prepare-return:
 import-musicxml:
 	$(WORKFLOW) import-musicxml "$(SOURCE)" --output "$(OUTPUT)"
 book:
-	$(MAKE) -C galamian-scales-book book
+	$(MAKE) -C $(BOOK) book
 snippet chapter:
-	$(MAKE) -C galamian-scales-book $@ SOURCE="$(abspath $(SOURCE))"
+	$(MAKE) -C $(BOOK) $@ SOURCE="$(abspath $(SOURCE))"
 check: test
-	$(MAKE) -C galamian-scales-book check
+	$(MAKE) -C $(BOOK) check
 test:
 	$(UV) run --locked --cache-dir build/cache/uv python -m unittest discover -s tests -v
+clean clean-cache:
+	python3 -m scripts.clean $@ --project "$(PROJECT)" $(if $(filter 1,$(DRY_RUN)),--dry-run)
+
+doctor score parts midi excerpt check-excerpt prepare-return import-musicxml book snippet chapter test ai-begin ai-finish musescore-check: | build/tmp
+build/tmp:
+	mkdir -p $@

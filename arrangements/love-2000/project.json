@@ -1,0 +1,36 @@
+{
+  "title": "LOVE 2000",
+  "edition": "ly/score.ly",
+  "musescore": "musescore/love-2000-string-quartet.mscz",
+  "measures": 141,
+  "parts": {
+    "violin1": {
+      "file": "ly/violin1.ily",
+      "variable": "violinOne",
+      "name": "Violin I",
+      "clef": "treble",
+      "midi": "violin"
+    },
+    "violin2": {
+      "file": "ly/violin2.ily",
+      "variable": "violinTwo",
+      "name": "Violin II",
+      "clef": "treble",
+      "midi": "violin"
+    },
+    "viola": {
+      "file": "ly/viola.ily",
+      "variable": "violaMusic",
+      "name": "Viola",
+      "clef": "alto",
+      "midi": "viola"
+    },
+    "cello": {
+      "file": "ly/cello.ily",
+      "variable": "celloMusic",
+      "name": "Cello",
+      "clef": "bass",
+      "midi": "cello"
+    }
+  }
+}

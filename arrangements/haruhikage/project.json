@@ -1,0 +1,42 @@
+{
+  "title": "Haruhikage",
+  "display_title": "春日影",
+  "fallback_tempo": "4. = 66",
+  "source": "source/haruhikage_melody.musicxml",
+  "source_sha256": "0da1a904914d98a0ffb827360a11b4a715f113e14b307dc7647b0a5b9687e237",
+  "measures": 111,
+  "parts": {
+    "violin1": {
+      "file": "ly/violin1.ily",
+      "variable": "violinOne",
+      "name": "Violin I",
+      "clef": "treble",
+      "midi": "violin",
+      "status": "MuseScore input"
+    },
+    "violin2": {
+      "file": "ly/violin2.ily",
+      "variable": "violinTwo",
+      "name": "Violin II",
+      "clef": "treble",
+      "midi": "violin",
+      "status": "MuseScore input"
+    },
+    "viola": {
+      "file": "ly/viola.ily",
+      "variable": "violaMusic",
+      "name": "Viola",
+      "clef": "alto",
+      "midi": "viola",
+      "status": "MuseScore input"
+    },
+    "cello": {
+      "file": "ly/cello.ily",
+      "variable": "celloMusic",
+      "name": "Cello",
+      "clef": "bass",
+      "midi": "cello",
+      "status": "MuseScore input"
+    }
+  }
+}

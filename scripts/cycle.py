@@ -1,4 +1,4 @@
-"""MusicXML-led, loss-checked Haruhikage editing sessions."""
+"""MusicXML-led, loss-checked quartet editing sessions."""
 from __future__ import annotations
 
 import copy
@@ -12,9 +12,8 @@ from types import SimpleNamespace
 import uuid
 import xml.etree.ElementTree as ET
 
-from . import musicxml as mx
+from .common import musicxml as mx, musescore
 from . import workflow as wf
-from . import musescore
 
 PARTS = ["violin1", "violin2", "viola", "cello"]
 STATE = "workflow.json"
@@ -35,6 +34,21 @@ def direction_commands(bar: str) -> list[str]:
     return re.findall(r'\\(?:after\s+\d+(?:\*\d+)?|[<>!]|(?:p{1,5}|f{1,5}|mf|mp|sfz|sfp|fp)\b|tempo\b[^\n|]*)', bar)
 
 
+def restore_barline_stop(measure: ET.Element, bar: str) -> None:
+    # python-ly attaches <> \! to the onset of the preceding note. On a
+    # dotted half in 6/8 this collapses the whole hairpin to zero length.
+    if not re.search(r"<>\s*\\!\s*\|?\s*$", music_text(bar)):
+        return
+    stops = [d for d in measure.findall("direction")
+             if d.find("direction-type/wedge[@type='stop']") is not None]
+    if not stops:
+        raise mx.MusicError("Missing hairpin stop at the end of the measure")
+    stop = stops[-1]
+    measure.remove(stop)
+    measure.insert(next((i for i, child in enumerate(measure) if child.tag == "barline"),
+                        len(measure)), stop)
+
+
 def choose_source(project: Path, explicit: Path | None, previous: dict) -> Path:
     if explicit:
         return explicit.resolve()
@@ -49,9 +63,19 @@ def choose_source(project: Path, explicit: Path | None, previous: dict) -> Path:
         if wf.digest(review) != previous.get("review_sha256"):
             raise mx.MusicError("Published review was changed; pass its path explicitly with SOURCE=...")
         return review
-    if incoming.exists():
-        return incoming
-    raise mx.MusicError("Export MuseScore to haruhikage/inbox/current.musicxml or pass SOURCE=...")
+    saved = project / "musescore" / f"{project.name}.musicxml"
+    if saved.is_file() and (not previous or wf.digest(saved) == previous.get("review_sha256")):
+        return saved
+    if previous:
+        raise mx.MusicError("Missing last review. Restore it or supply a new export with SOURCE=...")
+    config = wf.read_project(project)
+    if "musescore" in config:
+        native = project / config["musescore"]
+        directory = wf.BUILD / project.name / "import" / wf.digest(native)
+        export = directory / "quartet.musicxml"
+        musescore.execute(["-o", str(export), str(native)], directory)
+        return export
+    raise mx.MusicError(f"Export MuseScore to {incoming} or pass SOURCE=...")
 
 
 def begin(project: Path, source: Path | None = None) -> Path:
@@ -65,6 +89,7 @@ def begin(project: Path, source: Path | None = None) -> Path:
             raise mx.MusicError("MusicXML changed during the active session; preserve/finish that session before reimporting")
         print(f"Continue active session: {active}")
         return active
+    config = wf.read_project(project)
     source = choose_source(project, source, previous).resolve()
     root = mx.load(source)
     source_parts = root.findall("part")
@@ -83,12 +108,29 @@ def begin(project: Path, source: Path | None = None) -> Path:
     musescore.verify(directory / "input.musicxml", directory / "input-check")
     wf.write_json(directory / "tools.json", {**wf.tool_versions(),
                   "musescore": musescore.execute(["--version"], directory / "version-check").strip()})
-    converted = wf.convert(directory / "input.musicxml", directory / "import.ly")
+    # Read downbeat rehearsal marks separately. musicxml2ly embeds markups
+    # in the violin line, where python-ly cannot safely round-trip them.
+    conversion_source = directory / "input.musicxml"
+    sections = {}
+    for n, row in enumerate(rows[0], 1):
+        labels = [d[2][1] for d in row["directions"]
+                  if d[0] == "0" and d[2][0] == "rehearsal"]
+        if len(labels) == 1 and labels[0] and "\n" not in labels[0]:
+            sections[n] = labels[0]
+    if sections:
+        played = copy.deepcopy(root)
+        for n, measure in enumerate(played.find("part").findall("measure"), 1):
+            if n in sections:
+                remove_section(measure, sections[n])
+        conversion_source = directory / "unmarked.musicxml"
+        ET.ElementTree(played).write(conversion_source, encoding="utf-8", xml_declaration=True)
+    converted = wf.convert(conversion_source, directory / "import.ly")
     names = re.findall(r"(?m)^(Part\w+VoiceOne)\s*=\s*\{", converted)
     all_voices = re.findall(r"(?m)^(Part\w+Voice(?:One|Two|Three|Four))\s*=", converted)
     if len(names) != len(source_parts) or len(all_voices) != len(names):
         raise mx.MusicError("One musical voice per instrument is required; multiple voices are not safely convertible")
-    config = wf.read_project(project)
+    # The engraved edition stays intact. Previews now follow the imported voices.
+    config.pop("edition", None)
     config["measures"] = len(rows[0])
     staged = directory / "imported"
     (staged / "ly").mkdir(parents=True)
@@ -142,6 +184,8 @@ def begin(project: Path, source: Path | None = None) -> Path:
     if any(r["harmony"] for part in rows[1:] for r in part):
         raise mx.MusicError("Keep the shared chord symbols in Violin I only")
     chords = wf.harmony_bars(chord_part)
+    for n, label in sections.items():
+        chords[n - 1] = f"% @section {label}\n  {chords[n - 1]}"
     (staged / "ly/chords.ily").write_text(wf.managed_text("harmonies", chords, chords=True))
     ET.indent(baseline)
     ET.ElementTree(baseline).write(directory / "baseline.musicxml", encoding="utf-8", xml_declaration=True)
@@ -153,14 +197,16 @@ def begin(project: Path, source: Path | None = None) -> Path:
         shutil.copyfile(path, project / "ly" / path.name)
     wf.write_json(project / "project.json", config)
     incoming = project / "inbox/current.musicxml"
-    manual_source = source if source != Path(previous.get("review", "")) else Path(previous["manual_source"])
+    manual_source = source
+    if str(source) == previous.get("review") and Path(previous["manual_source"]).is_file():
+        manual_source = Path(previous["manual_source"])
     wf.write_json(project / STATE, {"status": "editing", "cycle": str(directory),
                   "input_source": str(source), "input_sha256": wf.digest(source),
                   "manual_source": str(manual_source), "manual_sha256": wf.digest(manual_source),
                   "inbox_sha256": wf.digest(incoming) if incoming.exists() else None,
                   "config_sha256": wf.digest(project / "project.json"),
                   "global_sha256": wf.digest(project / "ly/global.ily")})
-    print(f"Imported {source}; edit {project / 'ly'} then run make ai-finish")
+    print(f"Imported {source}; edit {project / 'ly'} then run make ai-finish PROJECT={project.name}")
     return directory
 
 
@@ -169,7 +215,8 @@ def xml_harmonies(bar: str, expected: Fraction, divisions: Fraction) -> list[ET.
     bar = re.sub(r"%[^\n]*", "", bar).replace("|", " ").strip()
     token = re.compile(r"(s|[a-g](?:is|es)*)(\d+)(\.*)(?:\*(\d+(?:/\d+)?))?(?::([a-zA-Z0-9.+-]+))?(?:/([a-g](?:is|es)*))?")
     kinds = {"": "major", "m": "minor", "7": "dominant", "maj7": "major-seventh",
-             "m7": "minor-seventh", "dim7": "diminished-seventh"}
+             "m7": "minor-seventh", "dim7": "diminished-seventh",
+             "m7.5-": "half-diminished", "1.3.5.9": "major"}
     cursor = Fraction()
     harmonies = []
     def pitch(parent, name, spelling):
@@ -192,6 +239,11 @@ def xml_harmonies(bar: str, expected: Fraction, divisions: Fraction) -> list[ET.
             ET.SubElement(harmony, "kind").text = kinds[suffix or ""]
             if bass:
                 pitch(harmony, "bass", bass)
+            if suffix == "1.3.5.9":
+                degree = ET.SubElement(harmony, "degree")
+                ET.SubElement(degree, "degree-value").text = "9"
+                ET.SubElement(degree, "degree-alter").text = "0"
+                ET.SubElement(degree, "degree-type").text = "add"
             ticks = cursor * divisions
             if ticks.denominator != 1:
                 raise mx.MusicError("Chord offset cannot be represented in this measure's MusicXML divisions")
@@ -202,6 +254,72 @@ def xml_harmonies(bar: str, expected: Fraction, divisions: Fraction) -> list[ET.
     if cursor != expected:
         raise mx.MusicError(f"Chord measure duration {cursor} != {expected}")
     return harmonies
+
+
+def remove_section(measure, label):
+    for direction in measure.findall("direction"):
+        for kind in direction.findall("direction-type"):
+            for mark in kind.findall("rehearsal"):
+                if (mark.text or "").strip() == label:
+                    kind.remove(mark)
+                    if not len(kind):
+                        direction.remove(kind)
+                    if direction.find("direction-type") is None and direction.find("sound") is None:
+                        measure.remove(direction)
+                    return
+
+
+def quartet_layout(root, display_title):
+    """Turn the two-staff transcription layout into a quartet with rehearsal marks."""
+    title = root.find("work/work-title")
+    if title is not None and not title.text:
+        title.text = display_title
+    listing = root.find("part-list")
+    # The original bracket and page breaks apply only to the two violin staves.
+    stop = listing.find("part-group[@type='stop']")
+    if stop is not None and list(listing).index(stop) == 3:
+        listing.remove(stop)
+        listing.append(stop)
+    for credit in list(root.findall("credit")):
+        if (credit.findtext("credit-words") or "").isdigit():
+            root.remove(credit)
+    instruments = [("Violin", 41), ("Violin", 41), ("Viola", 42), ("Violoncello", 43)]
+    for descriptor, (name, program) in zip(listing.findall("score-part"), instruments):
+        part_name = descriptor.find("part-name")
+        part_name.text = part_name.text.removesuffix(" (TBD)")
+        instrument = descriptor.find("score-instrument")
+        if instrument is None:
+            instrument = ET.SubElement(descriptor, "score-instrument", id=descriptor.get("id") + "-I1")
+        if descriptor.find("midi-instrument") is None:
+            # Retain the ID referenced by the original notes.
+            instrument[:] = []
+            ET.SubElement(instrument, "instrument-name").text = name
+            ET.SubElement(instrument, "instrument-sound").text = "strings." + name.lower()
+            ET.SubElement(instrument, "solo")
+            midi = ET.SubElement(descriptor, "midi-instrument", id=instrument.get("id"))
+            ET.SubElement(midi, "midi-program").text = str(program)
+    for measure in root.findall("part/measure"):
+        for layout in measure.findall("print"):
+            measure.remove(layout)
+
+
+def update_sections(first, old, new):
+    for n, measure in enumerate(first.findall("measure"), 1):
+        if n in old and old[n] == new.get(n) and any(
+                (mark.text or "").strip() == old[n]
+                for mark in measure.findall("direction/direction-type/rehearsal")):
+            continue  # Preserve simultaneous dynamics, mark order and formatting.
+        if n in old:
+            remove_section(measure, old[n])
+        if n not in new:
+            continue
+        label = new[n]
+        direction = ET.Element("direction", placement="above")
+        kind = ET.SubElement(direction, "direction-type")
+        ET.SubElement(kind, "rehearsal", enclosure="rectangle").text = label
+        position = next((j for j, child in enumerate(measure)
+                         if child.tag not in {"print", "attributes"}), len(measure))
+        measure.insert(position, direction)
 
 
 def finish(project: Path) -> Path:
@@ -239,25 +357,43 @@ def finish(project: Path) -> Path:
                 unsupported.add("lyric")
             if unsupported:
                 raise mx.MusicError(f"{key} measure {i+1}: cannot safely rewrite {', '.join(sorted(unsupported))}; keep this measure in MuseScore")
-        # Ignore unsupported imported timed dynamics only in unchanged bars;
-        # their exact XML is copied back, not taken from this temporary export.
+        # python-ly cannot parse timed dynamics. An exact repeat of an imported
+        # bar is safe only if the destination already has the same directions
+        # at the same offsets. Keep that XML, never synthesize an edited \after.
+        old_rows = mx.measures(original_part)
+        repeats = {}
         clean = []
         for i, bar in enumerate(bars):
             if i not in changed:
-                bar = re.sub(r"\\after\s+\d+(?:\*\d+)?\s+-?\\[<>!]", "", bar)
+                # musicxml2ly 2.26 renders a metronome as nested markup.
+                # Strip only in the scratch export of an untouched measure.
+                bar = re.sub(r"\\tweak\s+direction\s+#UP\s+\\tempo\s+\\markup\s+"
+                             r"\\normal-text\s+\\concat\s+\{[^|]*?\\rhythm\s+\{[^{}]*\}"
+                             r"[^{}|]*\}\s*\}", "", bar)
+            elif r"\after" in bar:
+                for j, original in enumerate(before):
+                    if bar == original and all(old_rows[i][f] == old_rows[j][f]
+                                               for f in ("directions", "context", "expected")):
+                        repeats[i] = j
+                        break
+                else:
+                    raise mx.MusicError(f"{key} measure {i+1}: python-ly cannot export edited \\after dynamics")
+            if i not in changed or i in repeats:
+                bar = re.sub(r"\\after\s+\d+(?:\*\d+)?\s+[-_^]?\\(?:[<>!]|[pf]+\b|m[pf]\b)", "", bar)
             clean.append(bar)
         # python-ly turns a terminal \bar into an extra, empty measure.
         clean[-1] = re.sub(r'\\bar\s+"\|\."', '', clean[-1])
         text = '\\version "2.24.4"\n\\score { \\new Staff { \\clef "' + info["clef"] + '"\n' + '\n'.join(clean) + '\n} }\n'
         exported = wf.export_xml(text, directory / (key + ".musicxml"))
         target = mx.part(root, metadata["parts"][key]["id"])
-        old_rows = mx.measures(target)
         new_rows = mx.measures(exported.find("part"))
         if len(new_rows) != len(old_rows):
             raise mx.MusicError(f"{key}: conversion changed the measure count")
         # An edit must not change following measures through inherited durations
         # or context. Dynamics in unchanged measures stay in original XML.
         for i, (a, b) in enumerate(zip(old_rows, new_rows)):
+            if i in repeats and b["notes"] != old_rows[repeats[i]]["notes"]:
+                raise mx.MusicError(f"{key} measure {i+1}: repeat changed during conversion")
             if i not in changed and any(a[field] != b[field] for field in ["context", "expected", "extent", "notes"]):
                 raise mx.MusicError(f"{key} measure {i+1}: edit/converter changed an unedited measure")
         old_measures = target.findall("measure")
@@ -281,7 +417,7 @@ def finish(project: Path) -> Path:
             for child in measure:
                 if child.tag == "barline":
                     replacement.append(copy.deepcopy(child))
-            if direction_commands(before[i]) == direction_commands(bars[i]):
+            if i in repeats or direction_commands(before[i]) == direction_commands(bars[i]):
                 for child in list(replacement):
                     if child.tag == "direction":
                         replacement.remove(child)
@@ -308,6 +444,8 @@ def finish(project: Path) -> Path:
                         saved.append(direction)
                 for direction in reversed(saved):
                     replacement.insert(1, direction)
+            else:
+                restore_barline_stop(replacement, bars[i])
             target.remove(measure)
             target.insert(i, replacement)
             if i+1 < len(old_measures) and i+1 not in changed:
@@ -335,11 +473,22 @@ def finish(project: Path) -> Path:
             if child.tag == "harmony":
                 measure.remove(child)
         for harmony in reversed(xml_harmonies(bar, Fraction(row["expected"]), divisions)):
-            measure.insert(1 if measure.find("attributes") is not None else 0, harmony)
+            position = next((j for j, child in enumerate(measure)
+                             if child.tag not in {"print", "attributes"}), len(measure))
+            measure.insert(position, harmony)
+    sections = wf.section_labels(chord_bars)
+    if sections and root.find("part-list/score-part/midi-instrument") is None:
+        quartet_layout(root, config.get("display_title", config["title"]))
+    update_sections(first, wf.section_labels(metadata["chords"]), sections)
+    mx.strip_redundant_accidentals(root)
+    explicit_beams = root.find("identification/encoding/supports[@element='beam'][@type='yes']")
     for part in root.findall("part"):
-        errors = mx.validate(mx.measures(part))
+        rows = mx.measures(part)
+        errors = mx.validate(rows)
         if errors:
             raise mx.MusicError("; ".join(errors))
+        if sections and explicit_beams is not None:
+            mx.fill_compound_beams(part, rows)
     # Build all previews before publishing a new review file.
     for target in ["score", "parts", "midi"]:
         wf.build_arrangement(SimpleNamespace(project=project, target=target))
@@ -353,11 +502,12 @@ def finish(project: Path) -> Path:
     wf.write_json(directory / "changes.json", changes)
     review_dir = wf.BUILD / project.name / "review"
     review_dir.mkdir(parents=True, exist_ok=True)
-    pending = review_dir / "haruhikage.pending.musicxml"
+    published = review_dir / f"{project.name}.musicxml"
+    pending = published.with_suffix(".pending.musicxml")
     shutil.copyfile(review, pending)
-    pending.replace(review_dir / "haruhikage.musicxml")
+    pending.replace(published)
     current.update(status="complete", review=str(review), review_sha256=wf.digest(review),
                    finished_hashes={str(p.relative_to(project)): wf.digest(p) for p in (project / "ly").glob("*.ily")})
     wf.write_json(project / STATE, current)
-    print(f"Open {review_dir / 'haruhikage.musicxml'} in MuseScore; snapshot: {review}")
+    print(f"Open {published} in MuseScore; snapshot: {review}")
     return review

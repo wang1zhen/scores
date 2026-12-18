@@ -12,14 +12,14 @@ import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
-from scripts import musicxml as mx
+from scripts.common import musicxml as mx
 from scripts import workflow as wf
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def reference_score_path():
-    project = ROOT / 'haruhikage'
+    project = ROOT / 'arrangements/haruhikage'
     return project / wf.read_project(project)['source']
 
 
@@ -27,11 +27,22 @@ def score(body, attributes='<divisions>4</divisions><key><fifths>1</fifths><mode
     return ET.fromstring('<score-partwise version="3.0"><part-list><score-part id="P1"><part-name>Violin</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes>' + attributes + '</attributes>' + body + '</measure></part></score-partwise>')
 
 
-def note(step='C', duration=4, extra='', octave=4):
-    return f'<note><pitch><step>{step}</step><octave>{octave}</octave></pitch><duration>{duration}</duration><voice>1</voice><type>quarter</type>{extra}</note>'
+def note(step='C', duration=4, extra='', octave=4, kind='quarter'):
+    return f'<note><pitch><step>{step}</step><octave>{octave}</octave></pitch><duration>{duration}</duration><voice>1</voice><type>{kind}</type>{extra}</note>'
 
 
 class MusicXMLTests(unittest.TestCase):
+    def test_compound_beams_separate_beats_and_keep_secondary_beams(self):
+        durations = [(2, "eighth")] + [(1, "16th")] * 4 + [(2, "eighth")] * 3
+        part = score("".join(note(duration=d, kind=kind) for d, kind in durations)).find("part")
+        rows = mx.measures(part)
+        mx.fill_compound_beams(part, rows)
+        mx.fill_compound_beams(part, rows)
+        self.assertEqual([b.text for b in part.findall(".//beam[@number='1']")],
+                         ["begin", "continue", "continue", "continue", "end", "begin", "continue", "end"])
+        self.assertEqual([b.text for b in part.findall(".//beam[@number='2']")],
+                         ["begin", "continue", "continue", "end"])
+
     def test_backup_chord_and_offsets(self):
         body = note('C') + note('E', extra='<chord/>') + '<harmony><root><root-step>G</root-step></root><kind>dominant</kind><bass><bass-step>B</bass-step></bass><offset>-2</offset></harmony>'
         body += note('G', 8) + '<backup><duration>12</duration></backup>' + note('C', 12).replace('<voice>1</voice>', '<voice>2</voice>')
@@ -107,6 +118,11 @@ class LilyPondTests(unittest.TestCase):
         self.assertEqual(bars[0], '\\time 6/8\nR2. |')
         self.assertEqual(bars[-1], 'R2. \\bar "|."')
 
+    def test_double_bars_with_and_without_measure_labels(self):
+        for line in (r'c1 \bar "||"', r'c1 \bar "||" % 1'):
+            bars = wf.converted_measures(line + '\nd1 | % 2\ne1', 3)
+            self.assertEqual(bars, [r'c1 \bar "||" |', 'd1 |', 'e1'])
+
     def test_incoming_tie_is_not_silently_lost(self):
         self.assertTrue(wf.incoming_tie('g2. ~ |'))
         self.assertTrue(wf.incoming_tie('<g b>2. ~ |'))
@@ -137,12 +153,21 @@ class ExchangeTests(unittest.TestCase):
         source = mx.load(reference_score_path())
         expected = mx.extract(source, 'P1', 9, 16, harmonies=False)
         actual = mx.load(output / 'baseline.musicxml')
-        self.assertEqual(mx.compare(mx.measures(expected.find('part')), mx.measures(actual.find('part'))), [])
+        rows = mx.measures(expected.find('part'))
+        # The arrangement spells the first beat of m.12 as one dotted rest.
+        notes = rows[3]['notes']
+        self.assertEqual([(n['pitch'], n['duration']) for n in notes[:2]],
+                         [(('rest',), '1'), (('rest',), '1/2')])
+        notes[:2] = [dict(notes[0], duration='3/2')]
+        # The transcribed source has no tempo. The quartet excerpt inherits 97.
+        tempo = ET.fromstring('<metronome><beat-unit>quarter</beat-unit><per-minute>97</per-minute></metronome>')
+        rows[0]['directions'] = [('0', '1', mx.tree_value(tempo)), ('0', 'tempo', '97')]
+        self.assertEqual(mx.compare(rows, mx.measures(actual.find('part'))), [])
         self.cli('check-excerpt', '--manifest', output / 'manifest.json', '--edited', output / 'edit.musicxml')
-        master = wf.digest(ROOT / 'haruhikage/ly/violin1.ily')
+        master = wf.digest(ROOT / 'arrangements/haruhikage/ly/violin1.ily')
         self.cli('prepare-return', '--manifest', output / 'manifest.json', '--edited', output / 'edit.musicxml')
         self.assertTrue((output / 'return/candidate.ily').is_file())
-        self.assertEqual(wf.digest(ROOT / 'haruhikage/ly/violin1.ily'), master)
+        self.assertEqual(wf.digest(ROOT / 'arrangements/haruhikage/ly/violin1.ily'), master)
 
     def test_full_source_import_preserves_all_measure_boundaries(self):
         text = wf.convert(reference_score_path(), self.directory / 'full.ly')
@@ -153,7 +178,9 @@ class ExchangeTests(unittest.TestCase):
 
     def test_stale_master_is_rejected(self):
         project = self.directory / 'project'
-        shutil.copytree(ROOT / 'haruhikage', project)
+        original = ROOT / 'arrangements/haruhikage'
+        shutil.copytree(original / 'ly', project / 'ly')
+        shutil.copyfile(original / 'project.json', project / 'project.json')
         output = self.directory / 'phrase'
         self.cli('export-excerpt', '--project', project, '--part', 'violin1', '--bars', '9-16', '--output', output)
         path = project / 'ly/violin1.ily'
@@ -210,7 +237,7 @@ class LayoutProbeTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory(prefix='probe-', dir=base)
         self.addCleanup(directory.cleanup)
         self.source = Path(directory.name) / 'probe.tex'
-        self.script = ROOT / 'galamian-scales-book/scripts/inspect_layout.py'
+        self.script = ROOT / 'books/galamian-scales-book/scripts/inspect_layout.py'
 
     def test_accepts_224_and_226_geometry_probes(self):
         for name in ('textwidth', 'paperwidth'):
@@ -237,7 +264,7 @@ class LayoutProbeTests(unittest.TestCase):
 class ScaleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        spec = importlib.util.spec_from_file_location('scales', ROOT / 'galamian-scales-book/scripts/scales.py')
+        spec = importlib.util.spec_from_file_location('scales', ROOT / 'books/galamian-scales-book/scripts/scales.py')
         cls.scales = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.scales)
 

@@ -5,4 +5,12 @@ __pycache__/
 .pytest_cache/
 .mscbackup/
 *.mscz~
-haruhikage/workflow.json
+/arrangements/*/workflow.json
+/arrangements/*/inbox/*.musicxml
+**/references/*.mkv
+**/references/*.webm
+**/references/*.mp4
+**/references/*.wav
+**/references/*.mp3
+**/references/*.flac
+**/references/*.m4a
