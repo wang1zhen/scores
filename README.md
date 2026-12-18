@@ -10,6 +10,7 @@
 | 春日影 | [四重奏声部](arrangements/haruhikage/ly/) | [审阅存档](arrangements/haruhikage/musescore/haruhikage.musicxml) · [编辑与排练说明](arrangements/haruhikage/README.md) |
 | LOVE 2000 | [四重奏 MuseScore 稿](arrangements/love-2000/musescore/love-2000-string-quartet.mscz) · [LilyPond 总谱](arrangements/love-2000/ly/score.ly) | [钢琴原谱](arrangements/love-2000/source/love-2000-piano.mscz) · [编辑说明](arrangements/love-2000/README.md) |
 | Tooi Sora He | [MuseScore 总谱](arrangements/tooi-sora-he/musescore/tooi-sora-he.mscz) | Bruno Wen Li |
+| Moto Perpetuo（中提琴） | [LilyPond 谱稿](studies/moto-perpetuo/ly/moto-perpetuo.ly) · [MuseScore 稿](studies/moto-perpetuo/musescore/moto-perpetuo.mscz) | [参考谱与编译说明](studies/moto-perpetuo/README.md) · [版本对照](studies/moto-perpetuo/source/comparison.md) |
 | 中提琴三八度大调音阶 | [LilyPond 谱稿](studies/viola-scales/ly/viola-scales.ly) | 11 个调，16 组练习 |
 | Galamian 音阶书 | [全书入口](books/galamian-scales-book/galamian-scales.lytex) | [三册参考谱](books/galamian-scales-book/source/) · [分章构建说明](books/galamian-scales-book/README.md) |
 

@@ -10,6 +10,9 @@ Sibelius（`.sib`）、MusicXML 等格式。可按曲目建立子目录。
 | Galamian 小提琴 | [galamian violin.pdf](galamian/galamian%20violin.pdf) |
 | Galamian 中提琴 | [galamian viola.pdf](galamian/galamian%20viola.pdf) |
 | Galamian 大提琴 | [galamian cello.pdf](galamian/galamian%20cello.pdf) |
+| Moto Perpetuo 中提琴 | [moto perpetuo.pdf](moto-perpetuo/moto%20perpetuo.pdf) |
+| Moto Perpetuo 小提琴（Schirmer） | [IMSLP571393-PMLP66475-39087029948504violin.pdf](moto-perpetuo/IMSLP571393-PMLP66475-39087029948504violin.pdf) |
+| Moto Perpetuo 小提琴（MuseScore） | [moto-perpetuo-niccolo-paganini.mscz](moto-perpetuo/moto-perpetuo-niccolo-paganini.mscz) |
 
 ## 保存约定
 
