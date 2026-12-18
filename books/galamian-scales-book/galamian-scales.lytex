@@ -10,12 +10,22 @@
   \pdfvariable suppressoptionalinfo 96\relax
 \fi
 
-\hypersetup{
-  pdftitle={Galamian Scales},
-  pdfauthor={Ivan Galamian},
-  pdfkeywords={violin, viola, cello, scales, arpeggios},
-  pdfsubject={Scale and Arpeggio Exercises for Violin, Viola and Cello}
-}
+\hypersetup{pdfauthor={Ivan Galamian}}
+\ifdefined\GalamianVolume
+  \hypersetup{
+    pdftitle={Galamian Scales for \GalamianVolume},
+    pdfkeywords={\GalamianVolume, scales, arpeggios},
+    pdfsubject={Scale and Arpeggio Exercises for \GalamianVolume}
+  }
+  \newcommand{\InstrumentPart}[2]{\ifdefstring{\GalamianVolume}{#1}{#2}{}}
+\else
+  \hypersetup{
+    pdftitle={Galamian Scales},
+    pdfkeywords={violin, viola, cello, scales, arpeggios},
+    pdfsubject={Scale and Arpeggio Exercises for Violin, Viola and Cello}
+  }
+  \newcommand{\InstrumentPart}[2]{\part{#1}#2}
+\fi
 
 % Chapters restart within each instrumental Part, while PDF destinations
 % remain unique across the whole book.
@@ -28,23 +38,38 @@
 
 \begin{document}
 
-% The title and contents pages are deliberately unnumbered. Page anchors are
-% enabled only when the Preface begins at roman page i.
+% Enable page anchors when the Preface begins at roman page i.
 \hypersetup{pageanchor=false}
 
 \input{lytex/00-frontmatter/cover.tex}
 \pagenumbering{gobble}
 \setcounter{page}{2}
 \input{lytex/00-frontmatter/notation-guide.lytex}
-\tableofcontents
-\clearpage
+\ifdefined\GalamianVolume\else
+  \tableofcontents
+  \clearpage
+\fi
 \frontmatter
 \hypersetup{pageanchor=true}
 \input{lytex/00-frontmatter/01-preface.lytex}
 
 \mainmatter
+\ifdefined\GalamianVolume
+  % Replace the instrument divider with a one-page contents list. The first
+  % exercise stays on the left, preserving the book's facing-page pairs.
+  \renewcommand{\InstrumentName}{\GalamianVolume}
+  \renewcommand{\contentsname}{\GalamianVolume\enspace —\enspace Contents}
+  \setlength{\cftbeforechapskip}{2.2em}
+  \setlength{\cftchapnumwidth}{6.6em}
+  \renewcommand{\cftchapleader}{\normalfont\cftdotfill{5}}
+  \tableofcontents
+  \clearpage
+  \ifnum\value{page}=2\else
+    \PackageError{Galamian}{Volume contents must fit on page 1}{Check chapter titles and spacing.}
+  \fi
+\fi
 
-\part{Violin}
+\InstrumentPart{Violin}{%
 \renewcommand{\InstrumentName}{Violin}
 \setcounter{chapter}{0}
 \input{lytex/01-violin/01-scales-in-one-position.lytex}
@@ -61,8 +86,9 @@
 \input{lytex/01-violin/12-chromatic-scale.lytex}
 \input{lytex/01-violin/13-whole-tone-scale.lytex}
 \input{lytex/01-violin/14-non-traditional-scales-arpeggios.lytex}
+}
 
-\part{Viola}
+\InstrumentPart{Viola}{%
 \renewcommand{\InstrumentName}{Viola}
 \setcounter{chapter}{0}
 \input{lytex/02-viola/01-scales-in-one-position.lytex}
@@ -79,8 +105,9 @@
 \input{lytex/02-viola/12-chromatic-scale.lytex}
 \input{lytex/02-viola/13-whole-tone-scale.lytex}
 \input{lytex/02-viola/14-non-traditional-scales-arpeggios.lytex}
+}
 
-\part{Cello}
+\InstrumentPart{Cello}{%
 \renewcommand{\InstrumentName}{Cello}
 \setcounter{chapter}{0}
 \input{lytex/03-cello/01-scales-in-one-position.lytex}
@@ -97,5 +124,6 @@
 \input{lytex/03-cello/12-chromatic-scale.lytex}
 \input{lytex/03-cello/13-whole-tone-scale.lytex}
 \input{lytex/03-cello/14-non-traditional-scales-arpeggios.lytex}
+}
 
 \end{document}

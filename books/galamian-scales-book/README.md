@@ -139,7 +139,13 @@ make snippet SOURCE=ly/01-violin/03-three-octave-scales/004-g-major-scale.ly
 make chapter SOURCE=lytex/01-violin/03-three-octave-scales.lytex
 ```
 
-The finished book is written to `build/book/galamian-scales.pdf`.
+`make book` writes the combined `galamian-scales.pdf` and the three volumes
+`galamian-scales-violin.pdf`, `galamian-scales-viola.pdf` and
+`galamian-scales-cello.pdf` to `build/book/`. Use `make volumes` for just
+the instrument PDFs. One LilyPond pass supplies all four editions.
+Each volume has its own cover, notation guide, preface, contents and
+14 chapters. The contents replace the instrument divider on page 1 so
+that the exercises retain the same facing pages as the full book.
 
 The build scripts use Python 3's standard library. They ignore personal
 `latexmk` configuration, record native tool versions, and keep caches and
@@ -203,8 +209,9 @@ standalone repository is no longer the upstream. Its release workflow lives in
 the parent repository's `.github/workflows/` directory.
 
 Every push to `main` runs the same native LilyPond/LuaLaTeX build on Ubuntu
-26.04 in GitHub Actions. A successful build replaces `Galamian-Scales.pdf` in
-the rolling `continuous` prerelease. The workflow can also be started manually
+26.04 in GitHub Actions. A successful build replaces `Galamian-Scales.pdf`
+and the three instrument PDFs in the rolling `continuous` prerelease.
+The workflow can also be started manually
 from the Actions tab.
 
 ## Sources

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Isolated snippet/chapter/book builds, independent of personal latexmk config."""
+"""Build snippets, chapters, the complete book and individual volumes."""
 from __future__ import annotations
 
 import argparse
@@ -45,10 +45,13 @@ def prepare_chapters(out: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=["snippet", "chapter", "book"])
+    parser.add_argument("--volumes-only", action="store_true", help="Skip the combined PDF for book builds")
     parser.add_argument("--source", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
+        if args.volumes_only and args.target != "book":
+            parser.error("--volumes-only requires the book target")
         if args.target != "book" and not args.source:
             parser.error("--source is required for snippets and chapters")
         source = (BOOK / "galamian-scales.lytex") if args.target == "book" else args.source.resolve()
@@ -111,8 +114,21 @@ def main() -> int:
         bibliography = any(re.search(r"\\(?:\w*cite\w*|addbibresource|bibliography|printbibliography)\b",
                                      re.sub(r"%[^\n]*", "", p.read_text())) for p in authored)
         bibliography_flags = [] if bibliography else ["-bibtex-"]
-        command(["latexmk", "-norc", "-g", *bibliography_flags, "-lualatex", "-interaction=nonstopmode", "-halt-on-error", str(tex)], out, latex_env, out / "latexmk.log")
-        print(tex.with_suffix(".pdf"))
+        # One engraving pass supplies the same systems to all four PDFs.
+        # Each driver has its own .aux, contents, bookmarks and page numbers.
+        drivers = [] if args.volumes_only else [tex]
+        if args.target == "book":
+            for instrument in ("Violin", "Viola", "Cello"):
+                driver = out / f"{tex.stem}-{instrument.lower()}.tex"
+                driver.write_text(rf"\def\GalamianVolume{{{instrument}}}" "\n"
+                                  rf"\input{{{tex.name}}}" "\n")
+                drivers.append(driver)
+        for driver in drivers:
+            log = "latexmk.log" if driver == tex else f"{driver.stem}.latexmk.log"
+            command(["latexmk", "-norc", "-g", *bibliography_flags, "-lualatex",
+                     "-interaction=nonstopmode", "-halt-on-error", str(driver)],
+                    out, latex_env, out / log)
+            print(driver.with_suffix(".pdf"), flush=True)
         return 0
     except (OSError, ValueError, RuntimeError) as error:
         print(f"error: {error}", file=sys.stderr)

@@ -80,12 +80,14 @@ MuseScore 的 `.mscbackup/`、本地会话、参考音视频及构建产物不�
 全书包含前言和三个乐器各 14 章。
 
 ```sh
-make book
+make book      # 合订本和三份乐器分册
+make volumes   # 仅生成小提琴、中提琴、大提琴分册
 make snippet SOURCE=books/galamian-scales-book/ly/01-violin/03-three-octave-scales/004-g-major-scale.ly
 make chapter SOURCE=books/galamian-scales-book/lytex/01-violin/03-three-octave-scales.lytex
 ```
 
-整书输出到 `books/galamian-scales-book/build/book/galamian-scales.pdf`。
-推送到 `main` 后，CI 构建并更新 `continuous` 预发布中的 `Galamian-Scales.pdf`。
+PDF 输出到 `books/galamian-scales-book/build/book/`。合订本为 `galamian-scales.pdf`，
+分册为 `galamian-scales-violin.pdf`、`galamian-scales-viola.pdf` 和 `galamian-scales-cello.pdf`。
+每册含记谱说明、前言、独立目录及该乐器的 14 章。推送到 `main` 后，CI 更新 `continuous` 预发布中的四份 PDF。
 
 音阶草稿生成、排版结构等详见 [Galamian README](books/galamian-scales-book/README.md)。

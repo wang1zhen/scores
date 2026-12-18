@@ -70,8 +70,13 @@
     }
   \end{scope}
 
-  \node[caps] at (19,28) {VIOLIN\enspace\textcolor{coverBrass}{/}\enspace
+  \ifdefined\GalamianVolume
+    \node[font=\sffamily\bfseries\fontsize{20}{23}\selectfont
+               \addfontfeatures{LetterSpace=12}] at (19,28) {\MakeUppercase{\GalamianVolume}};
+  \else
+    \node[caps] at (19,28) {VIOLIN\enspace\textcolor{coverBrass}{/}\enspace
                            VIOLA\enspace\textcolor{coverBrass}{/}\enspace CELLO};
+  \fi
   \draw[coverBrass,line width=.7pt] (19,34) -- (49,34);
 
   \node[font=\fontsize{69}{72}\selectfont] at (18,99) {Galamian};

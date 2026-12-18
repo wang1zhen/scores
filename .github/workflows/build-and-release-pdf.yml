@@ -61,29 +61,35 @@ jobs:
           lualatex --version
           latexmk --version
 
-      - name: Build the complete book
+      - name: Build the complete book and three instrument volumes
         run: |
           make check book
 
-      - name: Prepare release asset
-        run: cp build/book/galamian-scales.pdf Galamian-Scales.pdf
+      - name: Prepare release PDFs
+        run: |
+          mkdir -p build/release
+          cp build/book/galamian-scales.pdf build/release/Galamian-Scales.pdf
+          for instrument in Violin Viola Cello; do
+            cp "build/book/galamian-scales-${instrument,,}.pdf" "build/release/Galamian-Scales-$instrument.pdf"
+          done
 
       - name: Publish rolling release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           release_tag=continuous
-          release_title="Latest Galamian Scales PDF"
+          release_title="Galamian Scales — Complete Book and Instrument Volumes"
           release_notes="Automatically built from commit ${GITHUB_SHA}."
+          assets=(build/release/Galamian-Scales.pdf build/release/Galamian-Scales-{Violin,Viola,Cello}.pdf)
 
           if gh release view "$release_tag" >/dev/null 2>&1; then
-            gh release upload "$release_tag" Galamian-Scales.pdf --clobber
+            gh release upload "$release_tag" "${assets[@]}" --clobber
             gh release edit "$release_tag" \
               --title "$release_title" \
               --notes "$release_notes" \
               --prerelease
           else
-            gh release create "$release_tag" Galamian-Scales.pdf \
+            gh release create "$release_tag" "${assets[@]}" \
               --target "$GITHUB_SHA" \
               --title "$release_title" \
               --notes "$release_notes" \

@@ -1,9 +1,11 @@
 PYTHON ?= python3
 export PYTHONDONTWRITEBYTECODE = 1
 
-.PHONY: editions arpeggios book snippet chapter check generate-scale
+.PHONY: editions arpeggios book volumes snippet chapter check generate-scale
 book:
 	$(PYTHON) scripts/build.py book
+volumes:
+	$(PYTHON) scripts/build.py book --volumes-only
 editions: check
 	$(PYTHON) scripts/editions.py
 arpeggios:
