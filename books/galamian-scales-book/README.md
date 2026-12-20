@@ -143,7 +143,7 @@ make chapter SOURCE=lytex/01-violin/03-three-octave-scales.lytex
 `galamian-scales-violin.pdf`, `galamian-scales-viola.pdf` and
 `galamian-scales-cello.pdf` to `build/book/`. Use `make volumes` for just
 the instrument PDFs. One LilyPond pass supplies all four editions.
-Each volume has its own cover, notation guide, preface, contents and
+Each volume has its own colour cover, monochrome title page, preface, contents and
 14 chapters. The contents replace the instrument divider on page 1 so
 that the exercises retain the same facing pages as the full book.
 
@@ -179,8 +179,10 @@ editorial work.
 ## Print layout
 
 Print the complete PDF at actual size on A4, duplex with long-edge binding.
-Include the cover and the notation guide on its reverse so that odd pages
-remain on the right. The inner margin is 17 mm and the outer margin is 11 mm.
+The colour cover and monochrome title page each have a blank reverse.
+For a separately printed cover, start the interior at PDF page 3.
+The contents, preface and instrument divisions start on right-hand pages.
+Chapters may start on either side. The inner margin is 17 mm and the outer margin is 11 mm.
 The geometry probe supplies the 182 mm text width to full-width examples.
 
 - `lytex/shared/book-layout.tex` sets margins, running heads and outside folios.
@@ -192,15 +194,14 @@ The geometry probe supplies the 182 mm text width to full-width examples.
   An unexpected extra page raises a build error with the starting page number.
 - `ly/shared/fingerings.ily` sets the minimum clearance for digits and
   custom fingerings. LilyPond can move them farther out around ledger lines.
-- `lytex/00-frontmatter/notation-guide.lytex` explains the notation with
-  examples from the viola and cello chapters.
+- `lytex/00-frontmatter/cover.tex` draws both covers from one vector design.
 
 Use `make book` or `make chapter` to resolve the named staff sizes in
 `scripts/build.py` before running lilypond-book. Generated chapter inputs
-stay under the target's `build/` directory. Use `staffsize=standard` (14) for
-regular exercises, `compact` (13) for dense pages and `pattern` (12) for short
+stay under the target's `build/` directory. Use `staffsize=standard` (15) for
+regular exercises, `compact` (14) for dense pages and `pattern` (13) for short
 models and bowing or rhythm examples. Omit `line-width` for full-width music.
-Inline symbols and the enlarged notation key have their own numeric sizes.
+Inline symbols have their own numeric sizes.
 
 ## Continuous PDF release
 

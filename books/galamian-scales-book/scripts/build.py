@@ -25,7 +25,7 @@ def command(args, cwd, env, log):
 
 # Resolve named sizes before lilypond-book hashes the snippets. Full-width
 # examples inherit the geometry probe's text width, including the binding.
-STAFF_SIZES = {"standard": 14, "compact": 13, "pattern": 12}
+STAFF_SIZES = {"standard": 15, "compact": 14, "pattern": 13}
 
 
 def prepare_chapters(out: Path) -> Path:

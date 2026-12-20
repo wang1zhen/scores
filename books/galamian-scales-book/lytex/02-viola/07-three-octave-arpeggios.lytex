@@ -95,19 +95,13 @@ This will train the hand to play both close and distant intervals.
 \par\vspace{2mm}
 \lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/013-twelve-1.ly}
 \MusicPageBreak
-\subsection*{Groups of twelve notes}
-\textit{Practice this also with the slur extending over two measures.}
-\par\vspace{2mm}
+\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
 \lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/014-twelve-2.ly}
 \MusicPageBreak
-\subsection*{Groups of twelve notes}
-\textit{Practice this also with the slur extending over two measures.}
-\par\vspace{2mm}
+\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
 \lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/015-twelve-3.ly}
 \MusicPageBreak
-\subsection*{Groups of twelve notes}
-\textit{Practice this also with the slur extending over two measures.}
-\par\vspace{2mm}
+\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
 \lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/016-twelve-4.ly}
 \MusicPageBreak
 \endgroup

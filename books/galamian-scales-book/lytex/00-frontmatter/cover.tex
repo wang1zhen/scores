@@ -1,11 +1,23 @@
-% A4 front cover. The illustration and type are native PDF vectors and text.
-\begin{titlepage}
+% Shared A4 outer cover and title page. The illustration and type are native PDF vectors and text.
+\newcommand{\ColourPalette}{%
+  \definecolor{coverPaper}{HTML}{F8F4E9}
+  \definecolor{coverInk}{HTML}{123C3C}
+  \definecolor{coverBrass}{HTML}{A3682D}
+  \definecolor{coverGold}{HTML}{DBB675}
+  \definecolor{coverEbony}{HTML}{09282B}
+}
+\newcommand{\MonochromePalette}{%
+  \definecolor{coverPaper}{gray}{1}
+  \definecolor{coverInk}{gray}{0.19}
+  \definecolor{coverBrass}{gray}{0.32}
+  \definecolor{coverGold}{gray}{0.78}
+  \definecolor{coverEbony}{gray}{0}
+}
+
+\newcommand{\GalamianCover}[1]{%
+\begingroup
 \thispagestyle{empty}
-\definecolor{coverPaper}{HTML}{F8F4E9}
-\definecolor{coverInk}{HTML}{123C3C}
-\definecolor{coverBrass}{HTML}{A3682D}
-\definecolor{coverGold}{HTML}{DBB675}
-\definecolor{coverEbony}{HTML}{09282B}
+#1%
 \begin{tikzpicture}[remember picture,overlay,
     shift={(current page.north west)},x=1mm,y=-1mm,
     every node/.style={anchor=base west,inner sep=0pt,text=coverInk},
@@ -85,8 +97,6 @@
 
   \node[caps,text=coverBrass] at (19,222) {ORIGINAL METHOD};
   \node[font=\fontsize{26}{28}\selectfont] at (19,234) {Ivan Galamian};
-  \draw[coverBrass,line width=.6pt] (19,245) -- (49,245);
-  \node[font=\itshape\fontsize{13}{16}\selectfont] at (19,258) {Re-engraved and edited by};
-  \node[font=\fontsize{16}{18}\selectfont] at (19,267) {WANG Yizhen};
 \end{tikzpicture}
-\end{titlepage}
+\par\clearpage
+\endgroup}

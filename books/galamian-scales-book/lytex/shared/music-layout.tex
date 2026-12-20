@@ -25,7 +25,7 @@
 }
 
 \newcommand{\ScaleExampleName}[1]{%
-  \par\noindent\ScaleTitle{##1}\par\nobreak\vspace{0.8mm}%
+  \par\noindent\ScaleTitle{##1}\par\nobreak\vspace{0.8mm minus 0.35mm}%
 }
 
 \newcommand{\ScaleFlat}{\ensuremath{\flat}}
@@ -34,11 +34,11 @@
 % lilypond-book normally separates systems with a forced line break, which
 % produces underfull boxes for embedded scores. Separate them as paragraphs
 % and retain a small, consistent vertical gap instead.
-\def\betweenLilyPondSystem##1{\par\vspace{1.2mm}\noindent}
+\def\betweenLilyPondSystem##1{\par\vspace{1.2mm minus 0.75mm}\noindent}
 
-% Stretch only the spaces between complete scale examples. This preserves the
+% Give spare height to the gaps between complete scales. This preserves the
 % chosen page groups while using the available page height evenly.
-\newcommand{\ScaleExampleGap}{\par\vspace{2mm plus 1fill}}
+\newcommand{\ScaleExampleGap}{\par\vspace{2mm plus 1fill minus 0.95mm}}
 
 }
 
@@ -65,7 +65,11 @@
 \newcommand{\GroupedSystems}{%
   \def\betweenLilyPondSystem##1{\par\vspace{1mm plus 1fil}\noindent}}
 \newcommand{\IndependentSystems}{%
-  \def\betweenLilyPondSystem##1{\par\vspace{1mm plus 1fill}\noindent}}
+  \def\betweenLilyPondSystem##1{\par\vspace{1mm plus 1fill minus 0.65mm}\noindent}}
 \newcommand{\PairedSystems}{%
   \def\betweenLilyPondSystem##1{\par\vspace{3mm plus 1fill}\noindent}%
   \renewcommand{\ScaleExampleGap}{\par\vspace{5mm plus 3fill}}}
+
+% Keep the practice cue on the same line as its heading on dense pages.
+\newcommand{\ExerciseWithNote}[2]{%
+  \par\noindent\SectionTitle{#1}\hfill\textit{#2}\par\nobreak\vspace{1mm}}

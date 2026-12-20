@@ -4,25 +4,22 @@
 \MusicLayout
 \IndependentSystems
 
-\ExerciseSection{On One String}
 \PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
 
-\noindent Primary Patterns:\par
-\begin{center}
+\noindent Primary Patterns\hfill\textit{Also slur two measures.}\par
+{\centering
   \lilypondfile[staffsize=pattern,ragged-right]{ly/01-violin/13-whole-tone-scale/000-primary-patterns.ly}\par
-  \textit{Also slur two measures.}
-\end{center}
+}
 
 \noindent\textit{Fingering.} Read the first fingering above the staff and the second below.
 Letters name the strings: above the staff for the upper fingering, below the staff for the lower one.
 
 \vspace{1mm}
-\noindent\textit{Play on all four strings.}\par
+\ExerciseWithNote{On One String}{Play on all four strings.}
 \lilypondfile[staffsize=compact]{ly/01-violin/13-whole-tone-scale/001-on-one-string.ly}
 
 \vspace{2mm plus 1fill}
-\ExerciseSection{Across the Strings}
-\noindent Patterns as above.\par
+\ExerciseWithNote{Across the Strings}{Patterns as above.}
 \lilypondfile[staffsize=compact]{ly/01-violin/13-whole-tone-scale/002-across-the-strings.ly}
 
 \MusicPageBreak

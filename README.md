@@ -91,6 +91,6 @@ make chapter SOURCE=books/galamian-scales-book/lytex/01-violin/03-three-octave-s
 
 PDF 输出到 `books/galamian-scales-book/build/book/`。合订本为 `galamian-scales.pdf`，
 分册为 `galamian-scales-violin.pdf`、`galamian-scales-viola.pdf` 和 `galamian-scales-cello.pdf`。
-每册含记谱说明、前言、独立目录及该乐器的 14 章。
+每册含彩色外封、黑白内封、前言、独立目录及该乐器的 14 章。双面印刷时，内封、前言和目录均从右页开始。
 
 音阶草稿生成、排版结构等详见 [Galamian README](books/galamian-scales-book/README.md)。

@@ -24,7 +24,7 @@
     pdfkeywords={violin, viola, cello, scales, arpeggios},
     pdfsubject={Scale and Arpeggio Exercises for Violin, Viola and Cello}
   }
-  \newcommand{\InstrumentPart}[2]{\part{#1}#2}
+  \newcommand{\InstrumentPart}[2]{\cleardoublepage\part{#1}#2}
 \fi
 
 % Chapters restart within each instrumental Part, while PDF destinations
@@ -43,12 +43,14 @@
 
 \input{lytex/00-frontmatter/cover.tex}
 \pagenumbering{gobble}
-\setcounter{page}{2}
-\input{lytex/00-frontmatter/notation-guide.lytex}
+\GalamianCover{\ColourPalette}
+\cleardoublepage
+\GalamianCover{\MonochromePalette}
+\cleardoublepage
 \ifdefined\GalamianVolume\else
   \tableofcontents
-  \clearpage
 \fi
+% The book class starts both frontmatter and mainmatter on rectos.
 \frontmatter
 \hypersetup{pageanchor=true}
 \input{lytex/00-frontmatter/01-preface.lytex}
