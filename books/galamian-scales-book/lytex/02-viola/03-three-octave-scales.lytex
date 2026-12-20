@@ -6,7 +6,7 @@
 Practice all three-octave scales with the
 \textit{Acceleration Exercise} as shown below. In playing it make sure that
 the value of the quarter note remains the same throughout Nos.~2 through 8. Choose a slow tempo at first
-(\lilypondfile[inline=-0.28,staffsize=8.8,ragged-right]{ly/02-viola/03-three-octave-scales/002-quarter-note.ly}=50--60),
+(\lilypondfile[inline=-0.28,staffsize=pattern,ragged-right]{ly/02-viola/03-three-octave-scales/002-quarter-note.ly}=50--60),
 then gradually increase it. The exercise may also be practiced in reverse as a
 \textit{Retardation Exercise} by starting at the end with the thirty-second notes and finishing
 with the eighth notes. Apply the patterns for groups of twelve notes.
@@ -17,7 +17,6 @@ with the eighth notes. Apply the patterns for groups of twelve notes.
 
 \vspace{1.0mm}
 
-
 \noindent\textit{Fingering.} Most scales offer three fingerings. Read the first above the staff,
 the second below, and the third in the underlined row beneath the second.
 Parenthesized digits are alternatives within a row. Write in your preferred option clearly.
@@ -25,6 +24,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 
 \MusicPageBreak
 
+\PairedSystems
 \ScaleExampleName{C Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/004-c-major-scale.ly}
 
@@ -38,7 +38,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \ScaleExampleName{C Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/006-c-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{D\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/007-d-flat-major-scale.ly}
@@ -68,7 +68,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \ScaleExampleName{D Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/012-d-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{E\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/013-e-flat-major-scale.ly}
@@ -98,7 +98,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \ScaleExampleName{E Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/018-e-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{F Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/019-f-major-scale.ly}
@@ -128,7 +128,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \ScaleExampleName{F\ScaleSharp{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/024-f-sharp-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{G Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/025-g-major-scale.ly}
@@ -158,7 +158,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/030-g-sharp-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{A Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/03-three-octave-scales/031-a-major-scale.ly}
@@ -188,7 +188,7 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \ScaleExampleName{B\ScaleFlat{} Harmonic Minor}
 \lilypondfile[staffsize=compact]{ly/02-viola/03-three-octave-scales/036-b-flat-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{B Major}
 \lilypondfile[staffsize=compact]{ly/02-viola/03-three-octave-scales/037-b-major-scale.ly}
@@ -204,4 +204,5 @@ Thoroughly master a scale using one chosen fingering before changing to a new on
 \lilypondfile[staffsize=compact]{ly/02-viola/03-three-octave-scales/039-b-harmonic-minor-scale.ly}
 
 \MusicPageBreak
+
 \endgroup

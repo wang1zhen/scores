@@ -37,10 +37,11 @@ This will train the hand to play both close and distant intervals.
 \PatternHeader[Additional Patterns]{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
 \noindent Primary Patterns:\par
 \begin{center}
-\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-nine-bows.ly}
+\lilypondfile[staffsize=pattern,ragged-right]{ly/shared/arpeggios-nine-bows.ly}
 \end{center}
 \par\vspace{2mm}
-\lilypondfile[staffsize=compact]{ly/02-viola/07-three-octave-arpeggios/001-c.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of C (continued)}}%
+\lilypondfile[staffsize=compact]{ly/02-viola/07-three-octave-arpeggios/001-c.ly}\par}
 \MusicPageBreak
 \subsection*{Key of D\ScaleFlat{}}
 \par\vspace{2mm}
@@ -72,36 +73,42 @@ This will train the hand to play both close and distant intervals.
 \MusicPageBreak
 \subsection*{Key of A\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/009-aes.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of A\ScaleFlat{} (continued)}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/009-aes.ly}\par}
 \MusicPageBreak
 \subsection*{Key of A}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/010-a.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of A (continued)}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/010-a.ly}\par}
 \MusicPageBreak
 \subsection*{Key of B\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/011-bes.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of B\ScaleFlat{} (continued)}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/011-bes.ly}\par}
 \MusicPageBreak
 \subsection*{Key of B}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/012-b.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of B (continued)}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/012-b.ly}\par}
 \MusicPageBreak
 \PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
 \noindent Primary Patterns:\par
 \textit{Practice this also with the slur extending over two measures.}
 \begin{center}
-\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-twelve.ly}
+\lilypondfile[staffsize=pattern,ragged-right]{ly/shared/arpeggios-twelve.ly}
 \end{center}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/013-twelve-1.ly}
+{\TurnAfterSystem{8}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/013-twelve-1.ly}\par}
+\par\vspace{1mm plus 1fill}
+{\TurnAfterSystem{4}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/014-twelve-2.ly}\par}
 \MusicPageBreak
 \ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/014-twelve-2.ly}
-\MusicPageBreak
-\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/015-twelve-3.ly}
-\MusicPageBreak
-\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
-\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/016-twelve-4.ly}
+{\TurnAfterSystem{8}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/015-twelve-3.ly}\par}
+\par\vspace{1mm plus 1fill}
+{\TurnAfterSystem{4}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/02-viola/07-three-octave-arpeggios/016-twelve-4.ly}\par}
 \MusicPageBreak
 \endgroup

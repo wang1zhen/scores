@@ -6,7 +6,7 @@
   \clearpage
   \ifnum\value{page}>\numexpr\MusicPageStart+1\relax
     \PackageError{Galamian}{Unplanned page turn in \InstrumentName,
-      chapter \thechapter, page \the\MusicPageStart}{Rebalance the group or use compact staves.}%
+      chapter \thechapter, page \the\MusicPageStart}{Rebalance the group or insert a turn between exercises.}%
   \fi
   \global\MusicPageStart=\value{page}\relax}
 
@@ -44,14 +44,14 @@
 
 % The viola edition labels the numbered patterns separately from the primary ones.
 \newcommand{\PatternHeader}[4][Patterns]{%
-  \par\begin{center}
+  \par{\centering
   \begin{tabular}{@{}r@{\hspace{2.5mm}}l@{}}
     #2 & \textsc{#1:} \begin{tabular}[t]{@{}l@{}}
       \textit{#3}\\[-0.25em]
       \textit{#4}
     \end{tabular}
   \end{tabular}
-  \end{center}%
+  \par}\vspace{1mm}%
 }
 
 % Headings inside a chapter and right-aligned closing remarks.
@@ -73,3 +73,14 @@
 % Keep the practice cue on the same line as its heading on dense pages.
 \newcommand{\ExerciseWithNote}[2]{%
   \par\noindent\SectionTitle{#1}\hfill\textit{#2}\par\nobreak\vspace{1mm}}
+
+% Place inside a local group with a single multi-system example. Preserve
+% the current spacing everywhere except at the chosen exercise boundary.
+\newcommand{\TurnAfterSystem}[2]{%
+  \let\OriginalSystemGap\betweenLilyPondSystem
+  \def\betweenLilyPondSystem##1{%
+    \ifnum##1=#1\relax
+      \par\MusicPageBreak #2\par\nobreak\noindent
+    \else
+      \OriginalSystemGap{##1}%
+    \fi}}

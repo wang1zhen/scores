@@ -18,9 +18,9 @@ A line after a finger number means that the same finger continues on the followi
 \lilypondfile[staffsize=standard]{ly/01-violin/02-scales-on-one-string/001-one-finger.ly}
 
 \ExerciseSection{Two-Finger Scales}
-\lilypondfile[staffsize=standard]{ly/01-violin/02-scales-on-one-string/002-two-finger.ly}
+{\TurnAfterSystem{4}{\ExerciseSection{Two-Finger Scales (continued)}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/02-scales-on-one-string/002-two-finger.ly}\par}
 
-\MusicPageBreak
 \ExerciseSection{Three-Finger Scales}
 \lilypondfile[staffsize=standard]{ly/01-violin/02-scales-on-one-string/003-three-finger.ly}
 

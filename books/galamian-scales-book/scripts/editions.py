@@ -10,6 +10,7 @@ import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from staff_sizes import PATTERN, STANDARD, pattern_layout
 from scales import BOOK, LETTERS, MARK, NATURAL, NOTE, pitch_name, read_scale
 
 OUT = BOOK / "build" / "three-octave"
@@ -24,9 +25,9 @@ def title(path):
 
 
 def page_start(index, name):
-    # Two keys per page. Keep the upper G with the final pair of keys,
+    # One tonic per page. Keep the upper G with the final trio,
     # and start the two Duport examples together on a separate page.
-    return index % 6 == 0 and (index < 36 or name == "Cello")
+    return index % 3 == 0 and (index < 36 or name == "Cello")
 
 
 def fingering_guide(name):
@@ -53,7 +54,7 @@ def portable_ly(paths, instrument, out):
     demo = paths[0].read_text()
     demo_layout, demo_score = demo[demo.index(r"\layout"):].split(r"\score {", 1)
     header = r'''\version "2.24.4"
-#(set-global-staff-size 13)
+#(set-global-staff-size STAFF_SIZE)
 \header {
   title = "Three-Octave Scales"
   subtitle = "Galamian Scale System   ·   INSTRUMENT"
@@ -82,21 +83,21 @@ def portable_ly(paths, instrument, out):
   }
   evenHeaderMarkup = \oddHeaderMarkup
 }
-'''.replace("INSTRUMENT", instrument)
+'''.replace("INSTRUMENT", instrument).replace("STAFF_SIZE", str(STANDARD))
     text = [header, portable_engraving(),
             r'\markup \vspace #1',
             r'\markup \bold "Acceleration Exercise"',
             r'\markup \small "Keep the quarter note steady. Start at 50–60 beats per minute."',
-            "\\score {\n" + demo_layout.strip() + demo_score, "scaleLayout = \\layout" + style]
+            "\\score {\n" + pattern_layout(demo_layout.strip()) + demo_score, "scaleLayout = \\layout" + style]
     for index, path in enumerate(paths[1:]):
         if page_start(index, instrument):
             text.append(r"\pageBreak")
         if index == 0:
-            text.append(r'\markup \small \italic "Read four groups of twelve. ' + fingering_guide(instrument) + '"')
+            text.append(r'\markup \small \italic \wordwrap-string "Read four groups of twelve. ' + fingering_guide(instrument) + '"')
             if instrument == "Cello":
-                text.append(r'\markup \small \italic "In harmonic minor the lower fingering avoids the stretch from degree six to seven."')
+                text.append(r'\markup \small \italic \wordwrap-string "In harmonic minor the lower fingering avoids the stretch from degree six to seven."')
         if "040-duport" in path.name:
-            text.append(r'\markup \small \italic "Duport — System 1 above, System 2 below. The loop with a stem indicates the thumb."')
+            text.append(r'\markup \small \italic \wordwrap-string "Duport — System 1 above, System 2 below. The loop with a stem indicates the thumb."')
         music = path.read_text().split(r"\score {", 1)[1]
         text.append(r'\score {' + '\n  \\scaleLayout\n  \\header { piece = \\markup \\italic "' + title(path) + '" }' + music)
     out.write_text("\n".join(text))
@@ -176,6 +177,8 @@ def musicxml(paths, name, program, output):
     # The demo is the chapter's first scale repeated in different rhythms.
     # Its LilyPond source uses G major plus the instrument's transposition.
     for section, path in enumerate(paths):
+        if section == 1:
+            demo_end = len(part)
         demo = section == 0
         source = path.read_text()
         key, pitches = read_scale(paths[1].read_text() if demo else source)
@@ -196,7 +199,7 @@ def musicxml(paths, name, program, output):
                 measure = tag(part, "measure", number=str(len(part)+1))
                 if section and not i and page_start(section - 1, name):
                     tag(measure, "print", **{"new-page": "yes"})
-                elif (i or section) and (not pos or (pos == 24 and (not demo or row < 2))):
+                elif (i or section) and (not pos or (pos == 24 and (not demo or row <= 2))):
                     tag(measure, "print", **{"new-system": "yes"})
             final_pass = demo and row == 6 and pos == 0
             if not i or clef or final_pass:
@@ -270,18 +273,18 @@ def musicxml(paths, name, program, output):
             # MSCX stores the written pitch under an ottava line.
             all_notes.append((midi - 12 * ottava, fingers))
     ET.ElementTree(root).write(output, encoding="utf-8", xml_declaration=True)
-    return all_notes
+    return all_notes, demo_end
 
 
 def musescore(paths, name, program, dest):
     work = OUT / "work" / name
     work.mkdir(parents=True, exist_ok=True)
     xml = work / (dest.name + ".musicxml")
-    notes = musicxml(paths, name, program, xml)
-    export_mscz(xml, dest, notes, name, scale_demo=True)
+    notes, demo_end = musicxml(paths, name, program, xml)
+    export_mscz(xml, dest, notes, name, pattern_ranges=[(0, demo_end)], scale_demo=True)
 
 
-def export_mscz(xml, dest, notes, name, *, scale_demo=False):
+def export_mscz(xml, dest, notes, name, *, pattern_ranges, scale_demo=False):
     """Finish a single-staff import and verify the saved score in MuseScore."""
     sys.path.insert(0, str(BOOK.parents[1]))
     from scripts.common.musescore import execute
@@ -297,6 +300,13 @@ def export_mscz(xml, dest, notes, name, *, scale_demo=False):
     if instrument.findtext("instrumentId") != "strings." + name.lower():
         raise ValueError(f"{name}: wrong instrument after import")
     staff = doc.find("./Score/Staff")
+    measures = staff.findall("Measure")
+    for start, end in pattern_ranges:
+        for index, factor in ((start, PATTERN / STANDARD), (end, 1)):
+            change = tag(measures[index], "StaffTypeChange")
+            kind = tag(change, "StaffType", group="pitched")
+            tag(kind, "name", "stdNormal")
+            tag(kind, "mag", factor)
     chords = staff.findall("./Measure/voice/Chord")
     for idx, (chord, (midi, fingers)) in enumerate(zip(chords, notes, strict=True)):
         note = chord.find("Note")
@@ -336,14 +346,14 @@ def export_mscz(xml, dest, notes, name, *, scale_demo=False):
         **{f"page{side}{edge}Margin": margin for side in ("Even", "Odd")
            for edge in ("Left", "Top", "Bottom")},
         "minSystemDistance": 6, "minSystemSpread": 6,
-        # The highest viola scales have three stacked fingering options.
-        "spatium": 1.25 if name == "Viola" else 1.35,
+        # One staff space in mm is one quarter of LilyPond’s staff height.
+        "spatium": STANDARD * 25.4 / (72.27 * 4),
         "genCourtesyTimesig": 0, "genCourtesyKeysig": 0,
         "showMeasureNumber": 0, "minMeasureWidth": 4, "spacingDensity": 1.3,
         "fingeringFontSize": 9, "fingeringMusicalSymbolSize": 30, "slurMinDistance": 0.8,
     }
     if not scale_demo:
-        settings.update(spatium=1.28, fingeringFontSize=9.5, measureSpacing=1.05)
+        settings.update(fingeringFontSize=9.5, measureSpacing=1.05)
     for key, value in settings.items():
         prop = style.find("Style/" + key)
         if prop is not None:

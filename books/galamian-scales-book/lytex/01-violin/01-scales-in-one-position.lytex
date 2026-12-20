@@ -22,7 +22,7 @@ Roman numerals give the position.
 \vspace{2mm}
 \noindent *Example:\par
 \begin{center}
-  \lilypondfile[staffsize=pattern,line-width=170\mm]{ly/01-violin/01-scales-in-one-position/002-example.ly}
+  \lilypondfile[staffsize=standard,line-width=170\mm]{ly/01-violin/01-scales-in-one-position/002-example.ly}
 \end{center}
 
 \vfill

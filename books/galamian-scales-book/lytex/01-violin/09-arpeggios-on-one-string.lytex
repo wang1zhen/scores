@@ -23,7 +23,7 @@ Read the first fingering above the staff and the second below. Parenthesized fin
 
 \vspace{3mm}
 \noindent *\textit{Ossia:}\par
-\lilypondfile[staffsize=pattern]{ly/01-violin/09-arpeggios-on-one-string/004-ossia.ly}
+\lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/004-ossia.ly}
 \MusicPageBreak
 
 \lilypondfile[staffsize=standard]{ly/01-violin/09-arpeggios-on-one-string/005-triads-3.ly}

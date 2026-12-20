@@ -8,10 +8,10 @@
 \PatternHeader[Additional Patterns]{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
 
 \noindent Primary Patterns:\par
-\begin{center}
+{\centering
   \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/10-broken-thirds/001-primary-patterns.ly}
   \par\textit{Also slur two measures.}
-\end{center}
+\par}
 
 \noindent\textit{Practice in all the keys.}
 Read the first fingering above the staff and the second below.
@@ -19,13 +19,13 @@ Read the first fingering above the staff and the second below.
 \ExerciseSection{In One Position}
 \noindent\textit{Practice both fingerings to cover all the positions.}
 Roman numerals give the positions: the upper numeral goes with the upper fingering.
-\par\vspace{1mm}
+\par
 \lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/002-one-position.ly}
 
 \ExerciseSection{On One String}
 \noindent\textit{Practice in all the keys.} Eight different fingerings are given.
 They may all be applied to any string.
-\par\vspace{1mm}
+\par
 \lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/003-one-string.ly}
 
 \MusicPageBreak
@@ -35,9 +35,9 @@ They may all be applied to any string.
 \PatternHeader[Additional Patterns]{Groups of eight notes.}{B1, B2, B4, B8}{R1, R2, R4, R8}
 
 \noindent Primary Patterns:\par
-\begin{center}
-  \lilypondfile[staffsize=pattern,ragged-right]{ly/02-viola/10-broken-thirds/004-primary-patterns-eight.ly}
-\end{center}
+{\centering
+  \lilypondfile[staffsize=pattern]{ly/02-viola/10-broken-thirds/004-primary-patterns-eight.ly}
+\par}
 
 \noindent Vi- and -de mark the cut for the two-octave version (see the footnote).
 \par\vspace{1mm}
@@ -54,7 +54,6 @@ They may all be applied to any string.
 
 \ScaleExampleName{F Major}
 \lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/007-f-major.ly}
-
 
 \vspace{2mm}
 \noindent\footnotesize * To play two-octave broken thirds, cut from Vi- to -de.\par
@@ -134,7 +133,6 @@ They may all be applied to any string.
 
 \ScaleExampleName{C\ScaleSharp{} Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/02-viola/10-broken-thirds/022-c-sharp-melodic-minor.ly}
-
 
 \vspace{2mm}
 \noindent\footnotesize * To play the two-octave version use the fingerings in parentheses.\par

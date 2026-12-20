@@ -83,7 +83,7 @@ bow directions and tuplet boundaries.
 Run `make arpeggios` to write individual LilyPond, PDF and MuseScore files and
 `build/three-octave-arpeggios/Three-Octave-Arpeggios.zip`. Edit the numbered
 LilyPond sources in each instrument’s `07-three-octave-arpeggios/` folder.
-Each file is one page. Comments such as `% 2.5` identify the second bass
+A file can span multiple pages. Comments such as `% 2.5` identify the second bass
 pitch and the fifth pattern. Patterns 11–14 form the twelve-note series.
 Pattern 15 contains the three additional cello examples.
 
@@ -196,12 +196,24 @@ The geometry probe supplies the 182 mm text width to full-width examples.
   custom fingerings. LilyPond can move them farther out around ledger lines.
 - `lytex/00-frontmatter/cover.tex` draws both covers from one vector design.
 
-Use `make book` or `make chapter` to resolve the named staff sizes in
-`scripts/build.py` before running lilypond-book. Generated chapter inputs
-stay under the target's `build/` directory. Use `staffsize=standard` (15) for
-regular exercises, `compact` (14) for dense pages and `pattern` (13) for short
-models and bowing or rhythm examples. Omit `line-width` for full-width music.
-Inline symbols have their own numeric sizes.
+### Staff sizes
+
+Use the named sizes in `scripts/staff_sizes.py` for the preface, all 42
+chapters, snippet previews and standalone editions. MuseScore exports use
+the corresponding staff heights.
+
+| LilyPond option | Size | Material |
+| --- | ---: | --- |
+| `staffsize=standard` | 20 | Standard examples, including short fingering illustrations |
+| `staffsize=compact` | 20 | Dense exercises |
+| `staffsize=pattern` | 18 | Bowing and rhythm examples, including the acceleration exercise |
+
+Omit `line-width` for full-width music. Adjust spacing and page turns when
+a group no longer fits. Use `\TurnAfterSystem{n}{heading}` in a local group
+to turn after the nth system of a multi-exercise snippet.
+`make check` validates the named sizes and detects conflicting sizes for the
+same file. The build resolves those names before running lilypond-book and
+keeps generated inputs in the target's `build/` directory.
 
 ## Continuous PDF release
 

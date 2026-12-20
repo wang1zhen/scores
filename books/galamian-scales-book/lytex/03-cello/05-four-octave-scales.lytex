@@ -8,7 +8,7 @@
 
 \noindent Primary Patterns:\par
 \begin{center}
-  \lilypondfile[staffsize=pattern,ragged-right]{ly/03-cello/05-four-octave-scales/001-primary-patterns.ly}
+  \lilypondfile[staffsize=pattern]{ly/03-cello/05-four-octave-scales/001-primary-patterns.ly}
 \end{center}
 
 \noindent\textit{Fingering.} Read the first fingering above the staff and the second below.

@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import sys
 
+from staff_sizes import STANDARD, prepare_examples
+
 BOOK = Path(__file__).resolve().parents[1]
 
 
@@ -21,25 +23,6 @@ def command(args, cwd, env, log):
     if result.returncode:
         raise RuntimeError(f"{' '.join(args)} failed; see {log}\n{(result.stdout + result.stderr)[-2500:]}")
     return result.stdout + result.stderr
-
-
-# Resolve named sizes before lilypond-book hashes the snippets. Full-width
-# examples inherit the geometry probe's text width, including the binding.
-STAFF_SIZES = {"standard": 15, "compact": 14, "pattern": 13}
-
-
-def prepare_chapters(out: Path) -> Path:
-    stage = out / "inputs"
-    for path in (BOOK / "lytex").glob("0[123]*/*.lytex"):
-        target = stage / path.relative_to(BOOK)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        text = path.read_text()
-        for role, size in STAFF_SIZES.items():
-            text = text.replace(f"staffsize={role}", f"staffsize={size}")
-        if re.search(r"staffsize=[a-z]", text):
-            raise ValueError(f"Unknown staff size in {path}")
-        target.write_text(text)
-    return stage
 
 
 def main() -> int:
@@ -74,7 +57,13 @@ def main() -> int:
             versions[tool] = result.stdout.splitlines()[:2]
         (out / "tools.json").write_text(json.dumps(versions, indent=2) + "\n")
         if args.target == "snippet":
-            command(["lilypond", "-I", str(BOOK), "--output=" + str(out / source.stem), str(source)], BOOK, env, out / "lilypond.log")
+            sizes = prepare_examples(BOOK)
+            snippet = source.relative_to(BOOK).as_posix()
+            wrapper = out / "preview.ly"
+            wrapper.write_text(r'\version "2.24.4"' "\n"
+                               f"#(set-global-staff-size {sizes.get(snippet, STANDARD)})\n"
+                               rf'\include "{snippet}"' "\n")
+            command(["lilypond", "-I", str(BOOK), "--output=" + str(out / source.stem), str(wrapper)], BOOK, env, out / "lilypond.log")
             print(out / (source.stem + ".pdf"))
             return 0
         if args.target == "chapter":
@@ -91,7 +80,8 @@ def main() -> int:
                 r"\end{document}" "\n")
             source = driver
         probe = shlex.join([sys.executable, str(BOOK / "scripts/inspect_layout.py")])
-        stage = prepare_chapters(out)
+        stage = out / "inputs"
+        prepare_examples(BOOK, stage)
         args_book = ["lilypond-book", "--pdf", "-I", str(stage), "-I", str(BOOK),
                      "--latex-program=" + probe, "--output=" + str(out)]
         if args.target == "book":

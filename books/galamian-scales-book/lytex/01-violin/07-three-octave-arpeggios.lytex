@@ -6,10 +6,11 @@
 \PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
 \noindent Primary Patterns:\par
 \begin{center}
-\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
+\lilypondfile[staffsize=pattern,ragged-right]{ly/shared/arpeggios-nine.ly}
 \end{center}
 \par\vspace{2mm}
-\lilypondfile[staffsize=compact]{ly/01-violin/07-three-octave-arpeggios/001-g.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of G (continued)}}%
+\lilypondfile[staffsize=compact]{ly/01-violin/07-three-octave-arpeggios/001-g.ly}\par}
 \MusicPageBreak
 \subsection*{Key of A\ScaleFlat{}}
 \par\vspace{2mm}
@@ -41,36 +42,42 @@
 \MusicPageBreak
 \subsection*{Key of E\ScaleFlat{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/009-ees.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of E\ScaleFlat{} (continued)}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/009-ees.ly}\par}
 \MusicPageBreak
 \subsection*{Key of E}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/010-e.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of E (continued)}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/010-e.ly}\par}
 \MusicPageBreak
 \subsection*{Key of F}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/011-f.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of F (continued)}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/011-f.ly}\par}
 \MusicPageBreak
 \subsection*{Key of F\ScaleSharp{}}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/012-fis.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of F\ScaleSharp{} (continued)}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/012-fis.ly}\par}
 \MusicPageBreak
 \PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
 \noindent Primary Patterns:\par
 \textit{Practice this also with the slur extending over two measures.}
 \begin{center}
-\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-twelve.ly}
+\lilypondfile[staffsize=pattern,ragged-right]{ly/shared/arpeggios-twelve.ly}
 \end{center}
 \par\vspace{2mm}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/013-twelve-1.ly}
+{\TurnAfterSystem{8}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/013-twelve-1.ly}\par}
+\par\vspace{1mm plus 1fill}
+{\TurnAfterSystem{4}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/014-twelve-2.ly}\par}
 \MusicPageBreak
 \ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/014-twelve-2.ly}
-\MusicPageBreak
-\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/015-twelve-3.ly}
-\MusicPageBreak
-\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}
-\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/016-twelve-4.ly}
+{\TurnAfterSystem{8}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/015-twelve-3.ly}\par}
+\par\vspace{1mm plus 1fill}
+{\TurnAfterSystem{4}{\ExerciseWithNote{Groups of twelve notes}{Practice this also with the slur extending over two measures.}}%
+\lilypondfile[staffsize=standard]{ly/01-violin/07-three-octave-arpeggios/016-twelve-4.ly}\par}
 \MusicPageBreak
 \endgroup

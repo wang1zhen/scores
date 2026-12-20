@@ -13,7 +13,6 @@
 \begin{center}
   \lilypondfile[
     staffsize=pattern,
-    line-width=158\mm,
     ragged-right
   ]{ly/01-violin/03-three-octave-scales/001-primary-patterns.ly}
 \end{center}
@@ -21,7 +20,7 @@
 In addition to these patterns, practice all three-octave scales with the
 \textit{Acceleration Exercise} as shown in the following example. In playing it make sure that
 the value of the quarter note remains the same throughout. Choose a slow tempo at first
-(\lilypondfile[inline=-0.28,staffsize=8.8,ragged-right]{ly/01-violin/03-three-octave-scales/002-quarter-note.ly}=50--60),
+(\lilypondfile[inline=-0.28,staffsize=pattern,ragged-right]{ly/01-violin/03-three-octave-scales/002-quarter-note.ly}=50--60),
 then gradually increase it. The exercise may also be practiced in reverse as a
 \textit{Retardation Exercise} by starting at the end with the thirty-second notes and finishing
 with the eighth notes.
@@ -31,18 +30,19 @@ with the eighth notes.
 \begingroup
 \IndependentSystems
 
-\lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/003-acceleration-exercise-demo.ly}
+\lilypondfile[staffsize=pattern]{ly/01-violin/03-three-octave-scales/003-acceleration-exercise-demo.ly}
 
 \par\endgroup
 \vspace{2.5mm plus 1fill}
 
 \noindent\textit{Fingering.} Read the first fingering above the staff and the second below. Parenthesized finger numbers are alternatives. Letters indicate strings, and a circled R means to stay in position.
+\MusicPageBreak
 
-\vspace{3mm plus 1fill}
+\PairedSystems
 \ScaleExampleName{G Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/004-g-major-scale.ly}
 
-\MusicPageBreak
+\ScaleExampleGap
 
 \ScaleExampleName{G Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/005-g-melodic-minor-scale.ly}
@@ -52,7 +52,7 @@ with the eighth notes.
 \ScaleExampleName{G Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/006-g-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{A\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/007-a-flat-major-scale.ly}
@@ -67,12 +67,12 @@ with the eighth notes.
 \ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/009-g-sharp-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{A Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/010-a-major-scale.ly}
 
-\MusicPageBreak
+\ScaleExampleGap
 
 \ScaleExampleName{A Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/011-a-melodic-minor-scale.ly}
@@ -82,7 +82,7 @@ with the eighth notes.
 \ScaleExampleName{A Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/012-a-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{B\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/013-b-flat-major-scale.ly}
@@ -97,12 +97,12 @@ with the eighth notes.
 \ScaleExampleName{B\ScaleFlat{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/015-b-flat-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{B Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/016-b-major-scale.ly}
 
-\MusicPageBreak
+\ScaleExampleGap
 
 \ScaleExampleName{B Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/017-b-melodic-minor-scale.ly}
@@ -112,7 +112,7 @@ with the eighth notes.
 \ScaleExampleName{B Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/018-b-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{C Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/019-c-major-scale.ly}
@@ -127,12 +127,12 @@ with the eighth notes.
 \ScaleExampleName{C Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/021-c-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{D\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/022-d-flat-major-scale.ly}
 
-\MusicPageBreak
+\ScaleExampleGap
 
 \ScaleExampleName{C\ScaleSharp{} Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/023-c-sharp-melodic-minor-scale.ly}
@@ -142,7 +142,7 @@ with the eighth notes.
 \ScaleExampleName{C\ScaleSharp{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/024-c-sharp-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{D Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/025-d-major-scale.ly}
@@ -157,12 +157,12 @@ with the eighth notes.
 \ScaleExampleName{D Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/027-d-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{E\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/028-e-flat-major-scale.ly}
 
-\MusicPageBreak
+\ScaleExampleGap
 
 \ScaleExampleName{E\ScaleFlat{} Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/029-e-flat-melodic-minor-scale.ly}
@@ -172,7 +172,7 @@ with the eighth notes.
 \ScaleExampleName{E\ScaleFlat{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/030-e-flat-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{E Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/031-e-major-scale.ly}
@@ -187,12 +187,12 @@ with the eighth notes.
 \ScaleExampleName{E Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/033-e-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{F Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/034-f-major-scale.ly}
 
-\MusicPageBreak
+\ScaleExampleGap
 
 \ScaleExampleName{F Melodic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/035-f-melodic-minor-scale.ly}
@@ -202,7 +202,7 @@ with the eighth notes.
 \ScaleExampleName{F Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/036-f-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{F\ScaleSharp{} Major}
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/037-f-sharp-major-scale.ly}
@@ -223,4 +223,5 @@ with the eighth notes.
 \lilypondfile[staffsize=standard]{ly/01-violin/03-three-octave-scales/040-upper-g-major.ly}
 
 \MusicPageBreak
+
 \endgroup

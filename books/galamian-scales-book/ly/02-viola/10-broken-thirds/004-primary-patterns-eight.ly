@@ -15,7 +15,7 @@
     e8([ e e e] e[ e e e])
     \bar "||" \noBreak
     e16([ e e e] e[ e e e] \bar ";" \noBreak e[ e e e] e[ e e e])
-    \bar "||" \noBreak
+    \bar "||" \break
     \set subdivideBeams = ##t
     \set baseMoment = #(ly:make-moment 1/16)
     \set beatStructure = 2,2,2,2,2,2,2,2

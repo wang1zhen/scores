@@ -5,6 +5,8 @@
 % (seven groups of eight thirty-seconds, one slur per direction).
 \score {
   \new Staff \relative e' {
+    % Keep both complete bow strokes on one line at the book's pattern size.
+    \override NoteHead.extra-spacing-width = #'(0.05 . -0.05)
     \numericTimeSignature
     \time 4/4
     e8( e e e e e e e) \bar "||" \noBreak

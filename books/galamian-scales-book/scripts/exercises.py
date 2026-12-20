@@ -10,6 +10,8 @@ import re
 import sys
 from pathlib import Path
 
+from staff_sizes import prepare_examples
+
 BOOK = Path(__file__).resolve().parents[1]
 LETTERS = "cdefgab"
 NATURAL = [0, 2, 4, 5, 7, 9, 11]
@@ -96,11 +98,16 @@ def discover():
 
 def main() -> int:
     errors, checks = check_contents(), discover()
+    try:
+        sizes = prepare_examples(BOOK)
+    except ValueError as error:
+        errors.append(str(error))
     for name, check in checks:
         errors += check()
     if errors:
         print("\n".join(errors))
         return 1
+    print(f"Checked staff sizes for {len(sizes)} distinct examples including the preface")
     print("Checked 42 chapters and their LilyPond file references")
     print(f"Checked {', '.join(name for name, _ in checks)}: exercise pitches")
     return 0

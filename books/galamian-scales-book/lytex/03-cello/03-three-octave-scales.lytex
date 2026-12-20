@@ -3,35 +3,31 @@
 \begingroup
 \MusicLayout
 
-\begin{center}
+{\centering
 \begin{tabular}{@{}r@{\hspace{2.5mm}}l@{}}
   Groups of twelve notes. & \textsc{Patterns:} \PatternCodes
 \end{tabular}
-\end{center}
+\par}
 
 \noindent Primary Patterns:\par
-\begin{center}
+{\centering
   \lilypondfile[
     staffsize=pattern,
-    line-width=158\mm,
     ragged-right
   ]{ly/03-cello/03-three-octave-scales/001-primary-patterns.ly}
-\end{center}
+\par}
 
 In addition to these patterns, practice all three-octave scales with the
 \textit{Acceleration Exercise} as shown in the following example. Make sure
 the value of the quarter note remains the same throughout. Choose a slow tempo at first
-(\lilypondfile[inline=-0.28,staffsize=8.8,ragged-right]{ly/03-cello/03-three-octave-scales/002-quarter-note.ly}=50--60),
+(\lilypondfile[inline=-0.28,staffsize=pattern,ragged-right]{ly/03-cello/03-three-octave-scales/002-quarter-note.ly}=50--60),
 then gradually increase it. The exercise may also be practiced in reverse as a
 \textit{Retardation Exercise} by starting at the end with the thirty-second notes and finishing
 with the quarter notes.
 
-\vspace{2.2mm}
+\vspace{1mm}
 
 \lilypondfile[staffsize=pattern]{ly/03-cello/03-three-octave-scales/003-acceleration-exercise-demo.ly}
-
-\vspace{1.0mm}
-
 
 \noindent\textit{Note:} Please look at the end of this chapter for alternate fingering systems for the three-octave scales.
 
@@ -39,6 +35,7 @@ with the quarter notes.
 
 \MusicPageBreak
 
+\PairedSystems
 \ScaleExampleName{C Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/004-c-major-scale.ly}
 
@@ -52,7 +49,7 @@ with the quarter notes.
 \ScaleExampleName{C Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/006-c-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{D\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/007-d-flat-major-scale.ly}
@@ -82,7 +79,7 @@ with the quarter notes.
 \ScaleExampleName{D Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/012-d-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{E\ScaleFlat{} Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/013-e-flat-major-scale.ly}
@@ -112,7 +109,7 @@ with the quarter notes.
 \ScaleExampleName{E Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/018-e-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{F Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/019-f-major-scale.ly}
@@ -142,7 +139,7 @@ with the quarter notes.
 \ScaleExampleName{F\ScaleSharp{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/024-f-sharp-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{G Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/025-g-major-scale.ly}
@@ -172,7 +169,7 @@ with the quarter notes.
 \ScaleExampleName{G\ScaleSharp{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/030-g-sharp-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{A Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/031-a-major-scale.ly}
@@ -202,7 +199,7 @@ with the quarter notes.
 \ScaleExampleName{B\ScaleFlat{} Harmonic Minor}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/036-b-flat-harmonic-minor-scale.ly}
 
-\ScaleExampleGap
+\MusicPageBreak
 
 \ScaleExampleName{B Major}
 \lilypondfile[staffsize=standard]{ly/03-cello/03-three-octave-scales/037-b-major-scale.ly}

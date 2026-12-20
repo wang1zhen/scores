@@ -6,11 +6,12 @@
 \PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
 \noindent Primary Patterns:\par
 \begin{center}
-\lilypondfile[staffsize=pattern,line-width=120\mm]{ly/shared/arpeggios-nine.ly}
+\lilypondfile[staffsize=pattern,ragged-right]{ly/shared/arpeggios-nine.ly}
 \end{center}
 \textit{Note:} The Dominant Seventh Arpeggios contain twelve notes in each measure rather than nine like the other arpeggios. Adjust the bowings accordingly. For additional information and an explanation of the Three-Octave Arpeggios please see the end of this chapter.\par
 \par\vspace{2mm}
-\lilypondfile[staffsize=compact]{ly/03-cello/07-three-octave-arpeggios/001-c.ly}
+{\TurnAfterSystem{5}{\ExerciseSection{Key of C (continued)}}%
+\lilypondfile[staffsize=compact]{ly/03-cello/07-three-octave-arpeggios/001-c.ly}\par}
 \MusicPageBreak
 \subsection*{Key of D\ScaleFlat{}}
 \par\vspace{2mm}

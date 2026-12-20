@@ -20,9 +20,10 @@
 \vspace{2mm plus 1fill}
 \ExerciseSection{Across the Strings}
 \noindent Patterns as above.\par
-\lilypondfile[staffsize=standard]{ly/03-cello/13-whole-tone-scale/002-across-the-strings.ly}
+{\TurnAfterSystem{4}{\ExerciseSection{Across the Strings (continued)}}%
+\lilypondfile[staffsize=standard]{ly/03-cello/13-whole-tone-scale/002-across-the-strings.ly}\par}
 
-\MusicPageBreak
+\vspace{2mm plus 2fill}
 \ExerciseSection{Three-Octave Scale}
 \PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
 
@@ -37,15 +38,16 @@
 \vspace{0pt plus 2fill}
 \lilypondfile[staffsize=standard]{ly/03-cello/13-whole-tone-scale/005-three-octave-2.ly}
 
-\vspace{0pt plus 2fill}
+\MusicPageBreak
+\ExerciseSection{Three-Octave Scales (continued)}
+\PairedSystems
 \lilypondfile[staffsize=standard]{ly/03-cello/13-whole-tone-scale/006-three-octave-3.ly}
 
-\vspace{0pt plus 2fill}
+\ScaleExampleGap
 \lilypondfile[staffsize=standard]{ly/03-cello/13-whole-tone-scale/007-three-octave-4.ly}
 
-\vspace{0pt plus 2fill}
+\ScaleExampleGap
 \lilypondfile[staffsize=standard]{ly/03-cello/13-whole-tone-scale/008-three-octave-5.ly}
 
-\vspace{0pt plus 3fill}
 \MusicPageBreak
 \endgroup

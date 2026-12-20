@@ -2,14 +2,14 @@
 
 \begingroup
 \MusicLayout
-\GroupedSystems
+\def\betweenLilyPondSystem#1{\par\vspace{0.6mm plus 1fil minus 0.3mm}\noindent}
 
 \PatternHeader{Groups of twelve notes.}{B1, B2, B3, B4, B6, B12}{R1, R2, R3, R4, R6, R12}
 
 \noindent Primary Patterns:\par
-\begin{center}
+{\centering
   \lilypondfile[staffsize=pattern,ragged-right]{ly/shared/patterns/ch02-primary-patterns.ly}
-\end{center}
+\par}
 
 \noindent\textit{Practice this exercise on all four strings in all the major and minor keys.}
 A line after a finger number means that the same finger continues on the following notes. The thumb sign is used as in Chapter~1.
@@ -18,9 +18,9 @@ A line after a finger number means that the same finger continues on the followi
 \lilypondfile[staffsize=standard]{ly/03-cello/02-scales-on-one-string/001-one-finger.ly}
 
 \ExerciseSection{Two-Finger Scales\hspace{2em}{\normalfont\itshape Written for the A-string. Practice on all four strings.}}
-\lilypondfile[staffsize=standard]{ly/03-cello/02-scales-on-one-string/002-two-finger.ly}
+{\TurnAfterSystem{4}{\ExerciseSection{Two-Finger Scales (continued)}}%
+\lilypondfile[staffsize=standard]{ly/03-cello/02-scales-on-one-string/002-two-finger.ly}\par}
 
-\MusicPageBreak
 \ExerciseSection{Three-Finger Scales\hspace{2em}{\normalfont\itshape Written for the D-string. Practice on all four strings.}}
 \lilypondfile[staffsize=standard]{ly/03-cello/02-scales-on-one-string/003-three-finger.ly}
 

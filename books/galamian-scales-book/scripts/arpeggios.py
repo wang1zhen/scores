@@ -8,6 +8,7 @@ import subprocess
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from staff_sizes import STANDARD, pattern_layout
 from scales import BOOK, LETTERS, MARK, NATURAL, pitch_name, lily_pitch
 from editions import (INSTRUMENTS, export_mscz, fingering_guide, marking_text,
                       portable_engraving, score_instrument, tag)
@@ -166,18 +167,28 @@ def chapter(inst, folder):
                         raise ValueError("Missing fingering throughout a measure")
             except ValueError as error:
                 raise ValueError(f"{path.name}, {title}: {error}") from error
-            rows.append((page, i == 1, title, clef, (key, mode[1:]), attacks))
+            rows.append((page, (i - 1) // 3, title, clef, (key, mode[1:]), attacks))
     if actual != expected or len(paths) != (13 if inst == 2 else 16):
         raise ValueError(f"{folder}: check chapter order and completeness")
     print(folder, len(rows), 'arpeggios,', sum(len(r[-1]) for r in rows), 'notes')
     return paths, rows
 
 
+def page_turn(group, system, name):
+    """Match the book's turns before a zero-based system in a numbered file."""
+    if system == 0:
+        return group > 0 and (group < 12 or group % 2 == 0)
+    if group == 0 or (name != 'Cello' and 8 <= group < 12):
+        return system == 5
+    # Pair two twelve-system files across three pages of eight.
+    return name != 'Cello' and group >= 12 and system == (4 if group % 2 else 8)
+
+
 def lilypond(paths, name, out):
     shared = BOOK / "ly/shared"
     style = (shared / "three-octave-arpeggios.ily").read_text().split('arpeggioLayout =', 1)[1]
     source = [r'''\version "2.24.4"
-#(set-global-staff-size 14)
+#(set-global-staff-size STAFF_SIZE)
 \header {
   title = "Three-Octave Arpeggios"
   subtitle = "Galamian Scale System   ·   INSTRUMENT"
@@ -197,29 +208,34 @@ def lilypond(paths, name, out):
   }
   evenHeaderMarkup = \oddHeaderMarkup
 }
-'''.replace('INSTRUMENT', name), portable_engraving(), "arpeggioLayout =" + style]
+'''.replace('INSTRUMENT', name).replace('STAFF_SIZE', str(STANDARD)), portable_engraving(), "arpeggioLayout =" + style]
     for page, path in enumerate(paths):
-        if page:
+        if page_turn(page, 0, name):
             source.append(r'\pageBreak')
         if page == 0:
             source.append(r'\markup \bold "Groups of nine   ·   B1, B3, B9   /   R1, R3, R9"')
-            source.append(r'\markup \small "' + fingering_guide(name) + '"')
+            source.append(r'\markup \small \wordwrap-string "' + fingering_guide(name) + '"')
             if name == 'Viola':
-                source.append(r'\markup \small "Include parenthesized notes in Nos. 5 and 10 for the second fingering."')
+                source.append(r'\markup \small \wordwrap-string "Include parenthesized notes in Nos. 5 and 10 for the second fingering."')
             if name == 'Cello':
-                source.append(r'\markup \small "Dominant sevenths use groups of twelve. In major and minor triads the lower fingering uses the thumb."')
+                source.append(r'\markup \small \wordwrap-string "Dominant sevenths use groups of twelve. In major and minor triads the lower fingering uses the thumb."')
         elif page == 12:
             if name == 'Cello':
                 source.append(r'\markup \bold "Thumb position   ·   Alternative fingerings"')
-                source.append(r'\markup \small "Apply these examples to root-position major and minor triads. Roman numerals indicate the string."')
+                source.append(r'\markup \small \wordwrap-string "Apply these examples to root-position major and minor triads. Roman numerals indicate the string."')
             else:
                 source.append(r'\markup \bold "Groups of twelve   ·   B1, B2, B3, B4, B6, B12   /   R1, R2, R3, R4, R6, R12"')
-                source.append(r'\markup \small "Also practise with a single slur over both measures."')
+                source.append(r'\markup \small \wordwrap-string "Also practise with a single slur over both measures."')
         if page == 0 or (page == 12 and name != 'Cello'):
             guide = "twelve" if page else "nine-bows" if name == 'Viola' else "nine"
             example = (shared / f"arpeggios-{guide}.ly").read_text()
-            source.append(example[example.index(r"\score"):])
-        source.append(r'\score {' + path.read_text().split(r'\score {', 1)[1])
+            layout = pattern_layout(r"\layout { }")
+            source.append(r"\score {" + layout + example.split(r"\score {", 1)[1])
+        music = path.read_text().split(r'\score {', 1)[1]
+        systems = music.split(r'\break')
+        source.append(r'\score {' + systems[0])
+        for i, system in enumerate(systems[1:], 1):
+            source.append((r'\pageBreak' if page_turn(page, i, name) else r'\break') + system)
     out.write_text('\n'.join(source))
     with out.with_suffix('.log').open('w') as log:
         subprocess.run(['lilypond', out.name], cwd=OUT, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -308,11 +324,14 @@ def musescore(rows, inst, name, program, dest):
     tag(tag(instrument, 'midi-instrument', id='P1-I1'), 'midi-program', program)
     part = tag(root, 'part', id='P1')
     notes = []
+    pattern_ranges = []
     last_key = last_meter = None
-    for page, first, title, home, key, attacks in rows:
-        guide = first and (page == 0 or (page == 12 and inst != 2))
+    for page, system, title, home, key, attacks in rows:
+        guide = system == 0 and (page == 0 or (page == 12 and inst != 2))
         if guide:
+            start = len(part)
             primary_patterns(part, inst, page == 12, notes)
+            pattern_ranges.append((start, len(part)))
             last_key, last_meter = ('c', 'major'), None
         n = len(attacks)//2
         ottava = 0
@@ -321,7 +340,8 @@ def musescore(rows, inst, name, program, dest):
             if index % n == 0:
                 bar = tag(part, 'measure', number=str(len(part)+1))
                 if not index:
-                    tag(bar, 'print', **{'new-page' if first and not guide else 'new-system': 'yes'})
+                    turn = page_turn(page, system, name) and not guide
+                    tag(bar, 'print', **{'new-page' if turn else 'new-system': 'yes'})
                 meter = 1 if closing else n
                 if last_key != key or meter != last_meter:
                     attributes(bar, key=key if key != last_key else None,
@@ -349,7 +369,7 @@ def musescore(rows, inst, name, program, dest):
         tag(tag(bar, 'barline', location='right'), 'bar-style',
             'light-heavy' if len(attacks) % 2 else 'light-light')
     ET.ElementTree(root).write(xml, encoding='utf-8', xml_declaration=True)
-    export_mscz(xml, dest, notes, name)
+    export_mscz(xml, dest, notes, name, pattern_ranges=pattern_ranges)
 
 
 def main():

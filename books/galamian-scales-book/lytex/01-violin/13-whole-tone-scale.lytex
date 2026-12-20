@@ -20,9 +20,10 @@ Letters name the strings: above the staff for the upper fingering, below the sta
 
 \vspace{2mm plus 1fill}
 \ExerciseWithNote{Across the Strings}{Patterns as above.}
-\lilypondfile[staffsize=compact]{ly/01-violin/13-whole-tone-scale/002-across-the-strings.ly}
+{\TurnAfterSystem{4}{\ExerciseSection{Across the Strings (continued)}}%
+\lilypondfile[staffsize=compact]{ly/01-violin/13-whole-tone-scale/002-across-the-strings.ly}\par}
 
-\MusicPageBreak
+\vspace{2mm plus 2fill}
 \ExerciseSection{Three-Octave Scale}
 \PatternHeader{Groups of nine notes.}{B1, B3, B9}{R1, R3, R9}
 
@@ -34,18 +35,19 @@ Letters name the strings: above the staff for the upper fingering, below the sta
 \vspace{1mm}
 \lilypondfile[staffsize=standard]{ly/01-violin/13-whole-tone-scale/004-three-octave-1.ly}
 
-\vspace{0pt plus 2fill}
+\MusicPageBreak
+\ExerciseSection{Three-Octave Scales (continued)}
+\PairedSystems
 \lilypondfile[staffsize=standard]{ly/01-violin/13-whole-tone-scale/005-three-octave-2.ly}
 
-\vspace{0pt plus 2fill}
+\ScaleExampleGap
 \lilypondfile[staffsize=standard]{ly/01-violin/13-whole-tone-scale/006-three-octave-3.ly}
 
-\vspace{0pt plus 2fill}
+\ScaleExampleGap
 \lilypondfile[staffsize=standard]{ly/01-violin/13-whole-tone-scale/007-three-octave-4.ly}
 
-\vspace{0pt plus 2fill}
+\ScaleExampleGap
 \lilypondfile[staffsize=standard]{ly/01-violin/13-whole-tone-scale/008-three-octave-5.ly}
 
-\vspace{0pt plus 3fill}
 \MusicPageBreak
 \endgroup

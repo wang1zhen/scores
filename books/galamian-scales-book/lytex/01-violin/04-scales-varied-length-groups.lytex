@@ -23,7 +23,7 @@
 \noindent\textit{*Whenever the two highest notes of these scales form a half-step, they will best be played by the same finger.}\par
 \noindent Example:\par
 \begin{center}
-  \lilypondfile[staffsize=pattern,line-width=110\mm,ragged-right]{ly/01-violin/04-scales-varied-length-groups/004-five-example.ly}
+  \lilypondfile[staffsize=standard,line-width=110\mm,ragged-right]{ly/01-violin/04-scales-varied-length-groups/004-five-example.ly}
 \end{center}
 
 \MusicPageBreak

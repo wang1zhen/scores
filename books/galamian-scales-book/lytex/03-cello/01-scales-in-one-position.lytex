@@ -21,7 +21,7 @@ The thumb sign marks the first note on each string.
 \vspace{2mm}
 \noindent *Example:\par
 \begin{center}
-  \lilypondfile[staffsize=pattern,line-width=176\mm]{ly/03-cello/01-scales-in-one-position/003-example-d.ly}
+  \lilypondfile[staffsize=standard,line-width=176\mm]{ly/03-cello/01-scales-in-one-position/003-example-d.ly}
 \end{center}
 
 \MusicPageBreak
@@ -31,7 +31,7 @@ The thumb sign marks the first note on each string.
 \vspace{2mm}
 \noindent **Example:\par
 \begin{center}
-  \lilypondfile[staffsize=pattern,line-width=176\mm]{ly/03-cello/01-scales-in-one-position/004-example-b-c.ly}
+  \lilypondfile[staffsize=standard,line-width=176\mm]{ly/03-cello/01-scales-in-one-position/004-example-b-c.ly}
 \end{center}
 
 \MusicPageBreak

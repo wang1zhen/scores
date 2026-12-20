@@ -22,7 +22,7 @@ Roman numerals give the position.
 \vspace{2mm}
 \noindent *Example:\par
 \begin{center}
-  \lilypondfile[staffsize=pattern,line-width=170\mm]{ly/02-viola/01-scales-in-one-position/002-example.ly}
+  \lilypondfile[staffsize=standard,line-width=170\mm]{ly/02-viola/01-scales-in-one-position/002-example.ly}
 \end{center}
 
 \ExerciseNote{Note: A simple written list of the seven note names of the scale (for example,
