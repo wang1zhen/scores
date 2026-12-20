@@ -23,4 +23,5 @@ make moto-perpetuo
 ```
 
 本地输出为 `build/moto-perpetuo/moto-perpetuo.pdf` 和同名的 `.midi` 文件。
-每次推送到 `main` 后，GitHub Actions 会将 [Moto-Perpetuo-Viola.pdf](https://github.com/wang1zhen/scores/releases/download/continuous/Moto-Perpetuo-Viola.pdf) 发布到 `continuous` 预发布。
+每次推送分支或标签都会触发编译。全部检查和编译通过后，GitHub Actions 会创建一条新的正式发布。
+[下载最新中提琴谱](https://github.com/wang1zhen/scores/releases/latest/download/Moto-Perpetuo-Viola.pdf) · [查看历史版本](https://github.com/wang1zhen/scores/releases)

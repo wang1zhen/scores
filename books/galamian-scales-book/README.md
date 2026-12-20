@@ -215,17 +215,17 @@ to turn after the nth system of a multi-exercise snippet.
 same file. The build resolves those names before running lilypond-book and
 keeps generated inputs in the target's `build/` directory.
 
-## Continuous PDF release
+## PDF releases
 
 This book is maintained as a directory in `wang1zhen/scores`. The previous
 standalone repository is no longer the upstream. Its release workflow lives in
 the parent repository's `.github/workflows/` directory.
 
-Every push to `main` runs the same native LilyPond/LuaLaTeX build on Ubuntu
-26.04 in GitHub Actions. A successful build replaces `Galamian-Scales.pdf`
-and the three instrument PDFs in the rolling `continuous` prerelease.
-The workflow can also be started manually
-from the Actions tab.
+Each branch or tag push starts a separate build. The workflow can also
+be run manually from the Actions tab. After all checks and builds pass,
+GitHub Actions publishes a new [release](https://github.com/wang1zhen/scores/releases)
+with the full book, all three volumes and Moto Perpetuo for viola.
+[Download the latest full book](https://github.com/wang1zhen/scores/releases/latest/download/Galamian-Scales.pdf).
 
 ## Sources
 

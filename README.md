@@ -14,7 +14,11 @@
 | 中提琴三八度大调音阶 | [LilyPond 谱稿](studies/viola-scales/ly/viola-scales.ly) | 11 个调，16 组练习 |
 | Galamian 音阶书 | [全书入口](books/galamian-scales-book/galamian-scales.lytex) | [三册参考谱](books/galamian-scales-book/source/) · [分章构建说明](books/galamian-scales-book/README.md) |
 
-推送到 `main` 或手动运行 GitHub Actions 后，CI 会在 [continuous 预发布](https://github.com/wang1zhen/scores/releases/tag/continuous) 中更新 Galamian 合订本、三份乐器分册和 [Moto Perpetuo 中提琴谱](https://github.com/wang1zhen/scores/releases/download/continuous/Moto-Perpetuo-Viola.pdf)。
+## PDF 发布
+
+每次推送分支或标签都会触发 GitHub Actions，也可手动运行。编译和检查全部通过后，CI 会在 [Releases](https://github.com/wang1zhen/scores/releases) 中创建一条正式发布，保留此前版本。标签使用 UTC 时间、提交短哈希和工作流运行编号。
+
+[最新发布](https://github.com/wang1zhen/scores/releases/latest) 包含 [Galamian 合订本](https://github.com/wang1zhen/scores/releases/latest/download/Galamian-Scales.pdf)、小提琴、中提琴、大提琴三个分册和 [Moto Perpetuo 中提琴谱](https://github.com/wang1zhen/scores/releases/latest/download/Moto-Perpetuo-Viola.pdf)。
 
 ## 作品内的目录
 
