@@ -8,6 +8,9 @@
   standalone editions. Resolve sizes from a shared setting. If music does
   not fit, adjust spacing, system breaks or page turns without scaling it
   down. Check the combined book and individual volumes after reflow.
+- Apply the same staff sizes to `studies/moto-perpetuo/`. Keep its LilyPond,
+  MuseScore and MusicXML editions aligned at page turns. Check all three
+  renders after changing spacing, including a fresh MusicXML import.
 - For any Haruhikage musical edit, read `arrangements/haruhikage/AGENTS.md` first and execute
   its MusicXML → LilyPond → AI edit → MusicXML session automatically. The user
   should not have to request the conversion stages separately.

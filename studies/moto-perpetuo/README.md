@@ -3,6 +3,12 @@
 Alan Bonds 改编的 F 大调中提琴独奏版，共 148 小节。印刷排版以 [LilyPond 谱稿](ly/moto-perpetuo.ly) 为准。
 另存 [MuseScore 工作稿](musescore/moto-perpetuo.mscz) 和 [MusicXML 存档](musescore/moto-perpetuo.musicxml)。
 
+## 排版
+
+全曲采用 LilyPond 谱表尺寸 20，第一线至第五线约 7.03 毫米。指法数字加粗，字号为 `-2`，指法与谱表的最小间距 `Fingering.staff-padding` 为 1.15，避让间距 `Fingering.padding` 为 0.65。
+
+五页依次从第 1、29、60、88、118 小节开始，共 59 行。两个反复结尾都在第 2 页。印刷版与 MuseScore 工作稿采用双面 A4，内侧留 17 毫米，外侧留 11 毫米。MusicXML 导入时会重新计算谱行宽度，因此存档采用 13 毫米内边距和 6.5 毫米外边距，部分换行位置与印刷版不同。
+
 ## 参考谱
 
 | 版本 | 校对内容 |
@@ -16,7 +22,7 @@ Alan Bonds 改编的 F 大调中提琴独奏版，共 148 小节。印刷排版�
 
 ## 编译与下载
 
-在仓库根目录运行以下命令，使用 LilyPond 2.24.4 生成三页 A4 乐谱和 MIDI。
+在仓库根目录运行以下命令，使用 LilyPond 2.24.4 生成五页 A4 乐谱和 MIDI。
 
 ```sh
 make moto-perpetuo
