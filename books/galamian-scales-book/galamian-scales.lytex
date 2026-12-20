@@ -1,7 +1,7 @@
 \documentclass[en,simple,black,normal,onecol,hang,11pt]{elegantbook}
 
-\title{Galamian Scales}
-\subtitle{Scale and Arpeggio Exercises}
+\newcommand{\GalamianTitle}{Scale and Arpeggio Exercises}
+\title{\GalamianTitle}
 \author{Ivan Galamian}
 \date{}
 
@@ -13,16 +13,16 @@
 \hypersetup{pdfauthor={Ivan Galamian}}
 \ifdefined\GalamianVolume
   \hypersetup{
-    pdftitle={Galamian Scales for \GalamianVolume},
+    pdftitle={\GalamianTitle\space for \GalamianVolume},
     pdfkeywords={\GalamianVolume, scales, arpeggios},
-    pdfsubject={Scale and Arpeggio Exercises for \GalamianVolume}
+    pdfsubject={\GalamianTitle\space for \GalamianVolume}
   }
   \newcommand{\InstrumentPart}[2]{\ifdefstring{\GalamianVolume}{#1}{#2}{}}
 \else
   \hypersetup{
-    pdftitle={Galamian Scales},
+    pdftitle={\GalamianTitle},
     pdfkeywords={violin, viola, cello, scales, arpeggios},
-    pdfsubject={Scale and Arpeggio Exercises for Violin, Viola and Cello}
+    pdfsubject={\GalamianTitle\space for Violin, Viola and Cello}
   }
   \newcommand{\InstrumentPart}[2]{\cleardoublepage\part{#1}#2}
 \fi
