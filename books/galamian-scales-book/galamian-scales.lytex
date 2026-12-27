@@ -60,7 +60,7 @@
   % Replace the instrument divider with a one-page contents list. The first
   % exercise stays on the left, preserving the book's facing-page pairs.
   \renewcommand{\InstrumentName}{\GalamianVolume}
-  \renewcommand{\contentsname}{\GalamianVolume\enspace —\enspace Contents}
+  \renewcommand{\contentsname}{Contents}
   \setlength{\cftbeforechapskip}{2.2em}
   \setlength{\cftchapnumwidth}{6.6em}
   \renewcommand{\cftchapleader}{\normalfont\cftdotfill{5}}
