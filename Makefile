@@ -37,20 +37,26 @@ tooi-sora-he: | build/tmp
 moto-perpetuo:
 	mkdir -p build/moto-perpetuo
 	lilypond -dno-point-and-click -o build/moto-perpetuo/moto-perpetuo studies/moto-perpetuo/ly/moto-perpetuo.ly
-.PHONY: kreutzer bach paganini kreutzer-musescore bach-musescore paganini-musescore
+.PHONY: kreutzer bach paganini vamos kreutzer-musescore bach-musescore paganini-musescore vamos-musescore
 kreutzer: | build/tmp
 	python3 books/kreutzer-etudes/build.py
 bach paganini: | build/tmp
 	python3 books/shared/volume.py $@
+vamos: | build/tmp
+	python3 books/vamos-double-stops/generate.py
+	python3 books/vamos-double-stops/build.py
 kreutzer-musescore: | build/tmp
 	python3 -m scripts.common.solo_export books/kreutzer-etudes $(if $(ALL),--all)
 bach-musescore: | build/tmp
 	python3 -m scripts.common.solo_export books/bach-cello-suites $(if $(ALL),--all)
 paganini-musescore: | build/tmp
 	python3 -m scripts.common.solo_export books/paganini-caprices $(if $(ALL),--all)
+vamos-musescore: | build/tmp
+	python3 books/vamos-double-stops/generate.py
+	python3 -m scripts.common.solo_export books/vamos-double-stops $(if $(ALL),--all)
 .PHONY: solo-check
 solo-check: | build/tmp
-	for book in kreutzer-etudes bach-cello-suites paganini-caprices; do \
+	for book in kreutzer-etudes bach-cello-suites paganini-caprices vamos-double-stops; do \
 	  python3 -m scripts.common.solo_export books/$$book --check || exit 1; done
 snippet chapter:
 	$(MAKE) -C $(BOOK) $@ SOURCE="$(abspath $(SOURCE))"

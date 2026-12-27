@@ -14,6 +14,7 @@ class SoloBooks(unittest.TestCase):
             ("bach-cello-suites", suites),
             ("kreutzer-etudes", [f"{n:02}" for n in range(1, 43)]),
             ("paganini-caprices", [f"{n:02}" for n in range(1, 25)]),
+            ("vamos-double-stops", [f"{p}{s}" for p in range(1, 8) for s in range(1, 4)] + ["81"]),
         ):
             book = Book(ROOT / "books" / folder)
             for instrument in book.editors:
@@ -40,7 +41,7 @@ class SoloBooks(unittest.TestCase):
                                                        size * 25.4 / 72.27, places=2)
 
     def test_scores_match_sources(self):
-        for folder in ("bach-cello-suites", "kreutzer-etudes", "paganini-caprices"):
+        for folder in ("bach-cello-suites", "kreutzer-etudes", "paganini-caprices", "vamos-double-stops"):
             book = Book(ROOT / "books" / folder)
             expected = {book.target(name): book.state(name) for i in book.editors
                         for f in sorted((book.path / "ly" / i).glob("*.ily")) for name in blocks(f)}
@@ -49,6 +50,21 @@ class SoloBooks(unittest.TestCase):
             self.assertEqual(stale, [], f"Edit the .ily files in {folder}, then run its -musescore target")
             saved = {str(p.relative_to(book.path / "musescore")) for p in (book.path / "musescore").rglob("*.mscz")}
             self.assertEqual(saved, set(expected))
+
+    def test_vamos_patterns(self):
+        """First and last positions as printed in the publisher's sample (MIDI: lower pair, upper pair)."""
+        for number, position, pitches in (
+            ("11", 1, (57, 60, 65, 69)), ("13", 7, (74, 77, 83, 86)), ("21", 1, (57, 59, 67, 69)),
+            ("23", 7, (74, 76, 84, 86)), ("31", 1, (59, 60, 64, 69)), ("41", 1, (60, 62, 64, 65)),
+            ("43", 7, (77, 79, 81, 83)), ("51", 1, (57, 62, 65, 67)), ("53", 7, (74, 79, 83, 84)),
+            ("61", 1, (59, 62, 64, 67)), ("71", 1, (57, 59, 69, 71)),
+        ):
+            with self.subTest(number=number):
+                source = ROOT / "books/vamos-double-stops/ly/viola" / f"{number}.ily"
+                upper, _ = blocks(source)[f"viola-{number}"]
+                self.assertEqual(len(upper.bars), 7 * 24)
+                run = upper.bars[24 * (position - 1) + 21].notes  # the four notes in rising order of fingers
+                self.assertEqual(tuple(n.pitch for n in run[:4]), pitches)
 
     def test_engraving_regressions(self):
         def bars(folder, score):

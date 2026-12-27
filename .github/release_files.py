@@ -14,6 +14,7 @@ FILES = {
         "Kreutzer-42-Etudes-Viola": "build/kreutzer/book/kreutzer-viola",
         "Bach-Cello-Suites-Viola": "build/bach/book/viola",
         "Paganini-24-Caprices-Viola": "build/paganini/book/viola",
+        "Vamos-Double-Stops-Viola": "build/vamos/book/viola",
     },
     "arrangements": {
         "Moto-Perpetuo-Viola": "build/moto-perpetuo/moto-perpetuo",

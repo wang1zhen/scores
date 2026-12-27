@@ -52,7 +52,7 @@ DYNAMICS = {"ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "sf", "sfz", "fz", "
 POST = {*ARTICULATIONS, *TECHNICAL, *ORNAMENTS, "segno", *DYNAMICS, *(t[1:] for t in TRILLS), "fermata", "startTextSpan",
         "stopTextSpan", "stopTrillSpan", "laissezVibrer", "glissando", "arpeggio"}
 LAYOUT = {f"{a}{b}" for a in ("tuplet", "slur", "stem", "tie", "dots") for b in ("Up", "Down", "Neutral")} | {
-    "voiceOne", "voiceTwo", "voiceThree", "voiceFour", "oneVoice", "break", "noBreak", "pageBreak", "clearScript", "mergeDifferentlyDottedOn", "flagUp", "chordLeft", "slurToLower", "slurFromLower"}
+    "voiceOne", "voiceTwo", "voiceThree", "voiceFour", "oneVoice", "noBreak", "clearScript", "mergeDifferentlyDottedOn", "flagUp", "chordLeft", "slurToLower", "slurFromLower"}
 SPANS = {"onString": ("dashes", "above"), "spanBelow": ("dashes", "below"),
          "hold": ("bracket", "below"), "holdParen": ("bracket", "below"), "holdAbove": ("bracket", "above")}
 BARS = {"|.": "light-heavy", "||": "light-light", "|": "regular", ":|.": "backward", ".|:": "forward",
@@ -176,7 +176,7 @@ class Bar:
     def __init__(self, notes, length, nominal):
         self.notes, self.length, self.nominal = notes, length, nominal
         self.line, self.key, self.time, self.pickup = "regular", None, None, False
-        self.ending = self.ending_stop = None
+        self.ending = self.ending_stop = self.start = None
 
     def __iter__(self):  # keeps "for notes, line in bars" working
         return iter((self.notes, self.line))
@@ -192,6 +192,7 @@ class Reader:
         self.nominal, self.partial = F(1), None
         self.new_key = self.new_time = None
         self.continued = self.parens = False
+        self.start = None  # "system" or "page" after \break, \pageBreak and the like
         self.stem = None
         self.music(None, None)
         if self.bar:
@@ -215,6 +216,7 @@ class Reader:
                 raise ValueError(f"Bar {len(self.bars) + 1} lasts {total}, not {want}")
             bar = Bar(self.bar, total, self.nominal)
             bar.continued, self.continued = self.continued, False
+            bar.start, self.start = self.start, None
             bar.key, bar.time, bar.pickup = self.new_key, self.new_time, self.partial is not None
             self.new_key = self.new_time = self.partial = None
             position = F(0)
@@ -414,6 +416,8 @@ class Reader:
             self.pending.append(("mark", self.take("string").strip('"')))
         elif name == "bar":
             self.end_bar(BARS[self.take("string").strip('"')])
+        elif name in ("break", "pageBreak", "sheetBreak", "sheetPage"):  # sheet...: for MuseScore only
+            self.start = "page" if name in ("pageBreak", "sheetPage") else "system"
         elif name == "ottava":
             self.pending.append(("ottava", self.take("number")))
         elif name == "plainTriplets":
@@ -836,6 +840,8 @@ def build(book, instrument, number, readers, size, bowings) -> ET.Element:
         offset -= bar.continued
         measure = el(music, "measure", number=index + offset,
                      **({"implicit": "yes"} if bar.pickup or bar.continued else {}))
+        if bar.start:
+            el(measure, "print", **{f"new_{bar.start}": "yes"})
         if index == 0 or bar.key is not None or bar.time:
             attributes = el(measure, "attributes")
             if index == 0:

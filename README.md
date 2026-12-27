@@ -17,16 +17,17 @@
 | Kreutzer 练习曲 42 首（小提琴版、中提琴版） | [小提琴册](books/kreutzer-etudes/violin.ly) · [中提琴册](books/kreutzer-etudes/viola.ly) · [MuseScore 稿](books/kreutzer-etudes/musescore/) | [编辑说明](books/kreutzer-etudes/README.md) · [待确认的疑似误印](books/kreutzer-etudes/REVIEW.md) |
 | Bach 大提琴组曲（中提琴版） | [LilyPond 合册](books/bach-cello-suites/viola.ly) · [MuseScore 稿](books/bach-cello-suites/musescore/) | [编辑说明](books/bach-cello-suites/README.md) · [待确认的疑似误印](books/bach-cello-suites/REVIEW.md) |
 | Paganini 随想曲 24 首（中提琴版） | [LilyPond 合册](books/paganini-caprices/viola.ly) · [MuseScore 稿](books/paganini-caprices/musescore/) | [编辑说明](books/paganini-caprices/README.md) · [待确认的疑似误印](books/paganini-caprices/REVIEW.md) |
+| Vamos 双音组合练习（据样章推导） | [生成规则](books/vamos-double-stops/generate.py) · [LilyPond 合册](books/vamos-double-stops/viola.ly) · [MuseScore 稿](books/vamos-double-stops/musescore/) | [推导依据与未收录内容](books/vamos-double-stops/README.md) |
 | Galamian 音阶书 | [全书入口](books/galamian-scales-book/galamian-scales.lytex) | [三册参考谱](books/galamian-scales-book/source/) · [分章构建说明](books/galamian-scales-book/README.md) |
 
 ## PDF 发布
 
-每次推送分支或标签都会触发 GitHub Actions，也可手动运行。CI 并行执行回归测试、162 份独奏 MuseScore 稿的逐音核对，以及三组谱册的编译。全部通过后，在 [Releases](https://github.com/wang1zhen/scores/releases) 中创建一条正式发布，保留此前版本。标签使用 UTC 时间、提交短哈希和工作流运行编号。
+每次推送分支或标签都会触发 GitHub Actions，也可手动运行。CI 并行执行回归测试、184 份独奏 MuseScore 稿的逐音核对，以及三组谱册的编译。全部通过后，在 [Releases](https://github.com/wang1zhen/scores/releases) 中创建一条正式发布，保留此前版本。标签使用 UTC 时间、提交短哈希和工作流运行编号。
 
 [最新发布](https://github.com/wang1zhen/scores/releases/latest) 包含：
 
 - Galamian 音阶书合订本，以及小提琴、中提琴、大提琴三个分册
-- Kreutzer 练习曲小提琴版和中提琴版、Bach 组曲中提琴版、Paganini 随想曲中提琴版
+- Kreutzer 练习曲小提琴版和中提琴版、Bach 组曲中提琴版、Paganini 随想曲中提琴版、Vamos 双音组合练习中提琴版
 - Moto Perpetuo 中提琴版
 - 夜蝶和 Tooi Sora He 的总谱及小提琴、中提琴分谱
 
@@ -65,13 +66,14 @@
 | Rodolphe Kreutzer | 42 Etudes for Violin Solo | 克莱采尔练习曲 42 首 | 中提琴版 |
 | Johann Sebastian Bach | Six Suites BWV 1007–1012 for Violoncello Solo | 巴赫六首无伴奏组曲 | 中提琴版 |
 | Niccolò Paganini | 24 Caprices for Violin Solo, Op. 1 | 帕格尼尼二十四首随想曲 | 中提琴版 |
+| Roland Vamos | Exercises for the Viola in Various Combinations of Double-Stops | 瓦莫斯中提琴双音组合练习 | 中提琴版 |
 
 ### 封面与内页
 
 - 上部约占三成，底色从淡奶黄渐变至白色。左上写 **Good Techniques in Music**，右上放金黄色粗体 **GTM**，作曲家姓名排在分界线上方。
 - 下部用金黄色底，英文书名用深色窄体大字，中文用较小的橄榄色字。右下放 [WTFPL 标志](books/shared/wtfpl.png) 和 WTFPL 字样。左侧竖条自上而下分为白、金黄、浅黄三段，用细线分隔。
 - 每册附简洁的可跳转目录，省略读图和点击操作说明。页眉页脚只保留必要的英文短标题和页码。
-- 修改共用模板后运行 `make kreutzer bach paganini`，检查四册封面、扉页（如有）、目录跳转和 PDF 标题。
+- 修改共用模板后运行 `make kreutzer bach paganini vamos`，检查五册封面、扉页（如有）、目录跳转和 PDF 标题。
 
 ## 环境与检查
 
@@ -84,7 +86,7 @@
 ```sh
 make doctor      # 查看核心工具版本
 make check       # 往返转换测试与教材全部章节检查
-make solo-check  # 从 162 份独奏 MuseScore 稿读回音符，与 LilyPond 源逐音核对
+make solo-check  # 从 184 份独奏 MuseScore 稿读回音符，与 LilyPond 源逐音核对
 ```
 
 自动检查不替代 PDF 排版、原曲和声、试听及弦乐可演奏性的人工审阅。

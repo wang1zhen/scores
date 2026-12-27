@@ -18,6 +18,7 @@ Sibelius（`.sib`）、MusicXML 等格式。可按曲目建立子目录。
 | Kreutzer 练习曲 42 首 中提琴 | [Kreutzer-42-etudes-viola.pdf](kreutzer/Kreutzer-42-etudes-viola.pdf) |
 | Bach 大提琴组曲 BWV 1007–1012 中提琴版 | [Bach-Cello-Suite-1007-1012-arr-viola.pdf](bach-cello-suites/Bach-Cello-Suite-1007-1012-arr-viola.pdf) |
 | Paganini 随想曲 24 首 中提琴版 | [Paganini-24-caprice-arr-viola.pdf](paganini-caprices/Paganini-24-caprice-arr-viola.pdf) |
+| Vamos 中提琴双音组合练习（出版社样章，14 页） | [BF99_Vamos_Exercises_for_Viola_sample.pdf](vamos/BF99_Vamos_Exercises_for_Viola_sample.pdf) |
 
 ## 保存约定
 
