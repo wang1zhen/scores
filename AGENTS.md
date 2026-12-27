@@ -2,12 +2,23 @@
 
 - Keep build products, temporary files and caches inside this repository's
   `build/` directories, never `/tmp`.
+- Follow [GTM 系列规范](README.md#gtm-系列规范) for new and existing solo
+  score books unless the user specifies another design. Preserve Galamian's
+  illustrated covers. Reuse `books/shared/cover-style.tex` and its
+  `\ViolaEdition` macro for viola arrangements, with “(arranged for Viola)”
+  and “中提琴版”. Update the README title table when adding or renaming
+  editions. Rebuild and inspect all affected books after shared changes.
 - In every current and future score book, use LilyPond staff size **20** for
   both standard and dense music examples and **18** for bowing and rhythm
   examples. Apply the same sizes to front matter, volumes, chapters and
   standalone editions. Resolve sizes from a shared setting. If music does
   not fit, adjust spacing, system breaks or page turns without scaling it
   down. Check the combined book and individual volumes after reflow.
+- In the Kreutzer, Bach and Paganini books, edit only `ly/**/*.ily` or
+  `book.json`, then run the matching `make kreutzer-musescore`,
+  `bach-musescore` or `paganini-musescore` and commit the updated scores with
+  `musescore/sources.json`. Add `ALL=1` after changing the exporter. Never
+  edit `sources.json` by hand to silence a failing test.
 - Apply the same staff sizes to `studies/moto-perpetuo/`. Keep its LilyPond,
   MuseScore and MusicXML editions aligned at page turns. Check all three
   renders after changing spacing, including a fresh MusicXML import.

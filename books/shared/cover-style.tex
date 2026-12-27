@@ -1,0 +1,59 @@
+% A4 covers for solo studies. Galamian retains its own illustrated covers.
+% Use the same wording on the cover, inner title page and in PDF metadata.
+\newcommand{\ViolaEdition}{%
+  \def\Arrangement{(arranged for Viola)}%
+  \def\ChineseEdition{中提琴版}}
+\definecolor{SeriesGold}{HTML}{FFDF50}
+\definecolor{SeriesInk}{HTML}{152331}
+\definecolor{SeriesOlive}{HTML}{70601F}
+\definecolor{SeriesCream}{HTML}{FAF3BB}
+\IfFontExistsTF{Impact}
+  {\newfontfamily\SeriesFace{Impact}}
+  {\newcommand{\SeriesFace}{\sffamily\bfseries}}
+\newfontfamily\WorkFace{texgyreheroscn-regular.otf}[FakeStretch=.84]
+\newcommand{\BookCover}[1]{%
+  \begingroup
+  \thispagestyle{empty}%
+  \ifnum#1=1
+    \colorlet{CoverInk}{SeriesInk}\colorlet{CoverPaper}{SeriesGold}
+    \colorlet{CoverBand}{SeriesCream}\colorlet{SeriesText}{SeriesGold}
+    \colorlet{Translation}{SeriesOlive}
+  \else
+    \colorlet{CoverInk}{black}\colorlet{CoverPaper}{white}
+    \colorlet{CoverBand}{black!6}\colorlet{SeriesText}{black!56}
+    \colorlet{Translation}{black!74}
+  \fi
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},
+      x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt,text=CoverInk,anchor=base west}]
+    \shade[left color=CoverBand,right color=white] (0,0) rectangle (210,92);
+    \fill[CoverPaper] (0,92) rectangle (210,297);
+    \fill[white] (0,0) rectangle (16,92);
+    \fill[CoverBand!65!CoverPaper] (0,133) rectangle (16,297);
+    \draw[SeriesText,line width=.75pt] (16,0) -- (16,92);
+    \draw[white,line width=.75pt] (0,133) -- (16,133);
+    \draw[white,line width=.75pt] (16,92) -- (16,297);
+    \draw[white,line width=.75pt] (0,92) -- (210,92);
+    \ifnum#1=0 \draw[black!35,line width=.45pt] (16,92) -- (210,92);\fi
+    \node[font=\WorkFace\fontsize{20}{22}\selectfont,text=Translation]
+      at (25.5,14.5) {Good Techniques in Music};
+    \node[anchor=north east,font=\SeriesFace,text=SeriesText] at (198,8.5)
+      {\resizebox{60mm}{26mm}{GTM}};
+    \node[font=\WorkFace\fontsize{31}{33}\selectfont] at (25.5,83.5) {\BookComposer};
+    \node[anchor=north west,align=left,font=\WorkFace\fontsize{70}{75}\selectfont]
+      (work) at (24.5,101) {\EnglishBookTitle};
+    \ifx\Arrangement\empty
+      \coordinate (belowTitle) at (work.south west);
+    \else
+      \node[anchor=north west,font=\WorkFace\fontsize{36}{40}\selectfont]
+        (arr) at ([xshift=1mm,yshift=-6mm]work.south west) {\Arrangement};
+      \coordinate (belowTitle) at ([xshift=-1mm]arr.south west);
+    \fi
+    \node[anchor=north west,font=\sffamily\fontsize{28}{32}\selectfont,text=Translation]
+      (translation) at ([xshift=1mm,yshift=-10mm]belowTitle) {\ChineseBookTitle};
+    \node[anchor=north west,font=\sffamily\fontsize{23}{26}\selectfont,text=Translation]
+      at ([yshift=-5mm]translation.south west) {\ChineseEdition};
+    \node[anchor=east] at (188,274) {\includegraphics[width=14mm]{../../../books/shared/wtfpl.png}%
+      \hspace{1.4mm}\raisebox{2.1mm}{\rmfamily\bfseries\fontsize{24}{26}\selectfont WTFPL}};
+  \end{tikzpicture}%
+  \par\clearpage
+  \endgroup}

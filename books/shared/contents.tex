@@ -1,0 +1,16 @@
+\input{../../../books/shared/solo-front.tex}
+\input{titles.tex}
+\newcommand{\Suite}[2]{\par\medskip{\large\bfseries #1}\hfill{\small #2}\par\smallskip}
+\newcommand{\LineEntry}[3]{%
+  \par\noindent\hyperlink{body.#3}{\makebox[\linewidth][s]{%
+    \makebox[9mm][l]{\bfseries #1}#2\hfill #3}}\par}
+\begin{document}
+\pagenumbering{gobble}
+\BookCover{1}
+\FrontPages
+\setlength\parindent{0pt}
+\pdfbookmark[0]{目录}{toc}
+\ContentsPage
+\input{contents.tex}
+\BookMusic{\ScoreName}
+\end{document}
