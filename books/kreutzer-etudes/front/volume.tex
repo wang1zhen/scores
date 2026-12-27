@@ -1,0 +1,42 @@
+\input{../../../books/shared/solo-front.tex}
+\newcommand{\Edition}[2]{\ifalto #2\else #1\fi}
+\newcommand{\BookComposer}{Rodolphe Kreutzer}
+\newcommand{\ChineseBookTitle}{克莱采尔\Edition{小提琴}{}练习曲 42 首}
+\newcommand{\EnglishBookTitle}{42 Etudes\\for Violin Solo}
+\ifalto
+  \ViolaEdition
+\else
+  \let\Arrangement\empty
+  \newcommand{\ChineseEdition}{\hspace{-.5em}（随想曲）}
+\fi
+\hypersetup{pdfauthor={Rodolphe Kreutzer},pdftitle={42 Etudes for Violin Solo\ifalto\space\Arrangement\fi}}
+\newcommand{\Tip}[2]{\par\bigskip\noindent{\sffamily\bfseries 第 #1 首\quad #2}\enspace\ignorespaces}
+\newcommand{\Ex}[1]{\par\medskip\centerline{\includegraphics{music-#1.cropped.pdf}}\medskip}
+
+\newcommand{\ExPair}[2]{\par\smallskip\noindent\hfill\includegraphics{music-#1.cropped.pdf}\hfill\includegraphics{music-#2.cropped.pdf}\hfill\null\par}
+\newcommand{\Sub}[1]{\par\smallskip\noindent{\sffamily\bfseries\small #1}\par\nobreak}
+\newcommand{\Entry}[2]{\noindent\hyperlink{body.#2}{\makebox[\linewidth][s]{%
+\makebox[7mm][l]{\sffamily\bfseries #1}\hfill
+\raisebox{-.5\height}[11mm][10mm]{\includegraphics{music-index#1.cropped.pdf}}\hfill
+\makebox[7mm][r]{\bfseries #2}}}\par\nointerlineskip}
+\begin{document}
+\pagenumbering{gobble}
+\BookCover{1}
+\BookCover{0}
+\FrontPages
+\setlength\parindent{2em}
+\fontsize{12}{20}\selectfont
+\pdfbookmark[0]{前言}{intro}
+\Title{前　言}
+\input{../../../books/kreutzer-etudes/front/preface.tex}
+\clearpage
+\setlength\parindent{0pt}
+\fontsize{11}{18}\selectfont
+\pdfbookmark[0]{练习提示}{tips}
+\Title{练习提示}
+\input{tips.tex}
+\clearpage
+\pdfbookmark[0]{目录}{toc}
+\input{contents.tex}
+\BookMusic{练习曲}
+\end{document}
