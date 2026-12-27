@@ -7,14 +7,14 @@
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lcccl}
 \toprule
-指型 & 低音弦 & 高音弦 & 保留指 & 第一把位（G、D 弦）\\\midrule
-I & 1–3 & 2–4 & 1、2 & A–C／F–A，六度\\
-II & 1–2 & 3–4 & 1、3 & A–B／G–A，七度\\
-III & 2–3 & 1–4 & 1、2 & B–C／E–A，四度到六度\\
-IV & 3–4 & 1–2 & 1、3 & C–D／E–F，三度\\
-V & 1–4 & 2–3 & 1、2 & A–D／F–G，六度到四度\\
-VI & 2–4 & 1–3 & 1、2 & B–D／E–G，四度\\
-VII & 1–2 & 3–4（伸张） & 1、3 & A–B／A–B，指法八度\\\bottomrule
+指型 & 低音弦 & 高音弦 & 保留指 & \ifviolin 第一把位（D、A 弦）\else 第一把位（G、D 弦）\fi\\\midrule
+I & 1–3 & 2–4 & 1、2 & \ifviolin E–G／C–E\else A–C／F–A\fi，六度\\
+II & 1–2 & 3–4 & 1、3 & \ifviolin E–F／D–E\else A–B／G–A\fi，七度\\
+III & 2–3 & 1–4 & 1、2 & \ifviolin F–G／B–E\else B–C／E–A\fi，四度到六度\\
+IV & 3–4 & 1–2 & 1、3 & \ifviolin G–A／B–C\else C–D／E–F\fi，三度\\
+V & 1–4 & 2–3 & 1、2 & \ifviolin E–A／C–D\else A–D／F–G\fi，六度到四度\\
+VI & 2–4 & 1–3 & 1、2 & \ifviolin F–A／B–D\else B–D／E–G\fi，四度\\
+VII & 1–2 & 3–4（伸张） & 1、3 & \ifviolin E–F／E–F\else A–B／A–B\fi，指法八度\\\bottomrule
 \end{tabular}
 \end{center}
 

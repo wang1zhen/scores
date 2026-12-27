@@ -1,7 +1,8 @@
-"""Write ly/viola/*.ily, viola.ly and book.json from the rules of the seven finger patterns.
+"""Write ly/, viola.ly, violin.ly and book.json from the rules of the seven finger patterns.
 
 Seven patterns x three string pairs x seven positions. Everything stays in one position
 and uses natural notes only, so a string, a position and a finger decide each note.
+The violin edition follows the same rules on the strings a fifth higher, also in natural notes.
 """
 from pathlib import Path
 import json
@@ -14,10 +15,10 @@ ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII")
 PATTERNS = [((1, 3), (2, 4), "12"), ((1, 2), (3, 4), "13"), ((2, 3), (1, 4), "12"), ((3, 4), (1, 2), "13"),
             ((1, 4), (2, 3), "12"), ((2, 4), (1, 3), "12"), ((1, 2), (3, 4), "1234")]
 STRETCH = (0, 0, 0, 0, 0, 0, 1)
-OPEN = {"C": -7, "G": -3, "D": 1, "A": 5}  # open strings in staff steps from middle C
-PAIRS = ("GD", "CG", "DA")  # printed order
+OPEN = {"C": -7, "G": -3, "D": 1, "A": 5, "E": 9}  # open strings in staff steps from middle C
+PAIRS = {"viola": ("GD", "CG", "DA"), "violin": ("DA", "GD", "AE")}  # printed order
 PLACES = ("1st", "2nd", "3rd", "4th", "5th", "6th", "7th")
-TREBLE = 12  # treble clef from the position whose top note reaches a''
+TREBLE = 12  # viola: treble clef from the position whose top note reaches a''
 
 
 def name(step):
@@ -84,21 +85,25 @@ def position(pattern, pair, number, clef):
     return bars
 
 
-def write(path, number, comment, bars):
+def write(instrument, number, comment, bars):
+    clef = "alto" if instrument == "viola" else "treble"
     voices = []
     for voice, suffix in enumerate(("", "-lower")):
-        lines = [f'"viola-{number}{suffix}" = \\absolute {{',
-                 r"  \clef alto \key c \major \numericTimeSignature \time 4/4" if not voice else r"  \key c \major \time 4/4",
+        lines = [f'"{instrument}-{number}{suffix}" = \\absolute {{',
+                 rf"  \clef {clef} \key c \major \numericTimeSignature \time 4/4" if not voice
+                 else r"  \key c \major \time 4/4",
                  r"  \voiceOne" if not voice else r"  \voiceTwo"]
         if bars[0][2] == r'\bar ":..:"':
             lines.append(r'  \bar ".|:"')
         lines += [f"  {bar[voice]} {bar[2]} % {i}" for i, bar in enumerate(bars, 1)]
         voices.append("\n".join(lines) + "\n}\n")
+    path = HERE / "ly" / instrument / f"{number}.ily"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f'\\version "2.24.4"\n\n% {comment}\n% Written by generate.py; edit the rules there.\n\n' + "\n".join(voices))
 
 
-def exercise(pattern, pair):
-    bars, clef = [], "alto"
+def exercise(instrument, pattern, pair):
+    bars, clef = [], "alto" if instrument == "viola" else "treble"
     for number in range(7):
         treble = OPEN[pair[1]] + PATTERNS[pattern][1][1] + STRETCH[pattern] + number >= TREBLE
         changed = "treble" if treble and clef == "alto" else None
@@ -113,11 +118,11 @@ def exercise(pattern, pair):
     return bars
 
 
-def index():
+def index(instrument):
     """First-position double stops of every pattern on each pair of strings."""
     bars = []
     for pattern, (low, high, _) in enumerate(PATTERNS):
-        for place, pair in enumerate(PAIRS):
+        for place, pair in enumerate(PAIRS[instrument]):
             a, b = (name(OPEN[pair[0]] + f) for f in low)
             c, d = (name(OPEN[pair[1]] + f + STRETCH[pattern]) for f in high)
             label = f"{ROMAN[pattern]} · {pair[0]} and {pair[1]}" if place == 0 else f"{pair[0]} and {pair[1]}"
@@ -126,36 +131,43 @@ def index():
     return bars
 
 
-def main():
-    folder = HERE / "ly/viola"
+def edition(instrument):
+    """Write one instrument's music and volume; return its book.json entries."""
     scores, music = {}, []
     for pattern, roman in enumerate(ROMAN):
-        for place, pair in enumerate(PAIRS):
+        for place, pair in enumerate(PAIRS[instrument]):
             number, strings = f"{pattern + 1}{place + 1}", f"{pair[0]} and {pair[1]} Strings"
-            write(folder / f"{number}.ily", number, f"Pattern {roman}, {strings}", exercise(pattern, pair))
-            scores[number] = {"title": f"Vamos Pattern {roman} · {strings}",
-                              "file": f"pattern-{pattern + 1}/{place + 1}-{pair.lower()}"}
+            write(instrument, number, f"Pattern {roman}, {strings}", exercise(instrument, pattern, pair))
+            scores[f"{instrument}-{number}"] = {"title": f"Vamos Pattern {roman} · {strings}",
+                                                "file": f"pattern-{pattern + 1}/{place + 1}-{pair.lower()}"}
             keep = sorted({PATTERNS[pattern][0][0], PATTERNS[pattern][1][0]})
             music.append((number, f"Pattern {roman}", f"{strings} · Keep fingers {keep[0]} and {keep[1]} down"))
-    write(folder / "81.ily", "81", "Index of the basic patterns, first position", index())
-    scores["81"] = {"title": "Vamos · Index of Basic Patterns", "file": "index-of-basic-patterns"}
+    write(instrument, "81", "Index of the basic patterns, first position", index(instrument))
+    scores[f"{instrument}-81"] = {"title": f"Vamos · Index of Basic Patterns", "file": "index-of-basic-patterns"}
     music.append(("81", "Index of Basic Patterns", "First Position"))
 
-    book = {"build": "vamos", "composer": "Roland Vamos", "editors": {"viola": "据样章推导重排"}, "scores": scores}
-    (HERE / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n")
-    includes = "\n".join(f'\\include "ly/viola/{n}.ily"' for n, *_ in music)
-    body = "\n".join(rf'''
+    includes = "\n".join(f'\\include "ly/{instrument}/{n}.ily"' for n, *_ in music)
+    body = "\n".join(rf"""
 \score {{
-  \new Staff << \new Voice \"viola-{n}" \new Voice \"viola-{n}-lower" >>
+  \new Staff << \new Voice \"{instrument}-{n}" \new Voice \"{instrument}-{n}-lower" >>
   \header {{ number = "{title}" movement = "{subtitle}"{' breakbefore = ##t' if i else ''} }}
-}}''' for i, (n, title, subtitle) in enumerate(music))
-    (HERE / "viola.ly").write_text(rf'''\version "2.24.4"
+}}""" for i, (n, title, subtitle) in enumerate(music))
+    extra = "" if instrument == "viola" else f'\\include "layout-{instrument}.ily"\n'
+    (HERE / f"{instrument}.ly").write_text(rf"""\version "2.24.4"
 \include "../shared/solo.ily"
 \include "layout.ily"
-
+{extra}
 {includes}
 {body}
-''')
+""")
+    return scores
+
+
+def main():
+    book = {"build": "vamos", "composer": "Roland Vamos",
+            "editors": {"viola": "据样章推导重排", "violin": "据样页推导重排"},
+            "scores": {key: entry for instrument in PAIRS for key, entry in edition(instrument).items()}}
+    (HERE / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":

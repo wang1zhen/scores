@@ -2,11 +2,18 @@
 \newcommand{\BookComposer}{Roland Vamos}
 % Each line of the cover title is a group of its own.
 \newcommand{\TitleSize}{\fontsize{50}{57}\selectfont}
-\newcommand{\EnglishBookTitle}{\TitleSize Exercises for the Viola\\\TitleSize in Various Combinations\\\TitleSize of Double-Stops}
-\newcommand{\ChineseBookTitle}{瓦莫斯中提琴双音组合练习}
+\ifviolin
+  \newcommand{\Instrument}{Violin}
+  \newcommand{\ChineseBookTitle}{瓦莫斯小提琴双音组合练习}
+  \newcommand{\ChineseEdition}{}
+\else
+  \newcommand{\Instrument}{Viola}
+  \newcommand{\ChineseBookTitle}{瓦莫斯中提琴双音组合练习}
+  \newcommand{\ChineseEdition}{中提琴版}
+\fi
+\newcommand{\EnglishBookTitle}{\TitleSize Exercises for the \Instrument\\\TitleSize in Various Combinations\\\TitleSize of Double-Stops}
 \let\Arrangement\empty
-\newcommand{\ChineseEdition}{中提琴版}
-\hypersetup{pdfauthor={Roland Vamos},pdftitle={Exercises for the Viola in Various Combinations of Double-Stops}}
+\hypersetup{pdfauthor={Roland Vamos},pdftitle={Exercises for the \Instrument\space in Various Combinations of Double-Stops}}
 \newcommand{\Pattern}[2]{\par\medskip{\large\bfseries #1}\hfill{\small #2}\par\smallskip}
 \newcommand{\LineEntry}[2]{\par\noindent\hyperlink{body.#2}{\makebox[\linewidth][s]{#1\hfill #2}}\par}
 \begin{document}

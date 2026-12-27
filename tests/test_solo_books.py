@@ -31,7 +31,7 @@ class SoloBooks(unittest.TestCase):
                     for f in files:
                         for name, voices in blocks(f).items():
                             suffix = "-bowings" if name.endswith("-bowings") else ""
-                            path = base / (book.score(f.stem)[1] + suffix + ".mscz")
+                            path = base / (book.score(instrument, f.stem)[1] + suffix + ".mscz")
                             with ZipFile(path) as z:
                                 root = ET.fromstring(z.read(next(n for n in z.namelist() if n.endswith(".mscx"))))
                                 self.assertEqual(len(root.findall("Score/Staff/Measure")), len(voices[0].bars), name)
@@ -65,6 +65,31 @@ class SoloBooks(unittest.TestCase):
                 self.assertEqual(len(upper.bars), 7 * 24)
                 run = upper.bars[24 * (position - 1) + 21].notes  # the four notes in rising order of fingers
                 self.assertEqual(tuple(n.pitch for n in run[:4]), pitches)
+
+    def test_vamos_violin(self):
+        """The violin edition is the viola edition four staff steps higher in natural notes, mark for mark."""
+        folder = ROOT / "books/vamos-double-stops/ly"
+        sources = sorted((folder / "viola").glob("*.ily"))
+        self.assertEqual(len(sources), 22)
+        for source in sources:
+            with self.subTest(number=source.stem):
+                viola, violin = (blocks(folder / i / source.name)[f"{i}-{source.stem}"] for i in ("viola", "violin"))
+                self.assertEqual(violin[0].bars[0].key, 0)
+                for low, high in zip(viola, violin, strict=True):
+                    pairs = [(a, b) for one, two in zip(low.bars, high.bars, strict=True)
+                             for a, b in zip(one.notes, two.notes, strict=True)]
+                    for a, b in pairs:
+                        self.assertEqual(a.silent, b.silent)
+                        if not a.silent:
+                            steps = [["cdefgab".index(h.step) + 7 * h.octave for h in n.heads] for n in (a, b)]
+                            self.assertEqual([x + 4 for x in steps[0]], steps[1])
+                            self.assertEqual({h.alter for h in b.heads}, {0})
+                        self.assertEqual((a.at, a.length, a.ratio, a.marks), (b.at, b.length, b.ratio, b.marks))
+
+        # Pattern I in the first two positions, as printed on page 5 of the violin book.
+        upper = blocks(folder / "violin/11.ily")["violin-11"][0]
+        for bar, pitches in ((21, (64, 67, 72, 76)), (45, (65, 69, 74, 77))):
+            self.assertEqual(tuple(n.pitch for n in upper.bars[bar].notes[:4]), pitches)
 
     def test_engraving_regressions(self):
         def bars(folder, score):

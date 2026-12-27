@@ -19,9 +19,9 @@
   `bach-musescore` or `paganini-musescore` and commit the updated scores with
   `musescore/sources.json`. Add `ALL=1` after changing the exporter. Never
   edit `sources.json` by hand to silence a failing test.
-- In the Vamos book, edit only `generate.py` and its hand-written `layout.ily`,
+- In the Vamos book, edit only `generate.py` and its hand-written `layout*.ily`,
   `front/` and `build.py`, then run `make vamos vamos-musescore`. The `.ily`
-  scores, `viola.ly` and `book.json` are generated.
+  scores, `viola.ly`, `violin.ly` and `book.json` are generated.
 - Apply the same staff sizes to `studies/moto-perpetuo/`. Keep its LilyPond,
   MuseScore and MusicXML editions aligned at page turns. Check all three
   renders after changing spacing, including a fresh MusicXML import.

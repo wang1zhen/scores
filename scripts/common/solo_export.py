@@ -76,15 +76,16 @@ class Book:
         for key, value in json.loads((self.path / "book.json").read_text()).items():
             setattr(self, key, value)
 
-    def score(self, number):
-        """Title and output name of one piece."""
-        entry = getattr(self, "scores", {}).get(number)
+    def score(self, instrument, number):
+        """Title and output name of one piece; an entry may be for one instrument only."""
+        scores = getattr(self, "scores", {})
+        entry = scores.get(f"{instrument}-{number}") or scores.get(number)
         return (entry["title"], entry["file"]) if entry else (self.title.format(int(number)), number)
 
     def target(self, name):
         """Path below musescore/ of an exported score such as viola-08-bowings."""
         instrument, number, *rest = name.split("-")
-        return f"{instrument}/{self.score(number)[1]}{'-bowings' if rest else ''}.mscz"
+        return f"{instrument}/{self.score(instrument, number)[1]}{'-bowings' if rest else ''}.mscz"
 
     @property
     def manifest(self):
@@ -96,7 +97,7 @@ class Book:
     def state(self, name):
         """Digests of everything a score is made from, apart from the exporter, and of the score."""
         instrument, number, *rest = name.split("-")
-        settings = [self.score(number)[0], self.composer, self.editors[instrument],
+        settings = [self.score(instrument, number)[0], self.composer, self.editors[instrument],
                     SIZES["pattern" if rest else "standard"],
                     getattr(self, "measure_spacing", {}).get(instrument, {}).get(number)]
         source = (self.path / "ly" / instrument / f"{number}.ily").read_bytes()
@@ -795,7 +796,7 @@ class Writer:
 def build(book, instrument, number, readers, size, bowings) -> ET.Element:
     label, sound, program = INSTRUMENTS[instrument]
     score = ET.Element("score-partwise", version="4.0")
-    title = book.score(number)[0] + (" · Bowings" if bowings else "")
+    title = book.score(instrument, number)[0] + (" · Bowings" if bowings else "")
     el(el(score, "work"), "work-title", title)
     info = el(score, "identification")
     el(info, "creator", book.composer, type="composer")

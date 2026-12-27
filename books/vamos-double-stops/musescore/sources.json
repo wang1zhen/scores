@@ -86,5 +86,93 @@
  "viola/pattern-7/3-da.mscz": {
   "score": "93f2f382a775079f273ddd0c33f7550de7a6d41d256984ee4aa78712a84064c0",
   "source": "b8797ec7f96e387f07e78180b33695b69cba458a710ae2ebf08a430bf30ce3d1"
+ },
+ "violin/index-of-basic-patterns.mscz": {
+  "score": "0ea8b85b96a2177b2b3778ea72b92f763518cbee500cf76b8d12ee9f0160eca6",
+  "source": "09ea9f32c3ffd4208081ca7fd94637eeea6a573cdb1f2ec87560815ebdf77f08"
+ },
+ "violin/pattern-1/1-da.mscz": {
+  "score": "88d2736f28cfad9b92f1d03c07c24d2c31f77cb9e4c99286e44045355c7082d6",
+  "source": "10a07523958a7ca85659b11b786c4f882b94567f54e897503db2ae4ea37152f8"
+ },
+ "violin/pattern-1/2-gd.mscz": {
+  "score": "d1c9f1b03b2401a08ea31fe1b191086de226de29a9141c506896dd4953e89f24",
+  "source": "1b351ed5f7e73d869f99e82784858797d179fc60d3b733652edbbdf7d3f30fc0"
+ },
+ "violin/pattern-1/3-ae.mscz": {
+  "score": "d4e3b6e3477f42405026f0d145258a84003b18641687cef95b15dee89f58cdb6",
+  "source": "96c2da30714ee513590a9270c733546d6578de85e082013f279a46870bedf610"
+ },
+ "violin/pattern-2/1-da.mscz": {
+  "score": "e0d33ba2f125f72996c58ff0d4a7feb020b516fbd8e7d37e2573c85edddfa40d",
+  "source": "99e3165d45f76fe9979726be3791d54f282b2a865f861fb8fcfc6700bd441287"
+ },
+ "violin/pattern-2/2-gd.mscz": {
+  "score": "1bbf42f23334b69c20297ec06e3e100596bdf922bc9a0945e7a8d7c4ee858df5",
+  "source": "4951d6557039c6307b8d08abf309af383dbca4dbbb6e5772704b6647b96e5464"
+ },
+ "violin/pattern-2/3-ae.mscz": {
+  "score": "5dc8d6170446a2a3ce2a9eac8a9baae515523d940eb1404e5e2fdaf60e789f8e",
+  "source": "00e78431e01b25b7c08f6103c0f9d3727482155113b2c08645cbfcc8033063a5"
+ },
+ "violin/pattern-3/1-da.mscz": {
+  "score": "9f7e933b4efb00ae207b11ba847ae7cf3122f0cf63c07e9be31d9ec85385192c",
+  "source": "73f573b453ac782c6954a118478b18a973b1c7789f9107d4529e3b647f2a4704"
+ },
+ "violin/pattern-3/2-gd.mscz": {
+  "score": "a685fddd6a221af2eb8c0612773c2d27c724e1bf284851fb16991b5b4950c139",
+  "source": "c19b2666cdc23e8c3f97da635bfb4d0701fa3ba1e3f47b47bb688631d81b0b1d"
+ },
+ "violin/pattern-3/3-ae.mscz": {
+  "score": "93d9384166beecbe8330f6ad5fa37f4d07ed4d5c22ffe0167e5e560ba7ef8821",
+  "source": "45bb450baab1c40fe281f85ad0ecffbddb3a1a8f1cb4a2b1a8468ed70a72c998"
+ },
+ "violin/pattern-4/1-da.mscz": {
+  "score": "2da13debc8c1e2ed083e49d84e7e2917b3c6206ab681de37e1b3306de6577e48",
+  "source": "b7df9cf9b07f2054f2220b43a30262d17bb704db8ae10fdaabe77cd2f99bc2e8"
+ },
+ "violin/pattern-4/2-gd.mscz": {
+  "score": "6ea39235438b890b58a0f465e6dbdffb706801c08334a9c40a34a7495dcabfc2",
+  "source": "6e27beff47a8e0b61db1499ce37195caa6c4e85916014a21f3eb8abfce089953"
+ },
+ "violin/pattern-4/3-ae.mscz": {
+  "score": "f0f566803a9f382f07b29f32804a87c6aa947d56378d5ae150ff49b2c149b52f",
+  "source": "7efc415646cd3897259da45ced47fe1b1164fbd26babbbd82d7499ae1ec59323"
+ },
+ "violin/pattern-5/1-da.mscz": {
+  "score": "7d057aa4ea85d771cf6d15538bca0598200fcd7b134f1a0d39c137e8b58afef3",
+  "source": "07ef57cf1bc921f86f974300face4a545560c2d01ad55805cd2a66b21c34e399"
+ },
+ "violin/pattern-5/2-gd.mscz": {
+  "score": "b180a147b9b70bf38d57a8184115bf1a0dad5049b0bb935bab931ab9abd9948b",
+  "source": "2987ab51d4ff2b8733e2395c6c19a13c64c29966b176244adc4d21bcce118bc7"
+ },
+ "violin/pattern-5/3-ae.mscz": {
+  "score": "7743179455c1fa1f1c5862bbacefc4657736a98a3fb61ee1ec3522aecfc4d5ef",
+  "source": "4138d2641dc010178f59d3ed2972fc87eb4edf6711bc61f0984aea5cbb6ec221"
+ },
+ "violin/pattern-6/1-da.mscz": {
+  "score": "35e4b78d6f29de32e208e451f9e5b5c35a8796d2044c58382c0472f1e17c1cd2",
+  "source": "bc9e145b236bbdcad174e484f79e7c198ebe8a02981a043a012a4ac9ced6d235"
+ },
+ "violin/pattern-6/2-gd.mscz": {
+  "score": "0143a932c5ea9d1ae31693a674af8a334bc705fa5395fb6aeefb6db89e49462c",
+  "source": "c1d11906ea2efc43ba9802cfe446f7bc1cd57223ab739787dd0cc5e46b6e5589"
+ },
+ "violin/pattern-6/3-ae.mscz": {
+  "score": "6377de0afb4a1d494c42e468e37067909c2400595814d1d7938f2c0c14b78aa7",
+  "source": "9d6b2d44ad3bcf14499f9d9997fd5184bc85e72357e199eb965fe42a11af18eb"
+ },
+ "violin/pattern-7/1-da.mscz": {
+  "score": "3e7837dfe3e9cb88ca0a3edf017e5b7461b0f5db50824154d74d4e866ba35c40",
+  "source": "8fcb2fa76f6fb987ea17bf4a187894453950008394061dfcfeef10097f44fcde"
+ },
+ "violin/pattern-7/2-gd.mscz": {
+  "score": "2e9ab50854b05de1aa33eb65ec4ebda483853da6a996b074e357ab13c03accc0",
+  "source": "424c2299cce1370e89d909f59bbc2cd3a3a31ec05366cc511bcfca4d52c36da3"
+ },
+ "violin/pattern-7/3-ae.mscz": {
+  "score": "27263acb720799c20ac3ae8613d71464b59864f14159ea972027594460c7ca8a",
+  "source": "8d50337f1484aed185f203f8d71158d3fefb7b4ceb2283c19a64292d7e054a57"
  }
 }
