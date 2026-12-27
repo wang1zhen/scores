@@ -42,7 +42,7 @@ SIGNS = {0: "natural", 1: "sharp", -1: "flat", 2: "double-sharp", -2: "flat-flat
 SHARPS, FLATS = "FCGDAEB", "BEADGCF"
 ARTICULATIONS = {"staccato": "staccato", "accent": "accent", "tenuto": "tenuto",
                  "staccatissimo": "staccatissimo", "marcato": "strong-accent", "espressivo": "soft-accent", "breathe": "breath-mark"}
-TECHNICAL = {"upbow": "up-bow", "downbow": "down-bow", "flageolet": "harmonic"}
+TECHNICAL = {"upbow": "up-bow", "downbow": "down-bow", "flageolet": "harmonic", "stopped": "stopped"}
 # MuseScore turns bow signs below the staff and writes them back under these names.
 TURNED = {"ornamentTrill": "trill-mark", "stringsUpBowTurned": "up-bow", "stringsDownBowTurned": "down-bow"}
 ORNAMENTS = {"prall": "inverted-mordent", "mordent": "mordent", "turn": "turn", "reverseturn": "inverted-turn"}
@@ -573,6 +573,7 @@ class Writer:
 
     def __init__(self, voice, title):
         self.voice, self.title, self.crowded = voice, title, False
+        self.open_slurs = 0
         self.spans, self.wave, self.slide, self.ottava = [], False, False, None
         self.size = 8
         self.end = None
@@ -655,8 +656,12 @@ class Writer:
                 el(node, "tied", type="let-ring")
             for name, _, side in note.marks:
                 if name in ("(", ")", r"\=1(", r"\=1)", r"\=2(", r"\=2)"):
+                    # A slur the lower voice ends but did not start comes from the upper voice.
+                    self.open_slurs += 1 if name[-1] == "(" else -1
+                    crossing = self.open_slurs < 0
+                    self.open_slurs = max(self.open_slurs, 0)
                     el(node, "slur", type="start" if name[-1] == "(" else "stop",
-                       number=4 + self.voice if "=2" in name else (2 if "=" in name else 1) + 2 * (self.voice - 1),
+                       number=1 if crossing else 4 + self.voice if "=2" in name else (2 if "=" in name else 1) + 2 * (self.voice - 1),
                        **({"placement": side} if side else {}))
             if self.slide:
                 el(node, "slide", type="stop", number=1)

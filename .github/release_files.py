@@ -16,6 +16,8 @@ FILES = {
         "Paganini-24-Caprices-Viola": "build/paganini/book/viola",
         "Vamos-Double-Stops-Violin": "build/vamos/book/violin",
         "Vamos-Double-Stops-Viola": "build/vamos/book/viola",
+        "Trott-Melodious-Double-Stops-Violin": "build/trott/book/violin",
+        "Trott-Melodious-Double-Stops-Viola": "build/trott/book/viola",
     },
     "arrangements": {
         "Moto-Perpetuo-Viola": "build/moto-perpetuo/moto-perpetuo",

@@ -1,0 +1,242 @@
+{
+ "build": "trott",
+ "composer": "Josephine Trott",
+ "editors": {
+  "violin": "据 G. Schirmer 版重排",
+  "viola": "据 G. Schirmer 小提琴版移低五度"
+ },
+ "scores": {
+  "101": {
+   "title": "Trott Book I · No. 1",
+   "file": "book-1/01"
+  },
+  "102": {
+   "title": "Trott Book I · No. 2",
+   "file": "book-1/02"
+  },
+  "103": {
+   "title": "Trott Book I · No. 3",
+   "file": "book-1/03"
+  },
+  "104": {
+   "title": "Trott Book I · No. 4",
+   "file": "book-1/04"
+  },
+  "105": {
+   "title": "Trott Book I · No. 5",
+   "file": "book-1/05"
+  },
+  "106": {
+   "title": "Trott Book I · No. 6",
+   "file": "book-1/06"
+  },
+  "107": {
+   "title": "Trott Book I · No. 7",
+   "file": "book-1/07"
+  },
+  "108": {
+   "title": "Trott Book I · No. 8",
+   "file": "book-1/08"
+  },
+  "109": {
+   "title": "Trott Book I · No. 9",
+   "file": "book-1/09"
+  },
+  "110": {
+   "title": "Trott Book I · No. 10",
+   "file": "book-1/10"
+  },
+  "111": {
+   "title": "Trott Book I · No. 11",
+   "file": "book-1/11"
+  },
+  "112": {
+   "title": "Trott Book I · No. 12",
+   "file": "book-1/12"
+  },
+  "113": {
+   "title": "Trott Book I · No. 13",
+   "file": "book-1/13"
+  },
+  "114": {
+   "title": "Trott Book I · No. 14",
+   "file": "book-1/14"
+  },
+  "115": {
+   "title": "Trott Book I · No. 15",
+   "file": "book-1/15"
+  },
+  "116": {
+   "title": "Trott Book I · No. 16",
+   "file": "book-1/16"
+  },
+  "117": {
+   "title": "Trott Book I · No. 17",
+   "file": "book-1/17"
+  },
+  "118": {
+   "title": "Trott Book I · No. 18",
+   "file": "book-1/18"
+  },
+  "119": {
+   "title": "Trott Book I · No. 19",
+   "file": "book-1/19"
+  },
+  "120": {
+   "title": "Trott Book I · No. 20",
+   "file": "book-1/20"
+  },
+  "121": {
+   "title": "Trott Book I · No. 21",
+   "file": "book-1/21"
+  },
+  "122": {
+   "title": "Trott Book I · No. 22",
+   "file": "book-1/22"
+  },
+  "123": {
+   "title": "Trott Book I · No. 23",
+   "file": "book-1/23"
+  },
+  "124": {
+   "title": "Trott Book I · No. 24",
+   "file": "book-1/24"
+  },
+  "125": {
+   "title": "Trott Book I · No. 25",
+   "file": "book-1/25"
+  },
+  "126": {
+   "title": "Trott Book I · No. 26",
+   "file": "book-1/26"
+  },
+  "127": {
+   "title": "Trott Book I · No. 27",
+   "file": "book-1/27"
+  },
+  "128": {
+   "title": "Trott Book I · No. 28",
+   "file": "book-1/28"
+  },
+  "129": {
+   "title": "Trott Book I · No. 29",
+   "file": "book-1/29"
+  },
+  "130": {
+   "title": "Trott Book I · No. 30",
+   "file": "book-1/30"
+  },
+  "201": {
+   "title": "Trott Book II · No. 1",
+   "file": "book-2/01"
+  },
+  "202": {
+   "title": "Trott Book II · No. 2",
+   "file": "book-2/02"
+  },
+  "203": {
+   "title": "Trott Book II · No. 3",
+   "file": "book-2/03"
+  },
+  "204": {
+   "title": "Trott Book II · No. 4",
+   "file": "book-2/04"
+  },
+  "205": {
+   "title": "Trott Book II · No. 5",
+   "file": "book-2/05"
+  },
+  "206": {
+   "title": "Trott Book II · No. 6",
+   "file": "book-2/06"
+  },
+  "207": {
+   "title": "Trott Book II · No. 7",
+   "file": "book-2/07"
+  },
+  "208": {
+   "title": "Trott Book II · No. 8",
+   "file": "book-2/08"
+  },
+  "209": {
+   "title": "Trott Book II · No. 9",
+   "file": "book-2/09"
+  },
+  "210": {
+   "title": "Trott Book II · No. 10",
+   "file": "book-2/10"
+  },
+  "211": {
+   "title": "Trott Book II · No. 11",
+   "file": "book-2/11"
+  },
+  "212": {
+   "title": "Trott Book II · No. 12",
+   "file": "book-2/12"
+  },
+  "213": {
+   "title": "Trott Book II · No. 13",
+   "file": "book-2/13"
+  },
+  "214": {
+   "title": "Trott Book II · No. 14",
+   "file": "book-2/14"
+  },
+  "215": {
+   "title": "Trott Book II · No. 15",
+   "file": "book-2/15"
+  },
+  "216": {
+   "title": "Trott Book II · No. 16",
+   "file": "book-2/16"
+  },
+  "217": {
+   "title": "Trott Book II · No. 17",
+   "file": "book-2/17"
+  },
+  "218": {
+   "title": "Trott Book II · No. 18",
+   "file": "book-2/18"
+  },
+  "219": {
+   "title": "Trott Book II · No. 19",
+   "file": "book-2/19"
+  },
+  "220": {
+   "title": "Trott Book II · No. 20",
+   "file": "book-2/20"
+  },
+  "221": {
+   "title": "Trott Book II · No. 21",
+   "file": "book-2/21"
+  },
+  "222": {
+   "title": "Trott Book II · No. 22",
+   "file": "book-2/22"
+  },
+  "223": {
+   "title": "Trott Book II · No. 23",
+   "file": "book-2/23"
+  },
+  "224": {
+   "title": "Trott Book II · No. 24",
+   "file": "book-2/24"
+  },
+  "225": {
+   "title": "Trott Book II · No. 25",
+   "file": "book-2/25"
+  },
+  "226": {
+   "title": "Trott Book II · No. 26",
+   "file": "book-2/26"
+  },
+  "227": {
+   "title": "Trott Book II · No. 27",
+   "file": "book-2/27"
+  },
+  "228": {
+   "title": "Trott Book II · No. 28",
+   "file": "book-2/28"
+  }
+ }
+}

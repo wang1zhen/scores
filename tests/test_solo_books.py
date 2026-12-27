@@ -15,6 +15,7 @@ class SoloBooks(unittest.TestCase):
             ("kreutzer-etudes", [f"{n:02}" for n in range(1, 43)]),
             ("paganini-caprices", [f"{n:02}" for n in range(1, 25)]),
             ("vamos-double-stops", [f"{p}{s}" for p in range(1, 8) for s in range(1, 4)] + ["81"]),
+            ("trott-double-stops", [f"1{n:02}" for n in range(1, 31)] + [f"2{n:02}" for n in range(1, 29)]),
         ):
             book = Book(ROOT / "books" / folder)
             for instrument in book.editors:
@@ -41,7 +42,7 @@ class SoloBooks(unittest.TestCase):
                                                        size * 25.4 / 72.27, places=2)
 
     def test_scores_match_sources(self):
-        for folder in ("bach-cello-suites", "kreutzer-etudes", "paganini-caprices", "vamos-double-stops"):
+        for folder in ("bach-cello-suites", "kreutzer-etudes", "paganini-caprices", "vamos-double-stops", "trott-double-stops"):
             book = Book(ROOT / "books" / folder)
             expected = {book.target(name): book.state(name) for i in book.editors
                         for f in sorted((book.path / "ly" / i).glob("*.ily")) for name in blocks(f)}
@@ -90,6 +91,37 @@ class SoloBooks(unittest.TestCase):
         upper = blocks(folder / "violin/11.ily")["violin-11"][0]
         for bar, pitches in ((21, (64, 67, 72, 76)), (45, (65, 69, 74, 77))):
             self.assertEqual(tuple(n.pitch for n in upper.bars[bar].notes[:4]), pitches)
+
+    def test_trott_viola(self):
+        """The viola edition is the violin edition a perfect fifth lower, mark for mark."""
+        folder = ROOT / "books/trott-double-stops/ly"
+        for source in sorted((folder / "violin").glob("*.ily")):
+            with self.subTest(number=source.stem):
+                violin, viola = (blocks(folder / i / source.name)[f"{i}-{source.stem}"] for i in ("violin", "viola"))
+                for high, low in zip(violin, viola, strict=True):
+                    for one, two in zip(high.bars, low.bars, strict=True):
+                        self.assertEqual((one.time, one.line), (two.time, two.line))
+                        self.assertEqual(None if one.key is None else one.key - 1, two.key)
+                        for a, b in zip(one.notes, two.notes, strict=True):
+                            self.assertEqual((a.at, a.length, a.marks), (b.at, b.length, b.marks))
+                            for x, y in zip(a.heads, b.heads, strict=True):
+                                self.assertEqual((x.fingers, x.diamond), (y.fingers, y.diamond))
+                                if not a.silent:
+                                    self.assertEqual(x.pitch - y.pitch, 7)
+                                    steps = ["cdefgab".index(h.step) + 7 * h.octave for h in (x, y)]
+                                    self.assertEqual(steps[0] - steps[1], 4)
+
+    def test_trott_readings(self):
+        """Bars the first automatic reading of the scan left out or misread (MIDI; a pickup counts as bar 1)."""
+        folder = ROOT / "books/trott-double-stops/ly/violin"
+        for number, bar, pitches in (
+            ("125", 25, [[64, 55], [72, 64]]), ("128", 6, [[79, 71], [74, 67], [71, 62]]),
+            ("201", 20, [[76, 72], [72, 66], [72, 64], [71, 62]]), ("209", 17, [[69], [68], [69]]),
+            ("224", 14, [[80, 71], [80, 76], [83, 76], [80, 71], [76, 71]]),
+        ):
+            with self.subTest(number=number):
+                notes = blocks(folder / f"{number}.ily")[f"violin-{number}"][0].bars[bar - 1].notes
+                self.assertEqual([sorted(n.pitches, reverse=True) for n in notes], pitches)
 
     def test_engraving_regressions(self):
         def bars(folder, score):

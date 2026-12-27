@@ -22,6 +22,10 @@
 - In the Vamos book, edit only `generate.py` and its hand-written `layout*.ily`,
   `front/` and `build.py`, then run `make vamos vamos-musescore`. The `.ily`
   scores, `viola.ly`, `violin.ly` and `book.json` are generated.
+- In the Trott book, edit only `ly/violin/*.ily`, `generate.py`, `layout.ily` and
+  `build.py`, then run `make trott trott-musescore`. `ly/viola/`, `violin.ly`,
+  `viola.ly` and `book.json` are generated; the viola edition is the violin
+  edition a fifth lower. Each study stays on one page.
 - Apply the same staff sizes to `studies/moto-perpetuo/`. Keep its LilyPond,
   MuseScore and MusicXML editions aligned at page turns. Check all three
   renders after changing spacing, including a fresh MusicXML import.
