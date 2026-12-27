@@ -5,92 +5,125 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-and-release:
+  test:
+    name: Tests and MuseScore checks
     if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
-      - name: Check out the scores
+      - &checkout
+        name: Check out the scores
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      - name: Install build dependencies
+      - name: Install system libraries
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
-            biber \
-            fonts-texgyre \
-            latexmk \
-            texlive-bibtex-extra \
-            texlive-fonts-extra \
-            texlive-fonts-recommended \
-            texlive-latex-extra \
-            texlive-luatex
+            fonts-noto-cjk libegl1 libfontconfig1 libgl1 libglib2.0-0t64 libjack0 libnss3 libopengl0 libpipewire-0.3-0t64
 
-      # Keep lilypond-book and its EPS-to-PDF converter together. The Ubuntu
-      # LilyPond 2.24.4 package fails with the system Ghostscript on 26.04.
-      - name: Install the official LilyPond bundle
-        env:
-          LILYPOND_VERSION: 2.24.4
-          LILYPOND_SHA256: 53bc1df875ee56dabe56ae1f0b4550237e0c9acc837b60f0ef8c42fc35a68641
+      - name: Install uv
         run: |
-          mkdir -p build/tools
-          cd build/tools
-          curl --fail --location --retry 3 --output lilypond.tar.gz \
-            "https://gitlab.com/lilypond/lilypond/-/releases/v${LILYPOND_VERSION}/downloads/lilypond-${LILYPOND_VERSION}-linux-x86_64.tar.gz"
-          echo "$LILYPOND_SHA256  lilypond.tar.gz" | sha256sum --check --strict -
-          tar -xzf lilypond.tar.gz
-          echo "$PWD/lilypond-$LILYPOND_VERSION/bin" >> "$GITHUB_PATH"
-          "./lilypond-$LILYPOND_VERSION/libexec/gs" --version
+          python3 -m venv build/tools/uv
+          build/tools/uv/bin/pip install --quiet uv==0.14.0
+          echo "$PWD/build/tools/uv/bin" >> "$GITHUB_PATH"
 
-      - name: Verify build tools
+      - name: Install LilyPond and MuseScore
+        run: .github/install-tools.sh lilypond musescore
+
+      - name: Run the regression tests
         run: |
-          lilypond --version
-          lilypond-book --version
-          lualatex --version
-          latexmk --version
+          make test 2>&1 | tee build/test.log
+          # The native tools are installed here, so no test may be skipped.
+          if grep -q 'skipped=' build/test.log; then exit 1; fi
 
-      - name: Build Moto Perpetuo for viola
-        run: make moto-perpetuo
+      - name: Check the Galamian sources
+        run: make -C books/galamian-scales-book check
 
-      - name: Build the complete book and three instrument volumes
-        working-directory: books/galamian-scales-book
-        run: make check book
+      - name: Compare every solo MuseScore file with its LilyPond source
+        run: make solo-check
 
-      - name: Prepare release PDFs
+  build:
+    name: Build ${{ matrix.name }}
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - name: galamian
+            tools: lilypond
+            packages: >-
+              biber fonts-texgyre latexmk texlive-bibtex-extra texlive-fonts-extra
+              texlive-fonts-recommended texlive-latex-extra texlive-luatex
+            targets: book
+          - name: solo
+            tools: lilypond
+            packages: >-
+              fonts-noto-cjk fonts-texgyre poppler-utils texlive-fonts-recommended
+              texlive-lang-chinese texlive-latex-extra texlive-xetex
+            targets: kreutzer bach paganini
+          - name: arrangements
+            tools: lilypond musescore
+            packages: >-
+              fonts-noto-cjk libegl1 libfontconfig1 libgl1 libglib2.0-0t64 libjack0 libnss3 libopengl0 libpipewire-0.3-0t64
+            targets: moto-perpetuo yedie tooi-sora-he
+    steps:
+      - *checkout
+
+      - name: Install packages
         run: |
-          mkdir -p build/release
-          cp build/moto-perpetuo/moto-perpetuo.pdf build/release/Moto-Perpetuo-Viola.pdf
-          book=books/galamian-scales-book/build/book
-          cp "$book/galamian-scales.pdf" build/release/Galamian-Scales.pdf
-          for instrument in Violin Viola Cello; do
-            cp "$book/galamian-scales-${instrument,,}.pdf" "build/release/Galamian-Scales-$instrument.pdf"
-          done
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ${{ matrix.packages }}
 
-      - name: Publish a versioned release
+      - name: Install music tools
+        run: .github/install-tools.sh ${{ matrix.tools }}
+
+      - name: Build the scores
+        run: make ${{ matrix.targets }}
+
+      - name: Collect the PDFs
+        run: python3 .github/release_files.py ${{ matrix.name }}
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pdf-${{ matrix.name }}
+          path: build/release/*.pdf
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish a versioned release
+    needs: [test, build]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - *checkout
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pdf-*
+          path: build/release
+          merge-multiple: true
+
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          python3 .github/release_files.py --check
           timestamp=$(date -u +%Y%m%dT%H%M%SZ)
           commit=$(git rev-parse HEAD)
           tag="scores-${timestamp}-${commit:0:8}-${GITHUB_RUN_NUMBER}"
-          assets=(
-            build/release/Galamian-Scales.pdf
-            build/release/Galamian-Scales-{Violin,Viola,Cello}.pdf
-            build/release/Moto-Perpetuo-Viola.pdf
-          )
-          for pdf in "${assets[@]}"; do
-            test -s "$pdf"
-          done
-
-          gh release create "$tag" "${assets[@]}" \
+          gh release create "$tag" build/release/*.pdf \
             --repo "$GITHUB_REPOSITORY" \
             --target "$commit" \
             --title "Scores #${GITHUB_RUN_NUMBER} · ${commit:0:8}" \
-            --notes "Galamian Scales (full book and three volumes) and Moto Perpetuo for viola.
+            --notes "Galamian Scales, Kreutzer, Bach and Paganini solo books, Moto Perpetuo, Yedie and Tooi Sora He.
 
           [Source](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${commit}) · [Build](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"

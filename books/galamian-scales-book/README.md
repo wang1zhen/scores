@@ -224,7 +224,7 @@ the parent repository's `.github/workflows/` directory.
 Each branch or tag push starts a separate build. The workflow can also
 be run manually from the Actions tab. After all checks and builds pass,
 GitHub Actions publishes a new [release](https://github.com/wang1zhen/scores/releases)
-with the full book, all three volumes and Moto Perpetuo for viola.
+with the full book and all three volumes, alongside the other scores.
 [Download the latest full book](https://github.com/wang1zhen/scores/releases/latest/download/Galamian-Scales.pdf).
 
 ## Sources
