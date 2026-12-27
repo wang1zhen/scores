@@ -1,0 +1,15 @@
+{
+ "build": "paganini",
+ "composer": "Niccolò Paganini",
+ "title": "Paganini Caprice No. {}",
+ "editors": {
+  "viola": "王昌海编著"
+ },
+ "measure_spacing": {
+  "viola": {
+   "06": 1.1,
+   "17": 1.25,
+   "21": 1.14
+  }
+ }
+}
